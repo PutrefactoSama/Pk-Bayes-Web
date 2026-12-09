@@ -323,13 +323,20 @@
     const crclText = document.getElementById("sim-crcl-text");
 
     const drugVancoBtn = document.getElementById("drug-vanco");
-    const drugAmikaBtn = document.getElementById("drug-amika");
     const drugFeniBtn = document.getElementById("drug-feni");
+    const drugValproBtn = document.getElementById("drug-valpro");
     const drugButtons = [
       { key: "vanco", el: drugVancoBtn },
-      { key: "amika", el: drugAmikaBtn },
-      { key: "feni", el: drugFeniBtn }
+      { key: "feni", el: drugFeniBtn },
+      { key: "valpro", el: drugValproBtn }
     ].filter((item) => item.el);
+
+    const covarLabel = document.getElementById("sim-covar-label");
+    const scaleMin = document.getElementById("sim-scale-min");
+    const scaleMid = document.getElementById("sim-scale-mid");
+    const scaleMax = document.getElementById("sim-scale-max");
+    const kpi1Label = document.getElementById("sim-kpi1-label");
+    const kpi2Label = document.getElementById("sim-kpi2-label");
 
     const liveSvg = document.getElementById("live-sim-svg");
     const liveCurve = document.getElementById("live-sim-curve");
@@ -346,24 +353,83 @@
     if (!doseContainer && !crclSlider) return;
 
     const drugModels = {
-      vanco: { vd: 50.4, keSlope: 0.00083, keInt: 0.0044, aucMin: 400, aucMax: 600, cminMax: 20, defaultDose: 750, defaultInterval: 12 },
-      amika: { vd: 24.5, keSlope: 0.00145, keInt: 0.0065, aucMin: 380, aucMax: 580, cminMax: 15, defaultDose: 1000, defaultInterval: 24 },
-      feni: { vd: 46.8, keSlope: 0.00042, keInt: 0.0115, aucMin: 360, aucMax: 560, cminMax: 18, defaultDose: 500, defaultInterval: 12 }
+      vanco: {
+        doses: [500, 750, 1000, 1250, 1500, 1750],
+        defaultDose: 750,
+        defaultInterval: 12,
+        sliderMin: 10, sliderMax: 120, sliderStep: 1, defaultCovar: 25,
+        covarLabelKey: "sim.crcl_label",
+        scaleKeys: ["sim.kdigo_stage", "sim.kdigo_mod", "sim.kdigo_norm"],
+        kpi1Key: "sim.res_auc_label",
+        kpi2Key: "sim.res_cmin_label",
+        maxC: 42
+      },
+      feni: {
+        doses: [100, 125, 150, 175, 200, 250],
+        defaultDose: 150,
+        defaultInterval: 12,
+        sliderMin: 1.8, sliderMax: 4.5, sliderStep: 0.1, defaultCovar: 2.8,
+        covarLabelKey: "sim.alb_label",
+        scaleKeys: ["sim.alb_low", "sim.alb_mid", "sim.alb_norm"],
+        kpi1Key: "sim.res_ccorr_label",
+        kpi2Key: "sim.res_cfree_label",
+        maxC: 32
+      },
+      valpro: {
+        doses: [250, 500, 750, 1000, 1250, 1500],
+        defaultDose: 750,
+        defaultInterval: 12,
+        sliderMin: 20, sliderMax: 110, sliderStep: 2, defaultCovar: 70,
+        covarLabelKey: "sim.weight_label",
+        scaleKeys: ["sim.wt_ped", "sim.wt_adult", "sim.wt_obese"],
+        kpi1Key: "sim.res_valpro_cmin",
+        kpi2Key: "sim.res_valpro_clf",
+        maxC: 140
+      }
     };
 
     let selectedDrug = "vanco";
     let selectedDose = 750;
     let lastSamplePoints = [];
 
+    function renderDoseButtons(model) {
+      if (!doseContainer) return;
+      doseContainer.innerHTML = model.doses
+        .map((d) => `<button type="button" class="sim-dose-btn${d === selectedDose ? " active" : ""}" data-dose="${d}">${d} mg</button>`)
+        .join("");
+      doseContainer.querySelectorAll(".sim-dose-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const doseVal = parseFloat(btn.getAttribute("data-dose")) || model.defaultDose;
+          setDoseButtonActive(doseVal);
+          recalculate();
+        });
+      });
+    }
+
+    function applyDrugControlConfig(key) {
+      const model = drugModels[key] || drugModels.vanco;
+      if (crclSlider) {
+        crclSlider.min = String(model.sliderMin);
+        crclSlider.max = String(model.sliderMax);
+        crclSlider.step = String(model.sliderStep);
+        crclSlider.value = String(model.defaultCovar);
+      }
+      setVal(covarLabel, model.covarLabelKey);
+      setVal(scaleMin, model.scaleKeys[0]);
+      setVal(scaleMid, model.scaleKeys[1]);
+      setVal(scaleMax, model.scaleKeys[2]);
+      setVal(kpi1Label, model.kpi1Key);
+      setVal(kpi2Label, model.kpi2Key);
+      selectedDose = model.defaultDose;
+      if (intervalSelect) intervalSelect.value = String(model.defaultInterval);
+      renderDoseButtons(model);
+    }
+
     function updateDrugTabStyles() {
       drugButtons.forEach(({ key, el }) => {
         const isActive = key === selectedDrug;
         el.classList.toggle("active", isActive);
         el.setAttribute("aria-pressed", String(isActive));
-        el.style.background = isActive ? "var(--primary)" : "transparent";
-        el.style.color = isActive ? "#ffffff" : "var(--text-muted)";
-        el.style.fontWeight = isActive ? "700" : "600";
-        el.style.boxShadow = isActive ? "0 2px 4px rgba(15, 23, 42, 0.12)" : "none";
       });
     }
 
@@ -380,47 +446,83 @@
       const model = drugModels[selectedDrug] || drugModels.vanco;
       const dose = selectedDose;
       const interval = parseFloat(intervalSelect ? intervalSelect.value : 12) || 12;
-      const crcl = parseFloat(crclSlider ? crclSlider.value : 25) || 25;
+      const covarVal = parseFloat(crclSlider ? crclSlider.value : model.defaultCovar) || model.defaultCovar;
 
-      if (crclText) crclText.textContent = `${Math.round(crcl)} mL/min`;
-
-      const ke = model.keSlope * crcl + model.keInt;
-      const vd = model.vd;
       const dailyDose = (dose * 24) / interval;
-      const auc24 = dailyDose / (ke * vd);
-      const cmax = (dose / vd) / (1 - Math.exp(-ke * interval));
-      const cmin = cmax * Math.exp(-ke * interval);
-
-      if (liveAuc) liveAuc.textContent = Math.round(auc24);
-      if (liveCmin) liveCmin.textContent = `${cmin.toFixed(1)} µg/mL`;
-
+      let inTarget = false, isToxic = false;
       let statusKey, cminKey, badgeKey, textColor, strokeColor, badgeClass, probVal;
+      let keSim = 0.04, vdSim = 50, maxC = model.maxC;
 
-      if (auc24 >= model.aucMin && auc24 <= model.aucMax && cmin <= model.cminMax) {
+      if (selectedDrug === "vanco") {
+        if (crclText) crclText.textContent = `${Math.round(covarVal)} mL/min`;
+        keSim = 0.00083 * covarVal + 0.0044;
+        vdSim = 50.4;
+        const auc24 = dailyDose / (keSim * vdSim);
+        const cmax = (dose / vdSim) / (1 - Math.exp(-keSim * interval));
+        const cmin = cmax * Math.exp(-keSim * interval);
+        if (liveAuc) liveAuc.textContent = Math.round(auc24);
+        if (liveCmin) liveCmin.textContent = `${cmin.toFixed(1)} mg/L`;
+        inTarget = auc24 >= 400 && auc24 <= 600 && cmin <= 20;
+        isToxic = auc24 > 600 || cmin > 20;
+        statusKey = inTarget ? "sim.status_target" : isToxic ? "sim.status_toxic" : "sim.status_sub";
+        probVal = inTarget
+          ? Math.min(98, Math.round(92 + (1 - Math.abs(500 - auc24) / 100) * 6)) + "%"
+          : isToxic
+            ? Math.max(18, Math.round(100 - (auc24 - 600) * 0.22)) + "%"
+            : Math.max(22, Math.round((auc24 / 400) * 75)) + "%";
+      } else if (selectedDrug === "feni") {
+        if (crclText) crclText.textContent = `${covarVal.toFixed(1)} g/dL`;
+        // Michaelis-Menten steady-state approximation (Vmax ~ 490 mg/d, Km = 4.0 mg/L) + Winter-Tozer
+        const vmaxDay = 490;
+        const km = 4.0;
+        const cappedR = Math.min(vmaxDay * 0.92, dailyDose);
+        const cssTotal = (km * cappedR) / Math.max(25, vmaxDay - cappedR);
+        const denom = 0.2 * covarVal + 0.1;
+        const cCorr = cssTotal / Math.min(1.0, denom);
+        const cFree = cCorr * 0.10;
+        if (liveAuc) liveAuc.textContent = `${cCorr.toFixed(1)} mg/L`;
+        if (liveCmin) liveCmin.textContent = `${cFree.toFixed(2)} mg/L`;
+        inTarget = cCorr >= 10 && cCorr <= 20;
+        isToxic = cCorr > 20;
+        statusKey = inTarget ? "sim.status_target_feni" : isToxic ? "sim.toxic_generic" : "sim.sub_generic";
+        probVal = inTarget ? "94%" : isToxic ? "24%" : "48%";
+        vdSim = 45.5;
+        keSim = Math.max(0.015, dailyDose / (24 * Math.max(2, cCorr) * vdSim));
+      } else {
+        // Ácido Valproico (1C Bateman, CL/F = 0.0086 L/h/kg * weight, V/F = 0.16 L/kg * weight, target 50-100 mg/L)
+        if (crclText) crclText.textContent = `${Math.round(covarVal)} kg`;
+        const ageFactor = covarVal < 40 ? 1.35 : 1.0;
+        const clf = 0.0086 * covarVal * ageFactor;
+        vdSim = 0.16 * covarVal;
+        keSim = clf / vdSim;
+        const cmax = (dose / vdSim) / (1 - Math.exp(-keSim * interval));
+        const cmin = cmax * Math.exp(-keSim * interval);
+        if (liveAuc) liveAuc.textContent = `${cmin.toFixed(1)} mg/L`;
+        if (liveCmin) liveCmin.textContent = `${clf.toFixed(2)} L/h`;
+        inTarget = cmin >= 50 && cmin <= 100;
+        isToxic = cmin > 100;
+        statusKey = inTarget ? "sim.status_target_valpro" : isToxic ? "sim.toxic_generic" : "sim.sub_generic";
+        probVal = inTarget ? "95%" : isToxic ? "28%" : "52%";
+      }
+
+      if (inTarget) {
         textColor = "var(--green-dark)";
         strokeColor = "#047857";
-        statusKey = "sim.status_target";
         cminKey = "sim.cmin_target";
         badgeKey = "sim.badge_in_target";
         badgeClass = "sim-curve-badge target";
-        const midAuc = (model.aucMin + model.aucMax) / 2;
-        probVal = Math.min(98, Math.round(92 + (1 - Math.abs(midAuc - auc24) / 100) * 6)) + "%";
-      } else if (auc24 > model.aucMax || cmin > model.cminMax) {
+      } else if (isToxic) {
         textColor = "var(--red-dark)";
-        strokeColor = "#dc2626";
-        statusKey = "sim.status_toxic";
-        cminKey = "sim.cmin_high";
+        strokeColor = "#c00000";
+        cminKey = selectedDrug === "vanco" ? "sim.cmin_high" : "sim.toxic_generic";
         badgeKey = "sim.badge_toxic";
         badgeClass = "sim-curve-badge toxic";
-        probVal = Math.max(18, Math.round(100 - (auc24 - model.aucMax) * 0.22)) + "%";
       } else {
         textColor = "var(--amber-dark)";
-        strokeColor = "#b45309";
-        statusKey = "sim.status_sub";
-        cminKey = "sim.cmin_low";
+        strokeColor = "#9a4d00";
+        cminKey = selectedDrug === "vanco" ? "sim.cmin_low" : "sim.sub_generic";
         badgeKey = "sim.badge_sub";
         badgeClass = "sim-curve-badge sub";
-        probVal = Math.max(22, Math.round((auc24 / model.aucMin) * 75)) + "%";
       }
 
       if (liveAuc) liveAuc.style.color = textColor;
@@ -440,16 +542,16 @@
       const graphW = 550;
       const startX = 40;
       const baseY = 200;
-      const maxC = 42;
       const points = [];
 
       for (let t = 0; t <= 48; t += 0.5) {
         let conc = 0;
         for (let tau = 0; tau <= t; tau += interval) {
           const dt = t - tau;
-          // Rapid 1h IV infusion rise + bi-exponential elimination
-          const infusionFactor = dt < 1 ? dt : 1;
-          conc += (dose / vd) * infusionFactor * Math.exp(-ke * Math.max(0, dt - 0.5));
+          const absFactor = selectedDrug === "vanco"
+            ? (dt < 1 ? dt : 1)
+            : (1 - Math.exp(-1.1 * dt));
+          conc += (dose / vdSim) * absFactor * Math.exp(-keSim * Math.max(0, dt - 0.5));
         }
         const x = startX + (t / 48) * graphW;
         const clampedC = Math.min(conc, maxC);
@@ -575,11 +677,7 @@
     drugButtons.forEach(({ key, el }) => {
       el.addEventListener("click", () => {
         selectedDrug = key;
-        const model = drugModels[key];
-        if (model) {
-          setDoseButtonActive(model.defaultDose);
-          if (intervalSelect) intervalSelect.value = String(model.defaultInterval);
-        }
+        applyDrugControlConfig(key);
         updateDrugTabStyles();
         recalculate();
       });
@@ -607,6 +705,7 @@
       if (!opts) return;
       if (opts.drug && drugModels[opts.drug]) {
         selectedDrug = opts.drug;
+        applyDrugControlConfig(opts.drug);
         updateDrugTabStyles();
       }
       if (opts.dose) {
@@ -969,15 +1068,16 @@
     const detailDrug = document.getElementById("wb-detail-drug");
     const detailTrough = document.getElementById("wb-detail-trough");
     const detailAuc = document.getElementById("wb-detail-auc");
+    const detailTroughLabel = document.getElementById("wb-detail-trough-label");
+    const detailAucLabel = document.getElementById("wb-detail-auc-label");
     const detailBadge = document.getElementById("wb-detail-badge");
     const corridorPin = document.getElementById("wb-corridor-pin");
 
     const patientData = {
-      // name/drug/badge viajan como clave i18n; trough/auc son valores que no se traducen.
-      p1: { name: "wb.triage_patient_1", drug: "wb.regimen_p1", trough: "16.2 µg/mL", auc: "485 mg·h/L", badge: "wb.badge_target_96", cls: "wb-badge-green", pinLeft: "52%", pinBg: "#047857" },
-      p2: { name: "wb.triage_patient_2", drug: "wb.regimen_p2", trough: "24.5 µg/mL", auc: "680 mg·h/L", badge: "wb.triage_status_warn", cls: "wb-badge-red", pinLeft: "88%", pinBg: "#dc2626" },
-      p3: { name: "wb.triage_patient_3", drug: "wb.regimen_p3", trough: "18.4 µg/mL", auc: "390 mg·h/L", badge: "wb.triage_status_target", cls: "wb-badge-green", pinLeft: "58%", pinBg: "#047857" },
-      p4: { name: "wb.triage_patient_4", drug: "wb.regimen_p4", trough: "0.8 µg/mL", auc: "410 mg·h/L", badge: "wb.triage_status_target", cls: "wb-badge-blue", pinLeft: "42%", pinBg: "#2563eb" }
+      p1: { name: "wb.triage_patient_1", drug: "wb.regimen_p1", aucLabel: "wb.triage_auc_label", troughLabel: "wb.triage_cmin_label", trough: "16.2 mg/L", auc: "485 mg·h/L", badge: "wb.badge_target_96", cls: "wb-badge-green", pinLeft: "52%", pinBg: "#047857" },
+      p2: { name: "wb.triage_patient_2", drug: "wb.regimen_p2", aucLabel: "wb.triage_auc_label", troughLabel: "wb.triage_cmin_label", trough: "24.5 mg/L", auc: "680 mg·h/L", badge: "wb.triage_status_warn", cls: "wb-badge-red", pinLeft: "88%", pinBg: "#c00000" },
+      p3: { name: "wb.triage_patient_3", drug: "wb.regimen_p3_feni", aucLabel: "wb.triage_feni_corr_label", troughLabel: "wb.triage_feni_free_label", trough: "1.5 mg/L", auc: "15.8 mg/L", badge: "wb.triage_status_target", cls: "wb-badge-amber", pinLeft: "54%", pinBg: "#9a4d00" },
+      p4: { name: "wb.triage_patient_4_valpro", drug: "wb.regimen_p4_valpro", aucLabel: "wb.triage_valpro_cl_label", troughLabel: "wb.triage_cmin_label", trough: "76.4 mg/L", auc: "0.58 L/h", badge: "wb.triage_status_target", cls: "wb-badge-violet", pinLeft: "50%", pinBg: "#6d28d9" }
     };
 
     patientItems.forEach((btn) => {
@@ -989,6 +1089,8 @@
         if (!p) return;
         setVal(detailName, p.name);
         setVal(detailDrug, p.drug);
+        setVal(detailAucLabel, p.aucLabel);
+        setVal(detailTroughLabel, p.troughLabel);
         setVal(detailTrough, p.trough);
         setVal(detailAuc, p.auc);
         if (detailBadge) {
@@ -1071,10 +1173,10 @@
     const copyBtnText = document.getElementById("wb-copy-btn-text");
 
     const datasets = {
-      csv: "ID,TIME,DV,AMT,RATE,ECOL,AGE,WT,SCR,CLCR\n101,0.0,.,1000,1000,0,63,72.5,1.8,26.4\n101,12.0,15.2,.,.,0,63,72.5,1.8,26.4\n101,12.0,.,750,750,0,63,72.5,1.7,28.1\n101,24.0,16.2,.,.,0,63,72.5,1.7,28.1",
-      nonmem: "$INPUT ID TIME DV AMT RATE ECOL AGE WT SCR CLCR\n$DATA dataset_pk_bayes.csv IGNORE=@\n$SUBROUTINES ADVAN3 TRANS4\n$PK\n CL = THETA(1)*(CLCR/70)**THETA(2)*EXP(ETA(1))\n V1 = THETA(3)*(WT/70)**THETA(4)*EXP(ETA(2))\n$ESTIMATION METHOD=COND INTERACTION MAXEVAL=9999",
-      monolix: "<DATAFILE>\n[FILEINFO]\nfile='dataset_pk_bayes.csv'\ndelimiter=comma\nheader={ID,TIME,DV,AMT,RATE,ECOL,AGE,WT,SCR,CLCR}\n[CONTENT]\nID = {use=identifier}\nTIME = {use=time}\nDV = {use=observation, name=y, type=continuous}\nAMT = {use=amount}",
-      python: "import pandas as pd\nimport nlmixr2\n\ndf = pd.read_csv('dataset_pk_bayes.csv')\nprint(f'Cohort size: {df[\"ID\"].nunique()} patients, Total TDM obs: {len(df[df[\"DV\"].notna()])}')"
+      csv: "ID,TIME,DV,AMT,RATE,EVID,CMT,AGE,WGT,SEX,SETTING,SCR,CRCL,STRATUM\n101,0.0,-99,1000,1000,1,1,63,72.5,0,1,1.8,26.4,2\n101,12.0,15.2,0,0,0,1,63,72.5,0,1,1.8,26.4,2\n101,12.0,-99,750,750,1,1,63,72.5,0,1,1.7,28.1,2\n101,24.0,16.2,0,0,0,1,63,72.5,0,1,1.7,28.1,2",
+      nonmem: "$PROBLEM PK-Bayes Dataset Institucional por Farmaco (ADVAN2 Fenitoina / Valproico)\n$INPUT ID TIME DV AMT RATE EVID CMT SEX WGT AGE SETTING ALB BAND INDUCER CARBA\n$DATA dataset_modelo_institucional_valproate_hospital.csv IGNORE=@\n$SUBROUTINES ADVAN2 TRANS2\n$PK\n CL = THETA(1)*(WGT/70)*((ALB/4.0)**(-0.873))*EXP(ETA(1))\n V  = THETA(2)*(WGT/70)*EXP(ETA(2))\n KA = 1.0",
+      monolix: "<DATAFILE>\n[FILEINFO]\nfile='dataset_modelo_institucional_phenytoin_hospital.csv'\ndelimiter=comma\nheader={ID,TIME,DV,AMT,RATE,EVID,CMT,SEX,WGT,AGE,SETTING,ALB,BAND,NEURO,CYP2C9,FREE}\n[CONTENT]\nID = {use=identifier}\nTIME = {use=time}\nDV = {use=observation, name=y, type=continuous}",
+      python: "import pandas as pd\n\n# Un DataSet independiente por farmaco solo con sus covariables reales (-99 = no registrado)\nfor drug in ['vancomycin', 'phenytoin', 'valproate']:\n    df = pd.read_csv(f'dataset_modelo_institucional_{drug}.csv')\n    print(f'{drug}: {df[\"ID\"].nunique()} pacientes unicos, {len(df[df[\"EVID\"]==0])} niveles TDM')"
     };
 
     formatBtns.forEach((btn) => {
@@ -1124,50 +1226,47 @@
     const curveLine = document.getElementById("atlas-curve-line");
     const curveGlow = document.getElementById("atlas-curve-glow");
 
+    const corridorLabel = document.getElementById("atlas-corridor-label");
+
     const drugProfiles = {
       vanco: {
         title: "atlas.title_vanco",
         model: "atlas.model_vanco_val",
-        vd: "0.72 L/kg",
-        cl: "2.1 L/h",
-        thalf: "14.2 h",
+        tagClass: "wb-badge-pill wb-badge-blue",
+        vd: "atlas.vd_vanco",
+        cl: "atlas.cl_vanco",
+        thalf: "atlas.learn_vanco",
         target: "atlas.target_vanco",
+        corridor: "atlas.corridor_vanco",
         d: "M 50,210 C 70,45 100,38 150,90 C 200,140 240,172 260,175 C 280,48 310,40 360,92 C 410,142 450,174 470,176 C 490,50 520,42 570,94 C 620,144 660,175 680,178 C 700,52 730,45 780,96 C 830,146 850,176 870,178",
         glow: "M 50,210 C 70,45 100,38 150,90 C 200,140 240,172 260,175 C 280,48 310,40 360,92 C 410,142 450,174 470,176 C 490,50 520,42 570,94 C 620,144 660,175 680,178 C 700,52 730,45 780,96 C 830,146 850,176 870,178 L 870,215 L 50,215 Z",
-        stroke: "#0369a1"
+        stroke: "#0066cc"
       },
       feni: {
         title: "atlas.title_feni",
-        model: "atlas.model_feni_val",
-        vd: "0.65 L/kg",
-        cl: "atlas.cl_feni",
-        thalf: "atlas.thalf_feni",
-        target: "atlas.target_feni",
-        d: "M 50,210 C 90,80 140,65 240,68 C 340,70 440,70 540,70 C 640,70 740,70 870,70",
-        glow: "M 50,210 C 90,80 140,65 240,68 C 340,70 440,70 540,70 C 640,70 740,70 870,70 L 870,215 L 50,215 Z",
-        stroke: "#b45309"
+        model: "atlas.model_feni_val_v35",
+        tagClass: "wb-badge-pill wb-badge-amber",
+        vd: "atlas.vd_feni_v35",
+        cl: "atlas.cl_feni_v35",
+        thalf: "atlas.learn_weight_6",
+        target: "atlas.target_feni_v35",
+        corridor: "atlas.corridor_feni",
+        d: "M 50,210 C 85,155 125,130 185,120 C 225,124 250,128 260,130 C 290,104 335,96 395,102 C 435,108 460,112 470,114 C 500,92 545,88 605,94 C 645,100 670,104 680,106 C 710,88 765,86 870,96",
+        glow: "M 50,210 C 85,155 125,130 185,120 C 225,124 250,128 260,130 C 290,104 335,96 395,102 C 435,108 460,112 470,114 C 500,92 545,88 605,94 C 645,100 670,104 680,106 C 710,88 765,86 870,96 L 870,215 L 50,215 Z",
+        stroke: "#9a4d00"
       },
-      ami: {
-        title: "atlas.title_ami",
-        model: "atlas.model_ami_val",
-        vd: "0.26 L/kg",
-        cl: "atlas.cl_ami",
-        thalf: "2.4 h",
-        target: "atlas.target_ami",
-        d: "M 50,210 C 60,20 80,15 110,60 C 140,140 180,210 260,212 C 270,20 290,15 320,60 C 350,140 390,210 470,212 C 480,20 500,15 530,60 C 560,140 600,210 680,212 C 690,20 710,15 740,60 C 770,140 810,210 870,212",
-        glow: "M 50,210 C 60,20 80,15 110,60 C 140,140 180,210 260,212 C 270,20 290,15 320,60 C 350,140 390,210 470,212 C 480,20 500,15 530,60 C 560,140 600,210 680,212 C 690,20 710,15 740,60 C 770,140 810,210 870,212 L 870,215 L 50,215 Z",
-        stroke: "#2563eb"
-      },
-      tacro: {
-        title: "atlas.title_tacro",
-        model: "atlas.model_tacro_val",
-        vd: "1.10 L/kg",
-        cl: "atlas.cl_tacro",
-        thalf: "12.0 h",
-        target: "atlas.target_tacro",
-        d: "M 50,210 C 70,130 110,140 160,155 C 210,165 240,170 260,172 C 280,130 310,140 360,155 C 410,165 440,170 470,172 C 490,130 520,140 570,155 C 620,165 650,170 680,172 C 700,130 730,140 780,155 C 830,165 850,170 870,172",
-        glow: "M 50,210 C 70,130 110,140 160,155 C 210,165 240,170 260,172 C 280,130 310,140 360,155 C 410,165 440,170 470,172 C 490,130 520,140 570,155 C 620,165 650,170 680,172 C 700,130 730,140 780,155 C 830,165 850,170 870,172 L 870,215 L 50,215 Z",
-        stroke: "#7c3aed"
+      valpro: {
+        title: "atlas.title_valpro",
+        model: "atlas.model_valpro_val",
+        tagClass: "wb-badge-pill wb-badge-violet",
+        vd: "atlas.vd_valpro",
+        cl: "atlas.cl_valpro",
+        thalf: "atlas.learn_weight_6",
+        target: "atlas.target_valpro",
+        corridor: "atlas.corridor_valpro",
+        d: "M 50,210 C 78,96 112,86 160,108 C 205,128 240,140 260,144 C 288,82 322,76 370,98 C 415,120 450,132 470,136 C 498,78 532,74 580,96 C 625,118 660,130 680,134 C 708,76 742,74 870,132",
+        glow: "M 50,210 C 78,96 112,86 160,108 C 205,128 240,140 260,144 C 288,82 322,76 370,98 C 415,120 450,132 470,136 C 498,78 532,74 580,96 C 625,118 660,130 680,134 C 708,76 742,74 870,132 L 870,215 L 50,215 Z",
+        stroke: "#6d28d9"
       }
     };
 
@@ -1178,15 +1277,15 @@
         const key = btn.getAttribute("data-atlas-drug");
         const p = drugProfiles[key];
         if (!p) return;
-        // Los textos con palabras viajan como clave i18n: se traducen ahora y se deja
-        // el marcador data-i18n puesto, para que el motor los vuelva a traducir si el
-        // usuario cambia de idioma con otro fármaco ya seleccionado.
         setVal(drugTitle, p.title);
         setVal(modelTag, p.model);
+        if (modelTag && p.tagClass) modelTag.className = p.tagClass;
         setVal(paramVd, p.vd);
         setVal(paramCl, p.cl);
         setVal(paramThalf, p.thalf);
         setVal(paramTarget, p.target);
+        if (paramTarget) paramTarget.style.color = p.stroke;
+        setVal(corridorLabel, p.corridor);
         if (curveLine) {
           curveLine.setAttribute("d", p.d);
           curveLine.setAttribute("stroke", p.stroke);
@@ -1195,41 +1294,50 @@
       });
     });
 
-    // Sheiner-Tozer Albumin Slider for Phenytoin
+    // Winter-Tozer Albumin & Uremia Slider for Phenytoin
     const albSlider = document.getElementById("atlas-alb-slider");
+    const uremiaToggle = document.getElementById("atlas-uremia-toggle");
     const albVal = document.getElementById("atlas-alb-val");
     const feniCorr = document.getElementById("atlas-feni-corr");
+    const feniFreeEst = document.getElementById("atlas-feni-free-est");
     const boundBar = document.getElementById("atlas-bound-bar");
     const freeBar = document.getElementById("atlas-free-bar");
     const boundPct = document.getElementById("atlas-bound-pct");
     const freePct = document.getElementById("atlas-free-pct");
 
-    if (albSlider && albVal && feniCorr) {
-      albSlider.addEventListener("input", (e) => {
-        const alb = parseFloat(e.target.value);
-        albVal.textContent = alb.toFixed(1) + " g/dL";
-        // Sheiner-Tozer: C_corr = 10 / (0.2 * alb + 0.1)
-        const denominator = 0.2 * alb + 0.1;
-        const corr = (10 / denominator).toFixed(1);
-        feniCorr.textContent = corr + " µg/mL";
-        if (corr > 20) {
-          feniCorr.style.color = "var(--red-dark)";
-        } else {
-          feniCorr.style.color = "var(--green-dark)";
-        }
+    function updateWinterTozer() {
+      if (!albSlider || !albVal || !feniCorr) return;
+      const alb = parseFloat(albSlider.value);
+      const isUremic = Boolean(uremiaToggle && uremiaToggle.checked);
+      albVal.textContent = alb.toFixed(1) + " g/dL";
+      // Winter-Tozer: C_corr = 10 / (0.2 * alb + 0.1), uremia reduces protein affinity further
+      const baseDenom = Math.min(1.0, 0.2 * alb + 0.1);
+      const effectiveDenom = isUremic ? Math.max(0.25, baseDenom * 0.82) : baseDenom;
+      const corrNum = 10 / effectiveDenom;
+      const freeNum = corrNum * 0.10;
+      feniCorr.textContent = corrNum.toFixed(1) + " mg/L";
+      feniCorr.style.color = corrNum > 20 ? "var(--red-dark)" : "var(--green-dark)";
 
-        // Active free fraction vs Bound fraction (GPU scaleX compositor animation)
-        const freePercentage = Math.min(60, Math.max(8, Math.round(10 / denominator)));
-        const boundPercentage = 100 - freePercentage;
-        if (boundBar) {
-          boundBar.style.transform = `scaleX(${(boundPercentage / 100).toFixed(3)})`;
-        }
-        if (freeBar) {
-          freeBar.style.transform = `scaleX(${(freePercentage / 100).toFixed(3)})`;
-        }
-        if (boundPct) boundPct.textContent = boundPercentage + "%";
-        if (freePct) freePct.textContent = freePercentage + "%";
-      });
+      if (feniFreeEst) {
+        const unreliable = isUremic || alb < 3.0;
+        const warnText = unreliable ? i18nT("atlas.feni_measure_free") : i18nT("atlas.feni_free_ok");
+        feniFreeEst.textContent = `${freeNum.toFixed(2)} mg/L · ${warnText}`;
+        feniFreeEst.style.color = unreliable ? "var(--amber-dark)" : "var(--green-dark)";
+      }
+
+      const freePercentage = Math.min(60, Math.max(10, Math.round(10 / effectiveDenom)));
+      const boundPercentage = 100 - freePercentage;
+      if (boundBar) boundBar.style.transform = `scaleX(${(boundPercentage / 100).toFixed(3)})`;
+      if (freeBar) freeBar.style.transform = `scaleX(${(freePercentage / 100).toFixed(3)})`;
+      if (boundPct) boundPct.textContent = boundPercentage + "%";
+      if (freePct) freePct.textContent = freePercentage + "%";
+    }
+
+    if (albSlider) {
+      albSlider.addEventListener("input", updateWinterTozer);
+      if (uremiaToggle) uremiaToggle.addEventListener("change", updateWinterTozer);
+      window.addEventListener("pkbayes_language_changed", updateWinterTozer);
+      updateWinterTozer();
     }
   }
 

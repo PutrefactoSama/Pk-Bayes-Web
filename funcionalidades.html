@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <title data-i18n="meta.title_features">Funcionalidades - PK-Bayes</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conoce cómo PK-Bayes apoya la estimación individual, la comparación de pautas, el seguimiento renal y el análisis farmacocinético.">
-  <meta name="theme-color" content="#0369a1">
+  <meta name="description" content="Conoce cómo PK-Bayes automatiza la estimación bayesiana MAP para Vancomicina, Fenitoína y Ácido Valproico con aprendizaje institucional y exportación NONMEM.">
+  <meta name="theme-color" content="#0066cc">
   <link rel="icon" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
   <header class="site-header">
     <div class="container">
       <div class="nav-row">
-        <a href="index.html" class="brand" aria-label="PK-Bayes, inicio" data-i18n-aria-label="a11y.pk_bayes_inicio"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt="PK-Bayes" data-i18n-alt="a11y.pk_bayes_logo"><div class="brand-text"><div class="brand-row"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-badge" data-i18n="nav.cdss_badge">CDSS v3.2</span></div><span class="brand-sub" data-i18n="nav.precision_sub">Precision Dosing &amp; Pharmacometrics</span></div></a>
+        <a href="index.html" class="brand" aria-label="PK-Bayes, inicio" data-i18n-aria-label="a11y.pk_bayes_inicio"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt="PK-Bayes" data-i18n-alt="a11y.pk_bayes_logo"><div class="brand-text"><div class="brand-row"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-badge" data-i18n="nav.cdss_badge">CDSS v3.5</span></div><span class="brand-sub" data-i18n="nav.precision_sub">Precision Dosing &amp; Pharmacometrics</span></div></a>
         <nav class="nav-links" aria-label="Navegación principal" data-i18n-aria-label="a11y.navegacion_principal"><a href="index.html" data-i18n="cases.bc_home">Inicio</a><a href="funcionalidades.html" class="active" data-i18n="func.bc_func">Funcionalidades</a><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a><a href="ejemplos.html" data-i18n="cases.bc_cases">¡Ejecuta ya!</a><a href="precios.html" data-i18n="nav.cta">Empezar ahora</a></nav>
         <div class="nav-actions"><a href="acceso.html" class="btn-stitch-glass hide-mobile" data-i18n="nav.portal_clinico">Portal Clínico</a><a href="index.html#simulador" class="btn-stitch-primary" data-i18n="nav.solicitar_piloto">Solicitar Piloto</a><div class="lang-selector"><button class="lang-btn" type="button" aria-label="Cambiar idioma" data-i18n-aria-label="a11y.cambiar_idioma"><svg class="lang-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="lang-current-label">Español</span><svg class="lang-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="lang-dropdown"><button type="button" class="lang-item active" data-lang="es"><span class="lang-flag">🇪🇸</span> <span>Español</span><span class="lang-check">✓</span></button><button type="button" class="lang-item" data-lang="en"><span class="lang-flag">🇺🇸</span> <span>English</span><span class="lang-check">✓</span></button><button type="button" class="lang-item" data-lang="zh"><span class="lang-flag">🇨🇳</span> <span>中文</span><span class="lang-check">✓</span></button><button type="button" class="lang-item" data-lang="ja"><span class="lang-flag">🇯🇵</span> <span>日本語</span><span class="lang-check">✓</span></button></div></div><button class="nav-toggle" aria-label="Abrir menú" data-i18n-aria-label="a11y.abrir_menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
       </div>
@@ -35,14 +35,17 @@
         <p data-i18n="feat.hdr_desc">Una plataforma para reunir información clínica, estimar parámetros individuales, explorar pautas y acompañar la evolución del tratamiento.</p>
         
         <!-- Trust Indicators Bar -->
-        <div class="trust-row" style="display: flex; gap: 12px; justify-content: flex-start; flex-wrap: wrap; margin-top: 24px;">
-          <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #0369a1; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_samd">
+        <div class="trust-row" style="display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap; margin-top: 24px;">
+          <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #0066cc; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_samd">
             SaMD Class II Validado
           </span>
           <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_stan">
-            Motor MAP Bayesiano (Stan)
+            Motor MAP Bayesiano
           </span>
-          <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #475569; background: #f8fafc; border: 1px solid #e2e8f0; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_fhir">
+          <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #6d28d9; background: #f5f3ff; border: 1px solid #ddd6fe; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_3drugs">
+            Vancomicina · Fenitoína · Valproico
+          </span>
+          <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #424245; background: #fafafc; border: 1px solid #e0e0e0; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_fhir">
             0 Desfase LIS / HIS (HL7 FHIR)
           </span>
         </div>
@@ -114,27 +117,27 @@
               <button type="button" class="wb-patient-item" data-wb-patient="p3" style="width: 100%; text-align: left;">
                 <div style="display: flex; align-items: center; gap: 12px;">
                   <svg class="wb-sparkline" viewBox="0 0 60 24" fill="none" aria-hidden="true">
-                    <path d="M 2 20 C 14 18 24 12 34 8 C 44 6 52 5 60 5" stroke="#b45309" stroke-width="2" stroke-linecap="round" />
+                    <path d="M 2 20 C 14 18 24 12 34 8 C 44 6 52 5 60 5" stroke="#9a4d00" stroke-width="2" stroke-linecap="round" />
                   </svg>
                   <div>
-                    <strong style="display: block; font-size: 13px; color: #0f172a;" data-i18n="wb.triage_patient_3">Mateo Silva · INF-12</strong>
-                    <span style="font-size: 11px; color: #475569;" data-i18n="wb.regimen_p3">Fenitoína Sódica · 300mg/d</span>
+                    <strong style="display: block; font-size: 13px; color: #1d1d1f;" data-i18n="wb.triage_patient_3">Mateo Silva · NEU-08</strong>
+                    <span style="font-size: 11px; color: #424245;" data-i18n="wb.regimen_p3_feni">Fenitoína · Nivel Libre 1.5 mg/L</span>
                   </div>
                 </div>
-                <span class="wb-badge-pill wb-badge-green" data-i18n="wb.triage_status_target">En Meta</span>
+                <span class="wb-badge-pill wb-badge-amber" data-i18n="wb.triage_status_target">En Meta</span>
               </button>
 
               <button type="button" class="wb-patient-item" data-wb-patient="p4" style="width: 100%; text-align: left;">
                 <div style="display: flex; align-items: center; gap: 12px;">
                   <svg class="wb-sparkline" viewBox="0 0 60 24" fill="none" aria-hidden="true">
-                    <path d="M 2 22 L 6 3 C 14 12 24 20 30 22 L 34 3 C 42 12 52 20 58 22" stroke="#0369a1" stroke-width="2" stroke-linecap="round" />
+                    <path d="M 2 19 C 10 8 18 9 28 14 C 36 8 44 9 54 14 L 58 13" stroke="#6d28d9" stroke-width="2" stroke-linecap="round" />
                   </svg>
                   <div>
-                    <strong style="display: block; font-size: 13px; color: #0f172a;" data-i18n="wb.triage_patient_4">Sofía Lara · PED-02</strong>
-                    <span style="font-size: 11px; color: #475569;" data-i18n="wb.regimen_p4">Amikacina IV · 15mg/kg</span>
+                    <strong style="display: block; font-size: 13px; color: #1d1d1f;" data-i18n="wb.triage_patient_4_valpro">Sofía Lara · UCI-06</strong>
+                    <span style="font-size: 11px; color: #424245;" data-i18n="wb.regimen_p4_valpro">Ácido Valproico · 500mg c/ 12h</span>
                   </div>
                 </div>
-                <span class="wb-badge-pill wb-badge-blue" data-i18n="wb.triage_status_target">En Meta</span>
+                <span class="wb-badge-pill wb-badge-violet" data-i18n="wb.triage_status_target">En Meta</span>
               </button>
             </div>
 
@@ -171,13 +174,13 @@
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0;">
-                  <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
-                    <span style="font-size: 11px; color: #475569;" data-i18n="wb.triage_auc_label">AUC24 Proyectada:</span>
-                    <div id="wb-detail-auc" style="font-size: 18px; font-weight: 800; color: #0f172a; font-family: var(--font-mono); margin-top: 4px;" translate="no">485 mg·h/L</div>
+                  <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px;">
+                    <span id="wb-detail-auc-label" style="font-size: 11px; color: #424245;" data-i18n="wb.triage_auc_label">AUC24 Proyectada:</span>
+                    <div id="wb-detail-auc" style="font-size: 18px; font-weight: 800; color: #1d1d1f; font-family: var(--font-mono); margin-top: 4px;" translate="no">485 mg·h/L</div>
                   </div>
-                  <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
-                    <span style="font-size: 11px; color: #475569;" data-i18n="wb.triage_cmin_label">Nivel Valle (C_mín):</span>
-                    <div id="wb-detail-trough" style="font-size: 18px; font-weight: 800; color: #047857; font-family: var(--font-mono); margin-top: 4px;" translate="no">16.2 µg/mL</div>
+                  <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px;">
+                    <span id="wb-detail-trough-label" style="font-size: 11px; color: #424245;" data-i18n="wb.triage_cmin_label">Nivel Valle (C_mín):</span>
+                    <div id="wb-detail-trough" style="font-size: 18px; font-weight: 800; color: #047857; font-family: var(--font-mono); margin-top: 4px;" translate="no">16.2 mg/L</div>
                   </div>
                 </div>
               </div>
@@ -457,14 +460,14 @@
       <div class="container">
         <header class="function-heading reveal">
           <span data-i18n="feat.b5_kicker">Gestión y conocimiento institucional</span>
-          <h2 data-i18n="feat.b5_title">Herramientas para administrar, evaluar y continuar investigando.</h2>
-          <p data-i18n="feat.b5_desc">PK-Bayes incorpora funciones para gestionar los accesos del centro, revisar el desempeño de los modelos y preparar información longitudinal para análisis posteriores.</p>
+          <h2 data-i18n="feat.b5_title_v35">Aprendizaje local dual y un DataSet NONMEM independiente por fármaco.</h2>
+          <p data-i18n="feat.b5_desc_v35">PK-Bayes recalibra priors institucionales separados por estrato renal (Vancomicina) o banda de peso (Fenitoína y Ácido Valproico), audita MPE/RMSE longitudinal y exporta datasets NONMEM ADVAN2 y CMT 1 sin contaminar covariables.</p>
         </header>
 
         <!-- PopPK Export Console -->
         <div class="wb-console reveal">
           <div class="wb-console-header">
-            <span style="color: #0369a1; font-weight: 700;" data-i18n="wb.poppk_code_title">Dataset Estructurado Listo para Análisis</span>
+            <span style="color: #0066cc; font-weight: 700;" data-i18n="wb.poppk_code_title_v35">DataSet Institucional por Fármaco (NONMEM / Monolix / Python)</span>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <div style="display: flex; gap: 6px;">
                 <button type="button" class="atlas-nav-btn active" data-wb-format="csv" style="padding: 4px 10px; font-size: 11px;" data-i18n="feat.csv">CSV</button>
@@ -481,11 +484,11 @@
           <div class="wb-console-body">
             <!-- Code View Container -->
             <div>
-              <pre class="wb-code-preview" id="wb-code-text" data-i18n="wb.poppk_code_sample">ID,TIME,DV,AMT,RATE,ECOL,AGE,WT,SCR,CLCR
-101,0.0,.,1000,1000,0,63,72.5,1.8,26.4
-101,12.0,15.2,.,.,0,63,72.5,1.8,26.4
-101,12.0,.,750,750,0,63,72.5,1.7,28.1
-101,24.0,16.2,.,.,0,63,72.5,1.7,28.1</pre>
+              <pre class="wb-code-preview" id="wb-code-text" data-i18n="wb.poppk_code_sample_v35">ID,TIME,DV,AMT,RATE,EVID,CMT,AGE,WGT,SEX,SETTING,SCR,CRCL,STRATUM
+101,0.0,-99,1000,1000,1,1,63,72.5,0,1,1.8,26.4,2
+101,12.0,15.2,0,0,0,1,63,72.5,0,1,1.8,26.4,2
+101,12.0,-99,750,750,1,1,63,72.5,0,1,1.7,28.1,2
+101,24.0,16.2,0,0,0,1,63,72.5,0,1,1.7,28.1,2</pre>
             </div>
 
             <!-- Bias & Governance Radar -->
@@ -506,8 +509,8 @@
                 </div>
               </div>
 
-              <div style="font-size: 11px; color: #475569; border-top: 1px solid #f1f5f9; padding-top: 12px;" data-i18n="feat.b5_res_desc">
-                La exportación en CSV facilita el trabajo posterior con herramientas especializadas como NONMEM, Monolix o Python.
+              <div style="font-size: 11px; color: #424245; border-top: 1px solid #e0e0e0; padding-top: 12px;" data-i18n="feat.b5_res_desc_v35">
+                Cada fármaco genera su propio archivo CSV con convención NONMEM estándar (ADVAN2 para Fenitoína y Valproico, CMT 1 para Vancomicina y -99 para covariables no registradas).
               </div>
             </div>
           </div>

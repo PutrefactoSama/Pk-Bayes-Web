@@ -1,168 +1,134 @@
 ---
-name: PK-Bayes Precision Clinical Design System
-description: Fusion of Apple Pro Health & Framer Interactive Telemetry for High-Complexity Clinical Pharmacometrics
+name: PK-Bayes Apple Clinical Precision Design System
+description: Apple Human Interface Guidelines specification (from awesome-design-md) adapted for Bayesian Clinical Pharmacometrics, Multi-Drug TDM (Vancomycin, Phenytoin, Valproic Acid), and Institutional Adaptive Learning.
+version: 3.5.0
+source_brand: apple (awesome-design-md/design-md/apple/DESIGN.md)
 colors:
-  primary: "#0284c7"
-  primary-deep: "#0369a1"
-  primary-electric: "#2563eb"
-  accent-cyan: "#0ea5e9"
-  accent-cyan-light: "#e0f2fe"
-  accent-emerald: "#059669"
-  accent-emerald-light: "#ecfdf5"
-  accent-emerald-soft: "#dcfce7"
-  accent-amber: "#d97706"
-  accent-amber-light: "#fffbeb"
-  accent-amber-soft: "#fef3c7"
-  accent-slate: "#475569"
-  accent-slate-light: "#f1f5f9"
-  accent-teal: "#0d9488"
-  accent-teal-light: "#f0fdfa"
-  accent-cyan-border: "#bae6fd"
-  danger-red: "#dc2626"
-  neutral-surface: "#ffffff"
-  neutral-subtle: "#f8fafc"
-  neutral-border: "#e2e8f0"
-  neutral-border-subtle: "#f1f5f9"
-  neutral-text: "#091e42"
-  neutral-slate-dark: "#334155"
-  neutral-muted: "#475569"
-  neutral-slate: "#64748b"
-  neutral-slate-light: "#cbd5e1"
-  neutral-dark-surface: "#0b1329"
-  neutral-dark-card: "#0f172a"
-  neutral-dark-border: "#1e293b"
+  primary: "#0066cc"
+  primary-focus: "#0071e3"
+  primary-dark: "#004c99"
+  primary-on-dark: "#2997ff"
+  ink: "#1d1d1f"
+  body: "#1d1d1f"
+  text-secondary: "#424245"
+  text-muted: "#59595e"
+  canvas: "#ffffff"
+  canvas-parchment: "#f5f5f7"
+  surface-pearl: "#fafafc"
+  surface-tile-dark: "#1d1d1f"
+  surface-tile-dark-2: "#252527"
+  hairline: "#e0e0e0"
+  divider-soft: "#f0f0f0"
+  chip-gray: "#d2d2d7"
+  clinical-emerald: "#047857"
+  clinical-emerald-subtle: "#ecfdf5"
+  clinical-amber: "#9a4d00"
+  clinical-amber-subtle: "#fffbeb"
+  clinical-violet: "#6d28d9"
+  clinical-violet-subtle: "#f3e8ff"
+  clinical-crimson: "#c00000"
+  clinical-crimson-subtle: "#fef2f2"
 typography:
-  display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 4.4vw, 3.6rem)"
-    fontWeight: 800
-    lineHeight: 1.12
-    letterSpacing: "-0.03em"
-  hero:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "clamp(2rem, 3.5vw, 2.75rem)"
-    fontWeight: 800
-    lineHeight: 1.15
-  headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "clamp(1.8rem, 3.2vw, 2.6rem)"
-    fontWeight: 800
-    lineHeight: 1.15
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "clamp(2.05rem, 3.4vw, 3.3rem)"
-    fontWeight: 800
-  h3:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "1.05rem"
-    fontWeight: 700
+  hero-display:
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif"
+    fontSize: "clamp(2.4rem, 4.5vw, 3.5rem)"
+    fontWeight: 600
+    lineHeight: 1.07
+    letterSpacing: "-0.024em"
+  display-lg:
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif"
+    fontSize: "clamp(1.85rem, 3.2vw, 2.5rem)"
+    fontWeight: 600
+    lineHeight: 1.10
+    letterSpacing: "-0.02em"
+  tagline:
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.22
   body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "15px"
-    lineHeight: 1.6
-    letterSpacing: "-0.01em"
-  subhead:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "13.5px"
-  small:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "13px"
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.47
+    letterSpacing: "-0.014em"
   caption:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif"
-    fontSize: "11px"
-  mono:
-    fontFamily: "'SF Mono', 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', ui-monospace, Menlo, Monaco, Consolas, monospace"
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.43
+  fine-print:
+    fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif"
     fontSize: "12px"
-    letterSpacing: "0.02em"
+    fontWeight: 400
+    lineHeight: 1.4
+  mono-telemetry:
+    fontFamily: "'SF Mono', 'SFMono-Regular', 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"
+    fontSize: "12px"
+    fontVariantNumeric: "tabular-nums"
 rounded:
-  xs: "4px"
-  sm: "6px"
-  md: "8px"
-  base: "10px"
-  lg: "12px"
-  xl: "16px"
-  "2xl": "18px"
-  card: "20px"
-  "3xl": "24px"
-  tray: "26px"
+  none: "0px"
+  sm: "8px"
+  md: "11px"
+  lg: "18px"
   pill: "9999px"
 spacing:
-  xs: "6px"
+  xxs: "4px"
+  xs: "8px"
   sm: "12px"
-  md: "20px"
-  lg: "32px"
-  xl: "54px"
+  md: "17px"
+  lg: "24px"
+  xl: "32px"
+  xxl: "48px"
+  section: "72px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.neutral-surface}"
+    textColor: "#ffffff"
     rounded: "{rounded.pill}"
-    padding: "13px 26px"
-  button-glass:
-    backgroundColor: "rgba(255, 255, 255, 0.9)"
-    textColor: "{colors.neutral-text}"
+    padding: "11px 22px"
+    activeTransform: "scale(0.96)"
+  button-secondary-pill:
+    backgroundColor: "{colors.surface-pearl}"
+    textColor: "{colors.primary}"
+    border: "1px solid {colors.chip-gray}"
     rounded: "{rounded.pill}"
-    padding: "13px 26px"
-  card-workstation:
-    backgroundColor: "{colors.neutral-surface}"
-    textColor: "{colors.neutral-text}"
-    rounded: "{rounded.xl}"
-    padding: "24px 28px"
+    padding: "11px 22px"
+    activeTransform: "scale(0.96)"
+  store-utility-card:
+    backgroundColor: "{colors.canvas}"
+    textColor: "{colors.ink}"
+    border: "1px solid {colors.hairline}"
+    rounded: "{rounded.lg}"
+    padding: "24px"
+  sub-nav-frosted:
+    backgroundColor: "rgba(255, 255, 255, 0.82)"
+    backdropFilter: "saturate(180%) blur(20px)"
+    borderBottom: "1px solid rgba(0, 0, 0, 0.08)"
+  footer:
+    backgroundColor: "{colors.canvas-parchment}"
+    textColor: "{colors.text-secondary}"
+    borderTop: "1px solid {colors.hairline}"
+    padding: "56px 0 40px"
 ---
 
-## Overview
+# PK-Bayes: Apple Clinical Precision Design System
 
-PK-Bayes combina la sobriedad, legibilidad y solidez táctil de **Apple Design** (sistemas pro, Apple Health, hardware concentric squircles y tipografía calibrada) con la audacia, micro-canvases en vivo y físicas reactivas de **Framer** (paneles de telemetría oscura, píldoras dinámicas expansibles y carrussels con inercia).
+## 1. Design Philosophy (Apple Human Interface)
+PK-Bayes adopts the official Apple web and Human Interface specification (`awesome-design-md/design-md/apple/DESIGN.md`) synchronized with the production clinical application (`app.pk-bayes.com`):
 
-## Colors
+1. **UI Chrome Recedes so Clinical Data Speaks:** Zero decorative gradients on buttons or text, zero heavy box-shadows on cards, and zero thick left borders. Hierarchy emerges through alternating full-bleed canvases (`#ffffff` Pure White and `#f5f5f7` Apple Parchment) and crisp `1px solid #e0e0e0` hairlines.
+2. **Single Interactive Action Blue (`#0066cc`):** All primary CTAs, interactive links, active segmented pills, and focus indicators share Apple Action Blue (`#0066cc`, WCAG AA > 5.1:1 on both White and Parchment), with `#0071e3` reserved for keyboard focus rings and `#2997ff` for links on dark telemetry consoles.
+3. **Full-Pill Action Grammar (`9999px`) & Tactile Micro-Interaction:** Every primary CTA, secondary ghost pill, and drug switcher uses capsule geometry (`border-radius: 9999px`) and responds to press with `transform: scale(0.96)`.
+4. **Apple Tight Display Typography & Tabular Telemetry:** Headlines use `SF Pro Display` / `Inter` at weight 600-700 with negative tracking (`-0.02em` to `-0.025em`). Body copy runs at an editorial `16px-17px` (`line-height: 1.47-1.55`) in Near-Black Ink (`#1d1d1f`). Monospace (`SF Mono` / `JetBrains Mono`) with `tabular-nums` is strictly reserved for pharmacokinetic parameters, concentrations, intervals, and code.
 
-- **Primary Clinical Blue (`#0284c7`)**: Acción principal, navegación y ajuste analítico.
-- **Electric Sapphire (`#2563eb`)**: Curva continua farmacocinética C(t) e indicadores bayesianos.
-- **Therapeutic Target Emerald (`#059669`)**: Rango en meta (AUC 400-600, Cmin 15-20 µg/mL) y cumplimiento regulatorio.
-- **Deep Navy Text (`#091e42`)**: Tipografía principal con alto contraste (cumple WCAG AAA).
-- **Pro Graphite / Obsidian (`#0b1329`)**: Micro-consolas de telemetría terminal (HL7 FHIR, simulador, MPE).
+## 2. Multi-Drug Clinical Semantics (3 Production Drugs)
+While `#0066cc` governs all UI interactions, clinical data visualizations encode the 3 narrow-therapeutic-index drugs and therapeutic zones with high-contrast WCAG AA semantic tokens:
+- **Vancomycin IV (2-Compartment Renal Kinetics, 5 Models):** Action Blue `#0066cc` curve and Target Emerald `#047857` corridor (`AUC24/MIC 400 - 600 mg*h/L`). Institutional learning stratified across **5 GFR (VFG) ranges**.
+- **Phenytoin Oral/IV (Michaelis-Menten + CYP2C9, 3 Models):** Clinical Amber `#9a4d00` saturation curve (`Vmax`, `Km = 4.0 mg/L` or `6.41 mg/L` neurocritical Li 2019; Grasela 1983 NONMEM), uremia-aware Winter-Tozer albumin correction (`10 - 20 mg/L`), and direct free phenytoin monitoring (`1 - 2 mg/L`). Institutional learning stratified across **6 allometric weight bands**.
+- **Valproic Acid Oral/IV (1-Compartment Bateman + Saturable Binding, 2 Models):** Neuro Violet `#6d28d9` profile (`50 - 100 mg/L`), albumin covariate on apparent clearance `CL/F ~ (ALB/4.0)^-0.873` (Zhang 2024), pediatric age ramp (`1.8x -> 1.0x`), enzyme inducer scaling (`x1.5`), and mandatory comedication check with critical **Carbapenem safety alarm** (`#c00000`) that shields the hospital's learned prior. Institutional learning stratified across **6 allometric weight bands**.
 
-## Typography
-
-- **Display & Headlines**: SF Pro Display / Inter Grotesk con tracking negativo suave (`-0.02em` a `-0.03em`), peso 800 y colores sólidos (prohibidos los degradados en texto).
-- **Body**: SF Pro Text / Inter con longitud óptima de línea (60-70 caracteres) y lectura descansada.
-- **Data & Telemetry**: Monospace ('SF Mono', Menlo) reservado estrictamente para parámetros farmacocinéticos, unidades, tiempos y matrices numéricas.
-
-## Layout
-
-- **Macro-espaciado consistente**: Secciones separadas rítmicamente por `54px 0`, evitando vacíos desproporcionados o apiñamiento.
-- **Double-Bezel Architecture**: Contenedores principales estructurados como bandeja exterior maquinada (`#f8fafc`) con núcleo interior blanco nítido (`#ffffff`).
-- **Apple Asymmetric Bento**: Módulos y pilares organizados en jerarquía funcional, rompiendo cuadrículas repetitivas de tarjetas idénticas.
-- **Editorial Split 2-Col**: Formularios y captación de pilotos integrados con propuesta de valor en dos columnas fluidas.
-
-## Elevation & Depth
-
-- **Elevación Física**: Sombras suaves y difusas basadas en desenfoques amplios con tintes neutros (`0 20px 48px -12px rgba(15, 23, 42, 0.08)`).
-- **Translucidez Vidrio**: `backdrop-filter: blur(20px) saturate(180%)` aplicado a barras flotantes y botones táctiles.
-
-## Shapes
-
-- **Concentric Squircles**: Radio exterior de 24px con radio interior de 16-18px para transiciones armónicas.
-- **Píldoras Hápticas**: Botones de acción y selectores de dosis con radio completo (`rounded-full`) y respuesta física al tacto (`:active scale(0.97)`).
-
-## Components
-
-- **Zenith Clinical Station**: Cockpit principal con lectura instantánea de PTA, AUC y nivel valle con corredores visuales gemelos.
-- **Framer Live Showcase**: Carrusel interactivo drag-to-scroll con micro-canvases SVG en tiempo real y píldoras expansibles.
-- **Simulator Cockpit**: Banco de pruebas con diales hardware y curva vectorial con iluminación graduada.
-- **Drug Comparison Decks**: Tarjetas de alta densidad técnica con modelos bicompartimentales y cinética Michaelis-Menten.
-
-## Do's and Don'ts
-
-### Do's
-- Utilizar colores de texto sólidos y de alto contraste (mínimo 4.5:1 para cuerpo, 3:1 para titulares).
-- Reservar tipografía monospace exclusivamente para datos, dosis y códigos clínicos.
-- Proveer respuesta táctil física en todos los controles interactivos.
-- Mantener paridad total en los 4 idiomas de la plataforma (ES, EN, ZH, JA).
-
-### Don'ts
-- No utilizar degradados en texto (`background-clip: text`), prohibido por ser un cliché de baja legibilidad.
-- No utilizar bordes gruesos laterales en tarjetas (`border-left: 4px`), tell típico de interfaces genéricas.
-- No utilizar guiones largos o medios (`—` o `–`).
-- No emplear animaciones de propiedades de layout como `width` o `height` (usar `transform` y `opacity`).
+## 3. Strict Guardrails
+- Maintain 100% WCAG AA contrast (>= 4.5:1 for normal text, >= 3.0:1 for large display headlines) verified in Chromium via `node tools/auditar-contraste.mjs`.
+- Maintain 100% translation parity across `es`, `en`, `zh`, and `ja` verified via `python3 tools/auditar-i18n.py`.
+- Never use decorative text gradients (`background-clip: text`), `border-left: 4px` card stripes, or em/en dashes.

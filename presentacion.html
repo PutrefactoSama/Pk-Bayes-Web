@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="deck.meta_title">Presentación Institucional · PK-Bayes CDSS v3.2</title>
-  <meta name="description" content="Presentación interactiva y clínica sobre PK-Bayes: Sistema de Apoyo a la Decisión Clínica en Farmacocinética Bayesiana de Precisión.">
-  <meta name="theme-color" content="#0369a1">
+  <title data-i18n="deck.meta_title">Presentación Institucional · PK-Bayes CDSS v3.5</title>
+  <meta name="description" content="Presentación interactiva y clínica sobre PK-Bayes: Sistema de Apoyo a la Decisión Clínica en Farmacocinética Bayesiana para Vancomicina, Fenitoína y Ácido Valproico.">
+  <meta name="theme-color" content="#0066cc">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,19 +14,19 @@
   <link rel="stylesheet" href="assets/css/styles.css">
   <style>
     :root {
-      --canvas-bg: #f8fafc;
+      --canvas-bg: #f5f5f7;
       --card-bg: #ffffff;
-      --bezel-outer: #f1f5f9;
-      --border-color: #e2e8f0;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #475569;
-      --brand-cyan: #0369a1;
-      --brand-sapphire: #2563eb;
+      --bezel-outer: #fafafc;
+      --border-color: #e0e0e0;
+      --text-primary: #1d1d1f;
+      --text-secondary: #424245;
+      --text-muted: #59595e;
+      --brand-cyan: #0066cc;
+      --brand-sapphire: #0071e3;
       --brand-emerald: #047857;
-      --accent-amber: #b45309;
-      --accent-rose: #dc2626;
-      --brand-purple: #7c3aed;
+      --accent-amber: #9a4d00;
+      --accent-rose: #c00000;
+      --brand-purple: #6d28d9;
       --spring-easing: cubic-bezier(0.16, 1, 0.3, 1);
     }
     *, *::before, *::after {
@@ -525,7 +525,7 @@
         <img src="assets/img/logo-icon-256.png" alt="PK-Bayes" data-i18n-alt="a11y.pk_bayes_logo">
         <span class="deck-title" data-i18n="nav.brand_title">PK-Bayes</span>
       </a>
-      <span class="deck-badge" data-i18n="deck.badge_pitch">CDSS v3.2 · Pitch Institucional</span>
+      <span class="deck-badge" data-i18n="deck.badge_pitch">CDSS v3.5 · Pitch Institucional</span>
     </div>
 
     <div class="deck-actions">
@@ -597,7 +597,7 @@
       {
         id: 1,
         dark: false,
-        pill: "CDSS v3.2 · SISTEMA CLÍNICO DE APOYO A LA DECISIÓN",
+        pill: "CDSS v3.5 · SISTEMA CLÍNICO DE APOYO A LA DECISIÓN",
         title: "PK-Bayes: Farmacocinética Bayesiana Individualizada",
         subtitle: "Optimización posológica de precisión en UCI guiada por modelos poblacionales e inferencia MAP.",
         notes: "Comenzar destacando la necesidad de precisión farmacocinética en pacientes de alta complejidad. PK-Bayes es un CDSS probado a la cabecera del paciente que resuelve el desfasaje entre la dosis estándar fija y la farmacodinámica real en UPC/UCI.",
@@ -743,39 +743,39 @@
       {
         id: 5,
         dark: false,
-        pill: "CATÁLOGO TERAPÉUTICO ESPECIALIZADO",
-        title: "Farmacopea y Modelos Poblacionales Validados",
-        subtitle: "Modelos multi-compartimentales y cinéticas no lineales para antimicrobianos críticos.",
-        notes: "Destacar la versatilidad: cubre vancomicina por AUC, aminoglucósidos por ODA, betalactámicos en infusión continua para fT > CIM y fenitoína no lineal con corrección de Michaelis-Menten.",
+        pill: "CATÁLOGO TERAPÉUTICO EN PRODUCCIÓN",
+        title: "Farmacopea Validada y Aprendizaje Institucional Dual",
+        subtitle: "10 modelos poblacionales en producción para Vancomicina, Fenitoína y Ácido Valproico.",
+        notes: "Destacar los 3 fármacos activos en producción: Vancomicina (5 modelos bicompartimentales + VFG dinámica y TRRC), Fenitoína no lineal (3 modelos Michaelis-Menten + CYP2C9, Winter-Tozer sensible a uremia y nivel libre directo) y Ácido Valproico (Bateman 1C oral/IV, albúmina mecanística y escudo ante carbapenémicos).",
         html: `
           <div class="slide-body" style="grid-template-columns: 1.1fr 0.9fr; align-items: center;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-cyan);">GLICOPÉPTIDOS</span>
-                  <div class="scard-title">Vancomicina (2-Comp)</div>
-                  <p class="scard-desc">AUC24/CIM 400-600 según consenso ASHP/IDSA 2020. Perfusión continua o intermitente.</p>
+                  <span class="scard-tag" style="color: var(--brand-cyan);">GLICOPÉPTIDOS · 5 MODELOS 2C</span>
+                  <div class="scard-title">Vancomicina (AUC24 400-600)</div>
+                  <p class="scard-desc">Consenso ASHP/IDSA 2020 (Goti, Thomson, Rodvold, Yamamoto e Institucional VFG con HD/TRRC).</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-emerald);">AMINOGLUCÓSIDOS</span>
-                  <div class="scard-title">Amikacina / Genta (ODA)</div>
-                  <p class="scard-desc">Dosis única diaria: Cmax/CIM >= 8-10 con minimización de valle (< 1 µg/mL) para evitar nefrotoxicidad.</p>
+                  <span class="scard-tag" style="color: var(--accent-amber);">NO LINEALES · 3 MODELOS MM</span>
+                  <div class="scard-title">Fenitoína (CYP2C9 + Libre)</div>
+                  <p class="scard-desc">Michaelis-Menten (Winter, Neurocrítico Km 6.41, Grasela 1983), uremia y nivel libre directo (1-2 mg/L).</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-purple);">BETALACTÁMICOS</span>
-                  <div class="scard-title">Meropenem / Pip-Tazo</div>
-                  <p class="scard-desc">Optimización de %fT > CIM >= 100% mediante perfusiones extendidas o continuas en neutropenia.</p>
+                  <span class="scard-tag" style="color: var(--brand-purple);">ANTIEPILÉPTICOS · NUEVO</span>
+                  <div class="scard-title">Ácido Valproico (50-100 mg/L)</div>
+                  <p class="scard-desc">Bateman 1C oral/IV, covariable mecanística de albúmina (ALB^-0.873) y alarma ante carbapenémicos.</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--accent-amber);">NO LINEALES</span>
-                  <div class="scard-title">Fenitoína (Sheiner-Tozer)</div>
-                  <p class="scard-desc">Cinética saturable Michaelis-Menten (Vmax, Km) con ajuste estricto por hipoalbuminemia y uremia.</p>
+                  <span class="scard-tag" style="color: var(--brand-emerald);">APRENDIZAJE LOCAL DUAL</span>
+                  <div class="scard-title">Priors del Propio Hospital</div>
+                  <p class="scard-desc">5 estratos VFG y 6 bandas de peso (n >= 10) con exportación NONMEM independiente por fármaco.</p>
                 </div>
               </div>
             </div>
@@ -1121,7 +1121,7 @@
               <div class="scard-core" style="background: #ffffff; border-color: var(--border-color);">
                 <span class="scard-tag" style="color: var(--brand-cyan);">1. WORKSHOP TÉCNICO</span>
                 <div class="scard-title" style="margin-top: 6px;">Estación Clínica en Vivo</div>
-                <p class="scard-desc" style="margin-bottom: 16px;">Demostración interactiva con casos reales de vancomicina, betalactámicos y fenitoína en nuestro simulador.</p>
+                <p class="scard-desc" style="margin-bottom: 16px;">Demostración interactiva con casos reales de vancomicina, fenitoína y ácido valproico en nuestro simulador.</p>
                 <a href="https://pk-bayes.onrender.com" target="_blank" style="color: var(--brand-cyan); font-weight: 700; text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">Abrir Estación Clínica ↗</a>
               </div>
             </div>

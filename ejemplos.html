@@ -1,9 +1,9 @@
-<!DOCTYPE html><html lang="es" data-i18n-title="meta.title_cases" data-i18n-desc="meta.desc_cases"><head><meta charset="UTF-8"><title data-i18n="meta.title_cases">Casos clínicos - PK-Bayes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Casos ilustrativos que muestran cómo PK-Bayes apoya el seguimiento farmacocinético."><meta name="theme-color" content="#0369a1"><link rel="icon" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css"></head><body>
+<!DOCTYPE html><html lang="es" data-i18n-title="meta.title_cases" data-i18n-desc="meta.desc_cases"><head><meta charset="UTF-8"><title data-i18n="meta.title_cases">Casos clínicos - PK-Bayes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Casos clínicos interactivos de PK-Bayes: Vancomicina en fallo renal y TRRC, Fenitoína libre y CYP2C9, y Ácido Valproico con escudo carbapenémico."><meta name="theme-color" content="#0066cc"><link rel="icon" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css"></head><body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
 <header class="site-header">
     <div class="container">
       <div class="nav-row">
-        <a href="index.html" class="brand" aria-label="PK-Bayes, inicio" data-i18n-aria-label="a11y.pk_bayes_inicio"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt="PK-Bayes" data-i18n-alt="a11y.pk_bayes_logo"><div class="brand-text"><div class="brand-row"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-badge" data-i18n="nav.cdss_badge">CDSS v3.2</span></div><span class="brand-sub" data-i18n="nav.precision_sub">Precision Dosing &amp; Pharmacometrics</span></div></a>
+        <a href="index.html" class="brand" aria-label="PK-Bayes, inicio" data-i18n-aria-label="a11y.pk_bayes_inicio"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt="PK-Bayes" data-i18n-alt="a11y.pk_bayes_logo"><div class="brand-text"><div class="brand-row"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-badge" data-i18n="nav.cdss_badge">CDSS v3.5</span></div><span class="brand-sub" data-i18n="nav.precision_sub">Precision Dosing &amp; Pharmacometrics</span></div></a>
         <nav class="nav-links" aria-label="Navegación principal" data-i18n-aria-label="a11y.navegacion_principal"><a href="index.html" data-i18n="cases.bc_home">Inicio</a><a href="funcionalidades.html" data-i18n="func.bc_func">Funcionalidades</a><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a><a href="ejemplos.html" class="active" data-i18n="cases.bc_cases">¡Ejecuta ya!</a><a href="precios.html" data-i18n="nav.cta">Empezar ahora</a></nav>
         <div class="nav-actions"><a href="acceso.html" class="btn-stitch-glass hide-mobile" data-i18n="nav.portal_clinico">Portal Clínico</a><a href="index.html#simulador" class="btn-stitch-primary" data-i18n="nav.solicitar_piloto">Solicitar Piloto</a><div class="lang-selector"><button class="lang-btn" type="button" aria-label="Cambiar idioma" data-i18n-aria-label="a11y.cambiar_idioma"><svg class="lang-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span class="lang-current-label">Español</span><svg class="lang-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></button><div class="lang-dropdown"><button type="button" class="lang-item active" data-lang="es"><span class="lang-flag">🇪🇸</span> <span>Español</span><span class="lang-check">✓</span></button><button type="button" class="lang-item" data-lang="en"><span class="lang-flag">🇺🇸</span> <span>English</span><span class="lang-check">✓</span></button><button type="button" class="lang-item" data-lang="zh"><span class="lang-flag">🇨🇳</span> <span>中文</span><span class="lang-check">✓</span></button><button type="button" class="lang-item" data-lang="ja"><span class="lang-flag">🇯🇵</span> <span>日本語</span><span class="lang-check">✓</span></button></div></div><button class="nav-toggle" aria-label="Abrir menú" data-i18n-aria-label="a11y.abrir_menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
       </div>
@@ -128,31 +128,37 @@
     </div>
   </section>
 
-  <!-- Interactive Case 02: Hipoalbuminemia y Cinética No Lineal de Fenitoína -->
+  <!-- Interactive Case 02: Fenitoína Libre, Uremia y Farmacogenética CYP2C9 -->
   <section class="section section-alt" id="caso-fenitoina">
     <div class="container">
       <div class="wb-console">
         <div class="wb-console-header">
           <div>
-            <h2 style="font-size: 18px; font-weight: 700; color: #0f172a; margin: 0;" data-i18n="caseflow.c2_feni_title">Caso 02: Hipoalbuminemia y Cinética No Lineal de Fenitoína</h2>
+            <h2 style="font-size: 18px; font-weight: 700; color: #1d1d1f; margin: 0;" data-i18n="caseflow.c2_feni_title_v35">Caso 02: Fenitoína No Lineal, Uremia, Nivel Libre y CYP2C9</h2>
           </div>
-          <span class="wb-badge-pill wb-badge-amber" data-i18n="case.fenitoina_fase_1">Fenitoína · Fase 1</span>
+          <span class="wb-badge-pill wb-badge-amber" data-i18n="case.fenitoina_mm_cyp">Fenitoína · Michaelis-Menten + CYP2C9</span>
         </div>
 
-        <div class="wb-console-body">
-          <p style="font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c2_feni_desc">Ajuste de concentración medida total mediante ecuación de Sheiner-Tozer para evitar infradosificación o sobredosis en pacientes con albúmina baja.</p>
+        <div class="wb-console-body" style="grid-template-columns: 1fr;">
+          <p style="font-size: 13px; color: #424245; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c2_feni_desc_v35">En hipoalbuminemia (Alb &lt; 3.0 g/dL), insuficiencia renal avanzada (CrCl &lt; 20 mL/min o diálisis) o paciente neurocrítico (Km = 6.41 mg/L), el nivel total engaña. PK-Bayes corrige por Winter-Tozer sensible a uremia, ajusta Vmax por genotipo CYP2C9 (CPIC 2020) y acepta fenitoína libre directa sin doble corrección.</p>
           
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
-            <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px;">
-              <span style="font-size: 11px; font-weight: 700; color: #475569; text-transform: uppercase;" data-i18n="case.el_nivel_total_parece_adecua">El nivel total parece adecuado, pero la albúmina es baja.</span>
-              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #0f172a;">10.0 µg/mL</div>
-              <p style="font-size: 12px; color: #475569; margin: 0;" data-i18n="case.la_concentracion_total_puede">La concentración total puede subestimar la fracción farmacológicamente activa.</p>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
+              <span style="font-size: 11px; font-weight: 700; color: #424245; text-transform: uppercase;" data-i18n="case.el_nivel_total_parece_adecua">El nivel total parece adecuado, pero la albúmina es baja.</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #1d1d1f;" data-i18n="case.feni_val_total">10.0 mg/L (Total)</div>
+              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.la_concentracion_total_puede">La concentración total puede subestimar la fracción farmacológicamente activa.</p>
             </div>
 
-            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 18px;">
-              <span style="font-size: 11px; font-weight: 700; color: #b45309; text-transform: uppercase;" data-i18n="caseflow.c2_calc_label">Cálculo Corrección Sheiner-Tozer:</span>
-              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #b45309;">18.5 µg/mL</div>
-              <p style="font-size: 12px; color: #78350f; margin: 0;" data-i18n="case.el_nivel_medido_refleja_real">¿El nivel medido refleja realmente la exposición relevante del paciente?</p>
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px;">
+              <span style="font-size: 11px; font-weight: 700; color: #9a4d00; text-transform: uppercase;" data-i18n="caseflow.c2_calc_label_uremia">Winter-Tozer + Ajuste por Uremia:</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #9a4d00;" data-i18n="case.feni_val_corr">18.5 mg/L (Corregida)</div>
+              <p style="font-size: 12px; color: #78350f; margin: 0;" data-i18n="case.feni_uremia_warn">Detecta CrCl &lt; 20 mL/min o TRRC (coeficiente 0.1) y alerta cuando medir fracción libre es indispensable.</p>
+            </div>
+
+            <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 18px;">
+              <span style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;" data-i18n="case.feni_free_direct_title">Ingreso Directo de Fenitoína Libre:</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #047857;" data-i18n="case.feni_val_free">1.8 mg/L (Diana 1 - 2)</div>
+              <p style="font-size: 12px; color: #065f46; margin: 0;" data-i18n="case.feni_free_direct_desc">Ajuste MAP directo contra la fracción libre activa y multiplicador CYP2C9 (*1/*3 o *3/*3) para evitar neurotoxicidad.</p>
             </div>
           </div>
         </div>
@@ -193,39 +199,77 @@
     </div>
   </section>
 
-  <!-- Case 04: Cohorte & PopPK Research -->
-  <section class="section section-alt" id="caso-cohorte">
+  <!-- Interactive Case 04: Ácido Valproico, Hipoalbuminemia y Escudo ante Carbapenémicos -->
+  <section class="section section-alt" id="caso-valproico">
+    <div class="container">
+      <div class="wb-console">
+        <div class="wb-console-header">
+          <div>
+            <h2 style="font-size: 18px; font-weight: 700; color: #1d1d1f; margin: 0;" data-i18n="caseflow.c4_valpro_title">Caso 04: Ácido Valproico, Hipoalbuminemia y Alarma Crítica por Carbapenémicos</h2>
+          </div>
+          <span class="wb-badge-pill wb-badge-violet" data-i18n="case.valproico_badge">Ácido Valproico · Nuevo Módulo</span>
+        </div>
+
+        <div class="wb-console-body" style="grid-template-columns: 1fr;">
+          <p style="font-size: 13px; color: #424245; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c4_valpro_desc">Paciente crítico con estatus epiléptico en pauta de valproato (500 mg cada 12h, diana ILAE 50 - 100 mg/L) e hipoalbuminemia (2.6 g/dL) a quien se inicia Meropenem. PK-Bayes modela el efecto mecanístico de la albúmina sobre CL/F y activa una barrera clínica e institucional inmediata.</p>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+            <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
+              <span style="font-size: 11px; font-weight: 700; color: #6d28d9; text-transform: uppercase;" data-i18n="case.valpro_alb_title">Efecto Mecanístico Albúmina (Zhang 2024):</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #1d1d1f;" data-i18n="case.valpro_alb_formula">CL/F x 1.46 (Alb 2.6 g/dL)</div>
+              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_alb_desc">Con unión saturable (&ge; 90 mg/L o Alb &lt; 3.0 g/dL), el aclaramiento aparente sube y la concentración total cae aunque la fracción libre permanezca alta.</p>
+            </div>
+
+            <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 18px;">
+              <span style="font-size: 11px; font-weight: 700; color: #c00000; text-transform: uppercase;" data-i18n="case.valpro_carba_title">Interacción Crítica con Meropenem:</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #c00000;" data-i18n="case.valpro_carba_drop">-80% en &lt; 24h (16.4 mg/L)</div>
+              <p style="font-size: 12px; color: #7f1d1d; margin: 0;" data-i18n="case.valpro_carba_desc">Alarma clínica obligatoria: escalar la dosis de ácido valproico NO revierte la caída inducida por carbapenémicos (Wu 2016). Evita escaladas fútiles y crisis.</p>
+            </div>
+
+            <div style="background: #fafafc; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
+              <span style="font-size: 11px; font-weight: 700; color: #0066cc; text-transform: uppercase;" data-i18n="case.valpro_shield_title">Protección del Prior Institucional:</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #0066cc;" data-i18n="case.valpro_shield_val">6 Bandas de Peso Protegidas</div>
+              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_shield_desc">PK-Bayes excluye automáticamente los episodios con carbapenémicos del aprendizaje local para no sesgar el CL/F institucional del hospital.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case 05: Cohorte & PopPK Research -->
+  <section class="section" id="caso-cohorte">
     <div class="container feature-showcase">
       <div class="feature-copy reveal">
         <span class="feature-kicker" data-i18n="case.caso_04_investigacion">Investigación clínica</span>
-        <h2 data-i18n="case.revisar_el_desempeno_en_una_">Revisar el desempeño en una cohorte institucional.</h2>
-        <p class="lead" data-i18n="case.un_equipo_de_farmacocinetica">Un equipo de farmacocinética desea saber si los modelos de referencia representan adecuadamente a sus pacientes. PK-Bayes ayuda a agrupar observaciones, revisar la concordancia predictiva y preparar la información para un análisis poblacional más profundo.</p>
+        <h2 data-i18n="case.revisar_el_desempeno_v35">Auditar MPE/RMSE y exportar datasets NONMEM por fármaco.</h2>
+        <p class="lead" data-i18n="case.un_equipo_de_farmacocinetica_v35">Tu equipo de farmacocinética evalúa en tiempo real la precisión predictiva en Vancomicina, Fenitoína y Ácido Valproico, recalibra los modelos locales al superar n &ge; 10 pacientes por estrato y descarga matrices limpias listas para publicación e investigación PopPK.</p>
         <ul class="benefit-list">
-          <li data-i18n="case.seleccionar_una_cohorte_y_un">Seleccionar una cohorte y un periodo de análisis.</li>
-          <li data-i18n="case.comparar_predicciones_con_ob">Comparar predicciones con observaciones reales.</li>
-          <li data-i18n="case.exportar_datos_estructurados">Exportar datos estructurados para NONMEM o Monolix.</li>
+          <li data-i18n="case.cohorte_b1_v35">Aprendizaje dual: 5 estratos VFG (Vancomicina) y 6 bandas de peso (Fenitoína y Valproico).</li>
+          <li data-i18n="case.cohorte_b2_v35">Auditoría longitudinal separada por fármaco con métricas MPE (sesgo) y RMSE (precisión).</li>
+          <li data-i18n="case.cohorte_b3_v35">Un DataSet CSV/NONMEM independiente por fármaco (ADVAN2 y CMT 1 con convención -99).</li>
         </ul>
       </div>
       <div class="capability-visual reveal">
         <div class="cohort-stack">
-          <div><span data-i18n="case.pacientes">Pacientes</span><strong data-i18n="case.cohorte_seleccionada">Cohorte seleccionada</strong></div>
-          <div><span data-i18n="ui.evaluacion">Evaluación</span><strong data-i18n="case.desempeno_predictivo">Desempeño predictivo</strong></div>
-          <div><span data-i18n="case.salida">Salida</span><strong data-i18n="case.base_para_analisis_poppk">Base para análisis PopPK</strong></div>
+          <div><span data-i18n="case.pacientes">Pacientes</span><strong data-i18n="case.cohorte_dual_strong">5 Estratos VFG + 6 Bandas Peso</strong></div>
+          <div><span data-i18n="ui.evaluacion">Evaluación</span><strong data-i18n="case.desempeno_3_farmacos">MPE y RMSE en los 3 Fármacos</strong></div>
+          <div><span data-i18n="case.salida">Salida</span><strong data-i18n="case.base_nonmem_separada">DataSets NONMEM por Fármaco</strong></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- CTA Band -->
-  <section class="section">
+  <section class="section section-alt">
     <div class="container">
       <div class="cta-band cta-band-premium reveal">
         <div>
           <span class="eyebrow" data-i18n="case.explorar_la_plataforma">Explorar la plataforma</span>
-          <h2 data-i18n="case.prueba_el_flujo_con_un_entor">Prueba el flujo con un entorno controlado.</h2>
-          <p data-i18n="case.la_prueba_gratuita_tiene_una">La prueba gratuita tiene una duración de 15 días.</p>
+          <h2 data-i18n="case.cta_title_v35">Lleva estos 3 módulos clínicos a tu hospital hoy mismo.</h2>
+          <p data-i18n="case.cta_desc_v35">Activa 15 días de prueba gratuita con Vancomicina, Fenitoína y Ácido Valproico habilitados, sin tarjeta de crédito.</p>
         </div>
-        <a href="precios.html" class="btn btn-primary btn-lg" data-i18n="ui.comenzar_prueba">Comenzar prueba</a>
+        <a href="precios.html" class="btn btn-primary btn-lg" data-i18n="hero.cta_trial_15d">Iniciar prueba gratuita 15 días</a>
       </div>
     </div>
   </section>
