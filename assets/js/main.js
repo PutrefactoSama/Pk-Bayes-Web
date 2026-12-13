@@ -806,12 +806,30 @@
       const email = String(fields.get("email") || "").trim();
       const organization = String(fields.get("organization") || "").trim();
       const role = String(fields.get("role") || "").trim();
+      const phone = String(fields.get("phone") || "").trim();
+      const whatsapp = String(fields.get("whatsapp") || "No").trim();
+      const phoneDigits = phone.replace(/[^\d]/g, "");
       const lang = document.documentElement.lang || "es";
 
       const defaultBtnLabel = i18nT("lead.submit") || submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = i18nT("lead.sending") || "Enviando solicitud…";
       setStatus("is-sending", i18nT("lead.sending") || "Enviando solicitud…");
+
+      const messageLines = [
+        `Solicitud de piloto institucional (15 días) recibida desde pk-bayes.com`,
+        `------------------------------------------------------------`,
+        `Nombre: ${name}`,
+        `Correo institucional: ${email}`,
+        `Hospital o institución: ${organization}`,
+        `Rol profesional: ${role}`,
+        `Número de contacto: ${phone}`,
+        `¿Contactar por WhatsApp?: ${whatsapp}`,
+      ];
+      if (whatsapp === "Sí" && phoneDigits.length >= 8) {
+        messageLines.push(`Enlace directo WhatsApp: https://wa.me/${phoneDigits}`);
+      }
+      messageLines.push(`Idioma del sitio: ${lang}`);
 
       const payload = {
         access_key: accessKey,
@@ -822,17 +840,11 @@
         email,
         organization,
         role,
+        phone,
+        whatsapp,
         language: lang,
         source_url: window.location.href,
-        message: [
-          `Solicitud de piloto institucional (15 días) recibida desde pk-bayes.com`,
-          `------------------------------------------------------------`,
-          `Nombre: ${name}`,
-          `Correo institucional: ${email}`,
-          `Hospital o institución: ${organization}`,
-          `Rol profesional: ${role}`,
-          `Idioma del sitio: ${lang}`,
-        ].join("\n"),
+        message: messageLines.join("\n"),
         botcheck: false,
       };
 
