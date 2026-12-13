@@ -5964,10 +5964,15 @@ main [id] { scroll-margin-top: 90px; }
 .pk-controls { display: grid; gap: 15px; }
 .pk-controls p, .pk-renal p, .pk-flow p { color: #424245; margin-top: 8px; font-size: .96rem; line-height: 1.55; }
 .pk-controls label, .pk-contact label, .pk-mix label { font-size: .9rem; font-weight: 550; color: #333338; }
-.pk-controls select, .pk-contact input, .pk-contact select {
+.pk-controls select, .pk-contact input, .pk-contact select, .pk-contact textarea {
   margin-top: 6px; background: #fff; padding: 10px 12px; border: 1px solid #b6bec7;
   color: #1d1d1f; font: inherit; font-weight: 450; font-size: 1rem;
   border-radius: 10px; width: 100%; min-height: 46px;
+}
+.pk-contact textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.45;
 }
 .pk-results .pk-values strong { font-size: clamp(1.15rem, 2vw, 1.65rem); }
 .pk-mix label { margin-top: 24px; }
@@ -5982,7 +5987,7 @@ main [id] { scroll-margin-top: 90px; }
 .pk-flow article > span { font-size: .88rem; font-weight: 600; color: #005cb8; margin-bottom: 14px; }
 .pk-flow p { flex: 1; margin-bottom: 15px; }
 .pk-contact { grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: end; }
-.pk-contact > :is(p, button) { grid-column: 1 / -1; }
+.pk-contact > :is(p, button, .pk-field-full, .pk-receipt) { grid-column: 1 / -1; }
 .pk-contact [role=status] {
   color: #005cb8;
   font-weight: 600;
@@ -6066,6 +6071,30 @@ main [id] { scroll-margin-top: 90px; }
   border-color: #0066cc;
   background: #f2f7ff;
   color: #005cb8;
+}
+.pk-receipt {
+  background: #ffffff;
+  border: 1px solid rgba(4, 120, 87, 0.22);
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-size: .88rem;
+  color: #1d1d1f;
+  line-height: 1.5;
+}
+.pk-receipt-title {
+  font-weight: 700;
+  color: #047857;
+  margin-bottom: 8px;
+  font-size: .9rem;
+}
+.pk-receipt-list {
+  display: grid;
+  gap: 4px;
+  color: #424245;
+}
+.pk-receipt-list strong {
+  color: #1d1d1f;
+  font-weight: 600;
 }
 .pk-renal { padding: 16px 0 24px; }
 @media (max-width: 1439px) {

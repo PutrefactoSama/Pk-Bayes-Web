@@ -779,6 +779,7 @@
 
     const submitBtn = leadForm.querySelector('button[type="submit"]');
     const statusEl = leadForm.querySelector('[role="status"]');
+    const receiptEl = document.getElementById("pilot-receipt");
     if (!submitBtn || !statusEl) return;
 
     submitBtn.disabled = false;
@@ -788,6 +789,28 @@
       if (type) statusEl.classList.add(type);
       statusEl.textContent = message;
       statusEl.hidden = false;
+    };
+
+    const renderReceipt = (items) => {
+      if (!receiptEl) return;
+      receiptEl.innerHTML = "";
+      const title = document.createElement("div");
+      title.className = "pk-receipt-title";
+      title.textContent = i18nT("lead.receipt_title") || "Resumen de tu solicitud enviada";
+      const list = document.createElement("div");
+      list.className = "pk-receipt-list";
+      items.forEach(([label, value]) => {
+        if (!value) return;
+        const row = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        row.appendChild(strong);
+        row.appendChild(document.createTextNode(value));
+        list.appendChild(row);
+      });
+      receiptEl.appendChild(title);
+      receiptEl.appendChild(list);
+      receiptEl.hidden = false;
     };
 
     leadForm.addEventListener("submit", async (event) => {
@@ -808,12 +831,14 @@
       const role = String(fields.get("role") || "").trim();
       const phone = String(fields.get("phone") || "").trim();
       const whatsapp = String(fields.get("whatsapp") || "No").trim();
+      const comments = String(fields.get("comments") || "").trim();
       const phoneDigits = phone.replace(/[^\d]/g, "");
       const lang = document.documentElement.lang || "es";
 
       const defaultBtnLabel = i18nT("lead.submit") || submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = i18nT("lead.sending") || "Enviando solicitud…";
+      if (receiptEl) receiptEl.hidden = true;
       setStatus("is-sending", i18nT("lead.sending") || "Enviando solicitud…");
 
       const messageLines = [
@@ -829,6 +854,9 @@
       if (whatsapp === "Sí" && phoneDigits.length >= 8) {
         messageLines.push(`Enlace directo WhatsApp: https://wa.me/${phoneDigits}`);
       }
+      if (comments) {
+        messageLines.push(`Comentarios: ${comments}`);
+      }
       messageLines.push(`Idioma del sitio: ${lang}`);
 
       const payload = {
@@ -842,6 +870,7 @@
         role,
         phone,
         whatsapp,
+        comments: comments || "(Sin comentarios)",
         language: lang,
         source_url: window.location.href,
         message: messageLines.join("\n"),
@@ -860,6 +889,15 @@
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.success) {
           setStatus("is-success", i18nT("lead.success"));
+          renderReceipt([
+            [i18nT("lead.name_ph") || "Nombre", name],
+            [i18nT("lead.email_ph") || "Correo", email],
+            [i18nT("lead.hospital_ph") || "Institución", organization],
+            [i18nT("a11y.rol_profesional") || "Rol", role],
+            [i18nT("lead.phone_ph") || "Teléfono", phone],
+            [i18nT("lead.whatsapp_q") || "WhatsApp", whatsapp === "Sí" ? (i18nT("lead.yes") || "Sí") : (i18nT("lead.no") || "No")],
+            [i18nT("lead.comments_label") || "Comentarios", comments],
+          ]);
           leadForm.reset();
         } else {
           throw new Error(data.message || "Error al enviar el formulario");
