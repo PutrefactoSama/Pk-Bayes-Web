@@ -22,6 +22,10 @@ window.PKBAYES_CONFIG = {
   // Email de contacto comercial / soporte
   CONTACT_EMAIL: "pabloisaezr@gmail.com",
 
+  // Envío automático del formulario de piloto (Web3Forms -> pabloisaezr@gmail.com)
+  WEB3FORMS_ENDPOINT: "https://api.web3forms.com/submit",
+  WEB3FORMS_ACCESS_KEY: "ef59e4fc-466c-4970-8637-39ca523ce1b2",
+
   // OPCIÓN A: Enlace de pago directo de Stripe (Payment Link)
   // Si tienes un Payment Link de Stripe, pégalo aquí:
   STRIPE_PAYMENT_LINK: "https://buy.stripe.com/test_cNi5kv8ns6BUgZHgoNeQM01",

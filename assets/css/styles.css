@@ -5983,7 +5983,28 @@ main [id] { scroll-margin-top: 90px; }
 .pk-flow p { flex: 1; margin-bottom: 15px; }
 .pk-contact { grid-template-columns: repeat(2, 1fr); gap: 18px; align-items: end; }
 .pk-contact > :is(p, button) { grid-column: 1 / -1; }
-.pk-contact [role=status] { color: #005cb8; font-weight: 550; }
+.pk-contact [role=status] {
+  color: #005cb8;
+  font-weight: 600;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: #f2f7ff;
+  border: 1px solid rgba(0, 102, 204, 0.2);
+}
+.pk-contact [role=status].is-success {
+  color: #047857;
+  background: #ecfdf5;
+  border-color: rgba(4, 120, 87, 0.28);
+}
+.pk-contact [role=status].is-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-color: rgba(185, 28, 28, 0.28);
+}
+.pk-contact button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
 .pk-renal { padding: 16px 0 24px; }
 @media (max-width: 1439px) {
   .site-header .brand-sub, .site-header .brand-badge { display: none; }

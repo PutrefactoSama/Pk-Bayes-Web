@@ -768,24 +768,96 @@
     }
   }
 
-  /* ---------- Formulario de Piloto Institucional ---------- */
+  /* ---------- Formulario de Piloto Institucional (Envío automático Web3Forms) ---------- */
   function initLeadForm() {
     const leadForm = document.getElementById("pilot-lead-form");
     if (!leadForm) return;
-    const email = window.PKBAYES_CONFIG?.CONTACT_EMAIL;
-    if (!email) return;
-    leadForm.querySelector("button").disabled = false;
-    leadForm.addEventListener("submit", (event) => {
+    const cfg = window.PKBAYES_CONFIG || {};
+    const accessKey = cfg.WEB3FORMS_ACCESS_KEY;
+    const endpoint = cfg.WEB3FORMS_ENDPOINT || "https://api.web3forms.com/submit";
+    if (!accessKey) return;
+
+    const submitBtn = leadForm.querySelector('button[type="submit"]');
+    const statusEl = leadForm.querySelector('[role="status"]');
+    if (!submitBtn || !statusEl) return;
+
+    submitBtn.disabled = false;
+
+    const setStatus = (type, message) => {
+      statusEl.classList.remove("is-success", "is-error", "is-sending");
+      if (type) statusEl.classList.add(type);
+      statusEl.textContent = message;
+      statusEl.hidden = false;
+    };
+
+    leadForm.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (!leadForm.reportValidity()) return;
+
       const fields = new FormData(leadForm);
-      const rows = [
-        ["lead.name_ph", "name"], ["lead.email_ph", "email"],
-        ["lead.hospital_ph", "organization"], ["a11y.rol_profesional", "role"]
-      ];
-      const body = rows.map(([label, name]) => i18nT(label) + ": " + fields.get(name).trim()).join("\r\n");
-      const subject = "PK-Bayes | " + i18nT("lead.pill");
-      leadForm.querySelector('[role="status"]').hidden = false;
-      window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      // Protección antispam silenciosa (honeypot)
+      if (fields.get("botcheck")) {
+        setStatus("is-success", i18nT("lead.success"));
+        leadForm.reset();
+        return;
+      }
+
+      const name = String(fields.get("name") || "").trim();
+      const email = String(fields.get("email") || "").trim();
+      const organization = String(fields.get("organization") || "").trim();
+      const role = String(fields.get("role") || "").trim();
+      const lang = document.documentElement.lang || "es";
+
+      const defaultBtnLabel = i18nT("lead.submit") || submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = i18nT("lead.sending") || "Enviando solicitud…";
+      setStatus("is-sending", i18nT("lead.sending") || "Enviando solicitud…");
+
+      const payload = {
+        access_key: accessKey,
+        subject: `PK-Bayes | Solicitud de piloto de 15 días — ${organization || name}`,
+        from_name: "PK-Bayes Web (Piloto 15 días)",
+        replyto: email,
+        name,
+        email,
+        organization,
+        role,
+        language: lang,
+        source_url: window.location.href,
+        message: [
+          `Solicitud de piloto institucional (15 días) recibida desde pk-bayes.com`,
+          `------------------------------------------------------------`,
+          `Nombre: ${name}`,
+          `Correo institucional: ${email}`,
+          `Hospital o institución: ${organization}`,
+          `Rol profesional: ${role}`,
+          `Idioma del sitio: ${lang}`,
+        ].join("\n"),
+        botcheck: false,
+      };
+
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success) {
+          setStatus("is-success", i18nT("lead.success"));
+          leadForm.reset();
+        } else {
+          throw new Error(data.message || "Error al enviar el formulario");
+        }
+      } catch (_err) {
+        setStatus("is-error", i18nT("lead.error"));
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = defaultBtnLabel;
+      }
     });
   }
 

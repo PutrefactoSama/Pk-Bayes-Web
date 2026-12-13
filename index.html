@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.7.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.8.0">
 </head>
 <body style="color: var(--text-primary); background: var(--bg-page);">
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -183,6 +183,7 @@
           <a class="pk-link" href="precios.html#planes" data-i18n="lead.access">Ver opciones de acceso</a>
         </div>
         <form id="pilot-lead-form" class="pk-contact">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <label><span data-i18n="lead.name_ph">Nombre y apellido</span>
             <input type="text" name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*"></label>
           <label><span data-i18n="lead.email_ph">Correo institucional</span>
@@ -198,9 +199,9 @@
               <option data-i18n="lead.other">Otro</option>
             </select>
           </label>
-          <p class="pk-small" data-i18n="lead.notice">El botón abre un borrador en tu aplicación de correo. Revísalo y envíalo desde allí. Omite cualquier dato de pacientes.</p>
-          <button type="submit" class="btn-stitch-primary" disabled data-i18n="lead.submit">Preparar correo de solicitud</button>
-          <p class="pk-small" role="status" hidden data-i18n="lead.followup">La solicitud queda pendiente hasta que envíes el correo. Si no se abrió la aplicación, usa la dirección de abajo.</p>
+          <p class="pk-small" data-i18n="lead.notice">Tu solicitud se envía directamente a nuestro equipo para activar el piloto de 15 días. Omite cualquier dato de pacientes.</p>
+          <button type="submit" class="btn-stitch-primary" disabled data-i18n="lead.submit">Enviar solicitud de piloto</button>
+          <p class="pk-small pk-form-status" role="status" aria-live="polite" hidden data-i18n="lead.followup">Solicitud enviada correctamente. Te responderemos a tu correo institucional a la brevedad.</p>
           <p class="pk-small"><span data-i18n="lead.alternative">También puedes escribir a</span> <a class="pk-link" href="mailto:pabloisaezr@gmail.com" data-contact-email data-contact-email-text translate="no">pabloisaezr@gmail.com</a></p>
         </form>
       </div>
@@ -261,9 +262,9 @@
   </footer>
 
   <!-- Scripts -->
-  <script src="assets/js/config.js?v=3.7.0"></script>
-  <script src="assets/js/i18n.js?v=3.7.0"></script>
+  <script src="assets/js/config.js?v=3.8.0"></script>
+  <script src="assets/js/i18n.js?v=3.8.0"></script>
   <script src="assets/js/demostracion.js?v=3.7.0"></script>
-  <script src="assets/js/main.js?v=3.7.0"></script>
+  <script src="assets/js/main.js?v=3.8.0"></script>
 </body>
 </html>
