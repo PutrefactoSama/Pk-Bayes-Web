@@ -78,7 +78,11 @@ class Recorrido(HTMLParser):
         for nombre, valor in a.items():
             if nombre.startswith("data-i18n") and valor:
                 self.claves.add(valor)
-        marcado = "data-i18n" in a or "data-i18n-html" in a
+        # El código exportable y las direcciones de correo se conservan literalmente.
+        literal = a.get("translate") == "no" and (
+            tag in ("pre", "code") or (tag == "a" and "data-contact-email-text" in a)
+        )
+        marcado = "data-i18n" in a or "data-i18n-html" in a or literal
         for attr, marca in ATRIBUTOS.items():
             valor = a.get(attr)
             if valor and es_texto(valor) and marca not in a:

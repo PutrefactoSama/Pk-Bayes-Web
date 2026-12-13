@@ -1,274 +1,490 @@
 import React from "react";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  AbsoluteFill,
-  Easing,
-  Interactive,
-  interpolate,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { Audio } from "@remotion/media";
+  ClinicalWindowHeader,
+  CoolSlideCanvas,
+  CraftCard,
+  EMIL_EASE_IN_OUT,
+  EyebrowPill,
+  PK_COLORS,
+  useEmilEnter,
+} from "../components/CoolLightPrimitives";
 import { bodyFont, displayFont, monoFont } from "../fonts";
 
+/**
+ * Slide 2 — Narrative-Synced Vancomycin Module:
+ * Narration: "Alcanza la ventana terapéutica desde el primer día. En vancomicina,
+ * cinco modelos bicompartimentales exigen dato renal real, integrando creatinina dinámica,
+ * hemodiálisis y terapia de reemplazo renal continua con precisión clínica."
+ *
+ * Visual: Real PK-Bayes Vancomycin Telemetry Panel showing:
+ * - 5 PopPK 2-compartment model tabs (Goti, Thomson, Buelga, Colin, Okada)
+ * - Live AUC24/MIC 400-600 target curve
+ * - Dynamic Stepwise Creatinine chart synchronized below (0.9 -> 1.9 AKI -> 1.2 mg/dL)
+ * - Active Renal Mode Pills highlighting sequentially: Creatinina dinámica -> Hemodiálisis -> TRRC!
+ */
 export const Scene02Vancomycin: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const priorDraw = 1050 * (1 - interpolate(frame, [0.8 * fps, 4.2 * fps], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.22, 1, 0.36, 1),
-  }));
+  const hAnim = useEmilEnter(0.18, 0.45, 18);
+  const subAnim = useEmilEnter(0.5, 0.42, 12);
+  const c1Anim = useEmilEnter(2.0, 0.42, 14);
+  const c2Anim = useEmilEnter(5.8, 0.42, 14);
+  const c3Anim = useEmilEnter(8.6, 0.42, 14);
 
-  const mapDraw = 1050 * (1 - interpolate(frame, [4.6 * fps, 9.0 * fps], [0, 1], {
+  // Plot left-to-right clip-path reveals synced to speech
+  const curveReveal = interpolate(frame, [0.9 * fps, 3.8 * fps], [100, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.bezier(0.16, 1, 0.3, 1),
-  }));
-
-  const tdmOpacity = interpolate(frame, [3.6 * fps, 4.4 * fps], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
+    easing: EMIL_EASE_IN_OUT,
   });
 
-  const aucNumber = Math.round(
-    interpolate(frame, [5.5 * fps, 8.8 * fps], [312, 485], {
+  const creatReveal = interpolate(frame, [6.0 * fps, 8.2 * fps], [100, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EMIL_EASE_IN_OUT,
+  });
+
+  // Determine which renal modality pill is highlighted in sync with the narrator's exact words
+  // 0..8.6s: Creatinina dinámica (index 0)
+  // 8.6..10.4s: Hemodiálisis (index 1)
+  // 10.4s+: TRRC continua (index 2)
+  const activeMode = frame < 8.6 * fps ? 0 : frame < 10.4 * fps ? 1 : 2;
+
+  const models = ["Goti", "Thomson", "Buelga", "Colin", "Okada"];
+  const renalModes = [
+    { label: "Creatinina dinámica", sub: "Tramos temporales" },
+    { label: "Hemodiálisis (HD)", sub: "Aclaramiento intermitente" },
+    { label: "TRRC continua", sub: "Efluente UCI 24h" },
+  ];
+
+  const aucValue = Math.round(
+    interpolate(frame, [1.2 * fps, 3.4 * fps], [320, 492], {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
+      easing: EMIL_EASE_IN_OUT,
     })
   );
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: "#f5f5f7",
-        fontFamily: bodyFont,
-        padding: "76px 104px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-      }}
+    <CoolSlideCanvas
+      slideNumber={2}
+      audioSrc="audio/scene02.mp3"
+      accentColor={PK_COLORS.emerald}
+      accentGradient="linear-gradient(90deg, #047857 0%, #10B981 55%, #0066CC 100%)"
+      bottomTag="VANCOMICINA · 5 MODELOS BICOMPARTIMENTALES · AUC₂₄/MIC 400–600"
+      ambientGlowPosition="70% 45%"
+      ambientGlowColor="rgba(16, 185, 129, 0.085)"
     >
-      <Audio src={staticFile("audio/scene02.mp3")} from={8} />
-
-      {/* Header */}
-      <Interactive.Div
-        name="Vanco Header"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          opacity: interpolate(frame, [0, 0.6 * fps], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span
-            style={{
-              fontFamily: monoFont,
-              fontSize: 18,
-              fontWeight: 700,
-              color: "#ffffff",
-              backgroundColor: "#0066cc",
-              borderRadius: 9999,
-              padding: "8px 20px",
-            }}
-          >
-            FÁRMACO 01 · VANCOMICINA IV
-          </span>
-          <span style={{ fontFamily: monoFont, fontSize: 18, fontWeight: 600, color: "#424245" }}>
-            5 MODELOS BICOMPARTIMENTALES · THOMSON TABLA 2
-          </span>
-        </div>
-        <span style={{ fontFamily: monoFont, fontSize: 18, color: "#59595e" }}>02 / 06</span>
-      </Interactive.Div>
-
-      {/* Main Title */}
-      <Interactive.Div
-        name="Vanco Headline"
-        style={{
-          marginTop: 14,
-          opacity: interpolate(frame, [0.3 * fps, 1.1 * fps], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-          translate: interpolate(frame, [0.3 * fps, 1.1 * fps], ["0px 22px", "0px 0px"], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
-        }}
-      >
-        <div
-          style={{
-            fontFamily: displayFont,
-            fontSize: 64,
-            fontWeight: 800,
-            color: "#1d1d1f",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-          }}
-        >
-          Dato renal real obligatorio. <span style={{ color: "#0066cc" }}>Estado estacionario 2C exacto.</span>
-        </div>
-      </Interactive.Div>
-
-      {/* Main Workstation Card */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1.35fr 0.65fr",
-          gap: 32,
-          flex: 1,
-          marginTop: 26,
-          alignItems: "stretch",
+          gridTemplateColumns: "0.88fr 1.12fr",
+          gap: 40,
+          height: "100%",
+          alignItems: "center",
         }}
       >
-        {/* Left: Animated MAP Convergence Chart */}
-        <Interactive.Div
-          name="Vanco Curve Panel"
-          style={{
-            backgroundColor: "#ffffff",
-            border: "1px solid #e0e0e0",
-            borderRadius: 24,
-            padding: 32,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16 }}>
-            <span style={{ fontFamily: displayFont, fontSize: 24, fontWeight: 700, color: "#1d1d1f" }}>
-              Convergencia Bayesiana MAP · CL(t) por Tramos
-            </span>
-            <div style={{ display: "flex", gap: 16, fontFamily: monoFont, fontSize: 15, whiteSpace: "nowrap" }}>
-              <span style={{ color: "#0066cc", fontWeight: 700 }}>--- Prior 2C</span>
-              <span style={{ color: "#c00000", fontWeight: 700 }}>● TDM 15.2</span>
-              <span style={{ color: "#047857", fontWeight: 700 }}>━━ MAP</span>
-            </div>
-          </div>
+        {/* LEFT COLUMN: Narrative Copy + 3 Crisp Feature Rows */}
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <EyebrowPill
+            label="Vancomicina · Control Renal Real"
+            color={PK_COLORS.emerald}
+            bg={PK_COLORS.emeraldSoft}
+          />
 
-          <svg viewBox="0 0 920 340" style={{ width: "100%", height: 340, marginTop: 10 }}>
-            {/* Target Corridor 15-20 mg/L */}
-            <rect x="52" y="132" width="840" height="72" fill="#ecfdf5" rx="6" />
-            <line x1="52" y1="132" x2="892" y2="132" stroke="#047857" strokeDasharray="5 5" strokeWidth="2" />
-            <line x1="52" y1="204" x2="892" y2="204" stroke="#047857" strokeDasharray="5 5" strokeWidth="2" />
-            <rect x="462" y="16" width="430" height="32" rx="16" fill="#ecfdf5" stroke="#a7f3d0" />
-            <text x="677" y="37" fill="#047857" fontSize="15" fontFamily={monoFont} fontWeight="700" textAnchor="middle">
-              VALLE OBJETIVO 15 - 20 mg/L · AUC24 400 - 600
-            </text>
-
-            {/* Axes */}
-            <line x1="52" y1="304" x2="892" y2="304" stroke="#d2d2d7" strokeWidth="2" />
-            <line x1="52" y1="24" x2="52" y2="304" stroke="#d2d2d7" strokeWidth="2" />
-
-            {/* Prior Curve (dashed blue) */}
-            <path
-              d="M 52,296 C 92,68 130,66 196,176 C 248,248 286,262 316,266 C 356,64 396,62 462,174 C 514,244 552,258 582,262 C 622,60 662,58 728,172 C 780,242 824,256 892,260"
-              fill="none"
-              stroke="#0066cc"
-              strokeWidth="3.5"
-              strokeDasharray="10 8"
-              strokeOpacity="0.6"
-              strokeDashoffset={priorDraw}
-            />
-
-            {/* Posterior MAP Curve (solid emerald) */}
-            <path
-              d="M 52,296 C 92,82 132,78 198,146 C 248,190 286,198 316,200 C 356,66 396,64 462,136 C 514,178 552,188 582,190 C 622,58 662,56 728,132 C 780,174 824,184 892,186"
-              fill="none"
-              stroke="#047857"
-              strokeWidth="5.5"
-              strokeDasharray="1050"
-              strokeDashoffset={mapDraw}
-              strokeLinecap="round"
-            />
-
-            {/* Measured TDM Sample Point */}
-            <g opacity={tdmOpacity}>
-              <circle cx="316" cy="198" r="10" fill="#c00000" stroke="#ffffff" strokeWidth="4" />
-              <rect x="242" y="218" width="148" height="32" rx="16" fill="#fef2f2" stroke="#fecaca" />
-              <text x="316" y="239" fill="#c00000" fontSize="15" fontFamily={monoFont} fontWeight="700" textAnchor="middle">
-                TDM: 15.2 mg/L
-              </text>
-            </g>
-
-            {/* X Ticks */}
-            <text x="52" y="330" fill="#59595e" fontSize="16" fontFamily={monoFont}>0h</text>
-            <text x="316" y="330" fill="#59595e" fontSize="16" fontFamily={monoFont}>12h</text>
-            <text x="582" y="330" fill="#59595e" fontSize="16" fontFamily={monoFont}>24h</text>
-            <text x="860" y="330" fill="#047857" fontSize="16" fontFamily={monoFont} fontWeight="700">48h (Css)</text>
-          </svg>
-
-          {/* Renal Modes Strip */}
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <span style={{ fontFamily: monoFont, fontSize: 16, fontWeight: 700, color: "#0066cc", backgroundColor: "#eff6ff", borderRadius: 9999, padding: "8px 18px" }}>
-              Paso 1: Creatinina real obligatoria
-            </span>
-            <span style={{ fontFamily: monoFont, fontSize: 16, fontWeight: 700, color: "#424245", backgroundColor: "#f5f5f7", borderRadius: 9999, padding: "8px 18px" }}>
-              Hemodiálisis y TRR Continua (Efluente)
-            </span>
-            <span style={{ fontFamily: monoFont, fontSize: 16, fontWeight: 700, color: "#047857", backgroundColor: "#ecfdf5", borderRadius: 9999, padding: "8px 18px" }}>
-              Solo infusión IV · Sin imputar 1.0 mg/dL
-            </span>
-          </div>
-        </Interactive.Div>
-
-        {/* Right: KPI Column */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <Interactive.Div
-            name="AUC24 KPI Card"
+          <div
             style={{
-              backgroundColor: "#ffffff",
-              border: "1px solid #e0e0e0",
-              borderRadius: 24,
-              padding: 28,
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
+              ...hAnim,
+              fontFamily: displayFont,
+              fontSize: 64,
+              fontWeight: 800,
+              lineHeight: 1.05,
+              letterSpacing: "-0.036em",
+              color: PK_COLORS.ink,
+              marginTop: 20,
             }}
           >
-            <div style={{ fontFamily: monoFont, fontSize: 17, color: "#59595e", fontWeight: 700 }}>
-              AUC24 ESTADO ESTACIONARIO
-            </div>
-            <div style={{ fontFamily: monoFont, fontSize: 68, fontWeight: 800, color: "#0066cc", marginTop: 6 }}>
-              {aucNumber}
-            </div>
-            <div style={{ fontFamily: monoFont, fontSize: 20, color: "#047857", fontWeight: 700 }}>
-              mg·h/L · EN META (400-600)
-            </div>
-          </Interactive.Div>
+            <div>Ventana terapéutica</div>
+            <div style={{ color: PK_COLORS.emerald }}>desde el primer día.</div>
+          </div>
 
-          <Interactive.Div
-            name="5 Models List Card"
+          <div
             style={{
-              backgroundColor: "#ffffff",
-              border: "1px solid #e0e0e0",
-              borderRadius: 24,
-              padding: 28,
-              flex: 1.1,
+              ...subAnim,
+              fontFamily: bodyFont,
+              fontSize: 23,
+              lineHeight: 1.45,
+              color: PK_COLORS.inkSecondary,
+              marginTop: 16,
+              marginBottom: 26,
+            }}
+          >
+            Exige dato renal real desde el paso inicial: nunca dosifica a ciegas
+            sobre valores ficticios.
+          </div>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 15 }}>
+            {[
+              {
+                anim: c1Anim,
+                num: "01",
+                title: "5 modelos bicompartimentales",
+                detail:
+                  "Goti, Thomson, Buelga, Colin y Okada con estado estacionario exacto.",
+                color: PK_COLORS.blue,
+                bg: PK_COLORS.blueSoft,
+              },
+              {
+                anim: c2Anim,
+                num: "02",
+                title: "Creatinina dinámica por tramos",
+                detail:
+                  "Adapta el aclaramiento hora a hora ante lesión renal aguda (AKI).",
+                color: PK_COLORS.emerald,
+                bg: PK_COLORS.emeraldSoft,
+              },
+              {
+                anim: c3Anim,
+                num: "03",
+                title: "Hemodiálisis y TRRC continua",
+                detail:
+                  "Modelado dedicado para soporte renal intermitente y continuo en UCI.",
+                color: PK_COLORS.blue,
+                bg: PK_COLORS.blueSoft,
+              },
+            ].map((item) => (
+              <div key={item.num} style={item.anim}>
+                <CraftCard
+                  radius={18}
+                  style={{
+                    padding: "18px 22px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 18,
+                  }}
+                >
+                  <div
+                    style={{
+                      width: 44,
+                      height: 44,
+                      borderRadius: 12,
+                      backgroundColor: item.bg,
+                      color: item.color,
+                      fontFamily: monoFont,
+                      fontSize: 16,
+                      fontWeight: 800,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      flexShrink: 0,
+                    }}
+                  >
+                    {item.num}
+                  </div>
+                  <div>
+                    <div
+                      style={{
+                        fontFamily: displayFont,
+                        fontSize: 21,
+                        fontWeight: 700,
+                        color: PK_COLORS.ink,
+                      }}
+                    >
+                      {item.title}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 16,
+                        color: PK_COLORS.inkMuted,
+                        marginTop: 4,
+                        lineHeight: 1.38,
+                      }}
+                    >
+                      {item.detail}
+                    </div>
+                  </div>
+                </CraftCard>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* RIGHT COLUMN: Live PK-Bayes Vancomycin Dual-Chart Telemetry Panel */}
+        <CraftCard bezel radius={24} style={{ height: 742 }}>
+          <ClinicalWindowHeader
+            title="VANCOMICINA · MONITOR BICOMPARTIMENTAL + FUNCIÓN RENAL"
+            badge={`AUC₂₄/MIC ${aucValue} · META 400–600`}
+            badgeColor={PK_COLORS.emerald}
+            badgeBg={PK_COLORS.emeraldSoft}
+          />
+
+          <div
+            style={{
+              flex: 1,
+              padding: "20px 26px 24px",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
+              gap: 16,
             }}
           >
-            <div style={{ fontFamily: monoFont, fontSize: 17, color: "#1d1d1f", fontWeight: 700 }}>
-              5 MODELOS 2C SELECCIONABLES
+            {/* 5 PopPK Models Strip */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 10,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: PK_COLORS.inkMuted,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                5 MODELOS POPPK:
+              </span>
+              <div style={{ display: "flex", gap: 8 }}>
+                {models.map((m, idx) => (
+                  <span
+                    key={m}
+                    style={{
+                      fontFamily: monoFont,
+                      fontSize: 13,
+                      fontWeight: 700,
+                      padding: "6px 14px",
+                      borderRadius: 999,
+                      backgroundColor:
+                        idx === 0 ? PK_COLORS.blue : PK_COLORS.surfaceSubtle,
+                      color: idx === 0 ? "#FFFFFF" : PK_COLORS.inkSecondary,
+                      boxShadow:
+                        idx === 0
+                          ? "0 4px 12px rgba(0, 102, 204, 0.25)"
+                          : "inset 0 0 0 1px rgba(15, 23, 42, 0.08)",
+                    }}
+                  >
+                    {m}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 22, color: "#424245", fontWeight: 600 }}>
-              <div>1. Institucional VFG (5 estratos)</div>
-              <div>2. Goti et al. (2018) · UCI y HD</div>
-              <div>3. Thomson et al. (2009) · Tabla 2</div>
-              <div>4. Rodvold (1988) · 5. Yamamoto (2009)</div>
+
+            {/* Chart 1: 2-Compartment Plasma Curve */}
+            <div
+              style={{
+                backgroundColor: "#FAFCFF",
+                borderRadius: 16,
+                padding: "14px 18px 10px",
+                boxShadow: "inset 0 0 0 1px rgba(15, 23, 42, 0.06)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: 6,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: PK_COLORS.blue,
+                  }}
+                >
+                  CONCENTRACIÓN PLASMÁTICA (mg/L) · 2 COMPARTIMENTOS
+                </span>
+                <span
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: PK_COLORS.emerald,
+                  }}
+                >
+                  VALLE META 12–16 mg/L ✓
+                </span>
+              </div>
+
+              <svg viewBox="0 0 800 220" style={{ width: "100%", height: 225 }}>
+                <defs>
+                  <linearGradient id="vancoFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.22" />
+                    <stop offset="100%" stopColor="#0066CC" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+                {/* Therapeutic Corridor */}
+                <rect
+                  x="48"
+                  y="78"
+                  width="736"
+                  height="74"
+                  rx="6"
+                  fill="#ECFDF5"
+                  stroke="#10B981"
+                  strokeOpacity="0.3"
+                />
+                <line x1="48" y1="78" x2="784" y2="78" stroke="#10B981" strokeDasharray="4 4" strokeOpacity="0.5" />
+                <line x1="48" y1="152" x2="784" y2="152" stroke="#10B981" strokeDasharray="4 4" strokeOpacity="0.5" />
+
+                <text x="40" y="34" textAnchor="end" fill="#64748B" fontFamily={monoFont} fontSize="12">40</text>
+                <text x="40" y="83" textAnchor="end" fill="#047857" fontFamily={monoFont} fontSize="12" fontWeight="700">20</text>
+                <text x="40" y="156" textAnchor="end" fill="#047857" fontFamily={monoFont} fontSize="12" fontWeight="700">10</text>
+                <text x="40" y="206" textAnchor="end" fill="#64748B" fontFamily={monoFont} fontSize="12">0</text>
+
+                {/* Two-compartment biphasic curve (distribution alpha + elimination beta) */}
+                <g style={{ clipPath: `inset(0 ${curveReveal}% 0 0)` }}>
+                  <path
+                    d="M 48 202 L 74 44 C 86 96 122 122 224 146 L 250 56 C 264 102 318 124 410 132 L 434 72 C 452 108 504 128 598 144 L 622 62 C 638 104 696 128 784 146 L 784 202 Z"
+                    fill="url(#vancoFill)"
+                  />
+                  <path
+                    d="M 48 202 L 74 44 C 86 96 122 122 224 146 L 250 56 C 264 102 318 124 410 132 L 434 72 C 452 108 504 128 598 144 L 622 62 C 638 104 696 128 784 146"
+                    fill="none"
+                    stroke={PK_COLORS.blue}
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="408" cy="132" r="6" fill="#FFFFFF" stroke={PK_COLORS.emerald} strokeWidth="3.5" />
+                  <circle cx="596" cy="144" r="6" fill="#FFFFFF" stroke={PK_COLORS.blue} strokeWidth="3.5" />
+                </g>
+              </svg>
             </div>
-          </Interactive.Div>
-        </div>
+
+            {/* Chart 2: Synchronized Dynamic Stepwise Creatinine */}
+            <div
+              style={{
+                backgroundColor: "#FAFCFF",
+                borderRadius: 16,
+                padding: "14px 18px 10px",
+                boxShadow: "inset 0 0 0 1px rgba(15, 23, 42, 0.06)",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  marginBottom: 4,
+                }}
+              >
+                <span
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: PK_COLORS.emerald,
+                  }}
+                >
+                  CREATININA DINÁMICA POR TRAMOS (mg/dL) · DATO RENAL REAL
+                </span>
+                <span
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: 12,
+                    fontWeight: 700,
+                    color: PK_COLORS.amber,
+                  }}
+                >
+                  TRAMO 2: AKI DETECTADA → AJUSTE AUTOMÁTICO
+                </span>
+              </div>
+
+              <svg viewBox="0 0 800 136" style={{ width: "100%", height: 138 }}>
+                <line x1="48" y1="34" x2="784" y2="34" stroke="#E2E8F0" strokeDasharray="4 4" />
+                <line x1="48" y1="78" x2="784" y2="78" stroke="#E2E8F0" strokeDasharray="4 4" />
+                <line x1="48" y1="112" x2="784" y2="112" stroke="#CBD5E1" />
+
+                <text x="40" y="38" textAnchor="end" fill="#9A4D00" fontFamily={monoFont} fontSize="12" fontWeight="700">2,0</text>
+                <text x="40" y="82" textAnchor="end" fill="#64748B" fontFamily={monoFont} fontSize="12">1,0</text>
+
+                {/* Stepwise Creatinine Path */}
+                <g style={{ clipPath: `inset(0 ${creatReveal}% 0 0)` }}>
+                  {/* Shaded AKI interval */}
+                  <rect x="280" y="18" width="250" height="94" rx="6" fill="#FFFBEB" />
+                  <path
+                    d="M 48 84 L 280 84 L 280 38 L 530 38 L 530 68 L 784 68"
+                    fill="none"
+                    stroke={PK_COLORS.amberBright}
+                    strokeWidth="4.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  {/* Step Value Pills */}
+                  <text x="164" y="72" textAnchor="middle" fill="#047857" fontFamily={monoFont} fontSize="13" fontWeight="700">0–24h: 0,9 mg/dL</text>
+                  <text x="405" y="30" textAnchor="middle" fill="#9A4D00" fontFamily={monoFont} fontSize="13" fontWeight="800">24–48h: 1,9 mg/dL (AKI)</text>
+                  <text x="656" y="58" textAnchor="middle" fill="#0066CC" fontFamily={monoFont} fontSize="13" fontWeight="700">48–72h: 1,2 mg/dL</text>
+                </g>
+
+                <text x="48" y="130" fill="#64748B" fontFamily={monoFont} fontSize="12">0h</text>
+                <text x="280" y="130" textAnchor="middle" fill="#64748B" fontFamily={monoFont} fontSize="12">24h</text>
+                <text x="530" y="130" textAnchor="middle" fill="#64748B" fontFamily={monoFont} fontSize="12">48h</text>
+                <text x="784" y="130" textAnchor="end" fill="#64748B" fontFamily={monoFont} fontSize="12">72h</text>
+              </svg>
+            </div>
+
+            {/* Interactive Segmented Renal Support Bar (highlights in sync with audio!) */}
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(3, 1fr)",
+                gap: 12,
+                backgroundColor: "#EEF3F9",
+                padding: 6,
+                borderRadius: 16,
+              }}
+            >
+              {renalModes.map((mode, idx) => {
+                const isActive = idx === activeMode;
+                return (
+                  <div
+                    key={mode.label}
+                    style={{
+                      backgroundColor: isActive ? "#FFFFFF" : "transparent",
+                      boxShadow: isActive
+                        ? "0 0 0 1px rgba(4, 120, 87, 0.22), 0 6px 18px rgba(15, 23, 42, 0.08)"
+                        : "none",
+                      borderRadius: 12,
+                      padding: "12px 16px",
+                      textAlign: "center",
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: displayFont,
+                        fontSize: 17,
+                        fontWeight: 800,
+                        color: isActive ? PK_COLORS.emerald : PK_COLORS.inkMuted,
+                      }}
+                    >
+                      {isActive ? "● " : ""}
+                      {mode.label}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: monoFont,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        color: isActive ? PK_COLORS.inkSecondary : PK_COLORS.inkSubtle,
+                        marginTop: 3,
+                      }}
+                    >
+                      {mode.sub}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </CraftCard>
       </div>
-    </AbsoluteFill>
+    </CoolSlideCanvas>
   );
 };

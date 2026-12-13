@@ -14,61 +14,66 @@ export const PKBayesPromo: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#ffffff" }}>
-      {/* Subtle Ambient Bed underneath Chilean Spanish narration */}
+    <AbsoluteFill style={{ backgroundColor: "#F4F7FB" }}>
+      {/* Subtle Ambient Bed underneath ElevenLabs Chilean Spanish narration */}
       <Audio
         src={staticFile("audio/ambient-bed.mp3")}
         loop
         volume={(f) => {
-          const fadeIn = interpolate(f, [0, 1.5 * fps], [0, 0.22], {
+          const fadeIn = interpolate(f, [0, 1.5 * fps], [0, 0.14], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           });
-          const fadeOut = interpolate(f, [durationInFrames - 2.5 * fps, durationInFrames], [0.22, 0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          });
+          const fadeOut = interpolate(
+            f,
+            [durationInFrames - 2.5 * fps, durationInFrames],
+            [0.14, 0],
+            {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }
+          );
           return Math.min(fadeIn, fadeOut);
         }}
       />
 
       <TransitionSeries>
-        <TransitionSeries.Sequence name="01-Apertura" durationInFrames={410}>
+        <TransitionSeries.Sequence name="01-Apertura" durationInFrames={474}>
           <Scene01Opening />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={linearTiming({ durationInFrames: 15 })}
         />
-        <TransitionSeries.Sequence name="02-Vancomicina" durationInFrames={474}>
+        <TransitionSeries.Sequence name="02-Vancomicina" durationInFrames={457}>
           <Scene02Vancomycin />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={linearTiming({ durationInFrames: 15 })}
         />
-        <TransitionSeries.Sequence name="03-Fenitoina" durationInFrames={535}>
+        <TransitionSeries.Sequence name="03-Fenitoina" durationInFrames={568}>
           <Scene03Phenytoin />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={linearTiming({ durationInFrames: 15 })}
         />
-        <TransitionSeries.Sequence name="04-Valproico" durationInFrames={456}>
+        <TransitionSeries.Sequence name="04-Valproico" durationInFrames={419}>
           <Scene04Valproate />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={linearTiming({ durationInFrames: 15 })}
         />
-        <TransitionSeries.Sequence name="05-Institucional" durationInFrames={453}>
+        <TransitionSeries.Sequence name="05-Institucional" durationInFrames={390}>
           <Scene05Institutional />
         </TransitionSeries.Sequence>
         <TransitionSeries.Transition
           presentation={fade()}
           timing={linearTiming({ durationInFrames: 15 })}
         />
-        <TransitionSeries.Sequence name="06-Cierre" durationInFrames={358}>
+        <TransitionSeries.Sequence name="06-Cierre" durationInFrames={402}>
           <Scene06Closing />
         </TransitionSeries.Sequence>
       </TransitionSeries>

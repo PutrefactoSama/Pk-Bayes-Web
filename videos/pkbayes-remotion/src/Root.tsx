@@ -14,7 +14,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="PKBayesPromo"
         component={PKBayesPromo}
-        durationInFrames={2611}
+        durationInFrames={2635}
         fps={30}
         width={1920}
         height={1080}
@@ -24,7 +24,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene01Opening"
           component={Scene01Opening}
-          durationInFrames={410}
+          durationInFrames={474}
           fps={30}
           width={1920}
           height={1080}
@@ -32,7 +32,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene02Vancomycin"
           component={Scene02Vancomycin}
-          durationInFrames={474}
+          durationInFrames={457}
           fps={30}
           width={1920}
           height={1080}
@@ -40,7 +40,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene03Phenytoin"
           component={Scene03Phenytoin}
-          durationInFrames={535}
+          durationInFrames={568}
           fps={30}
           width={1920}
           height={1080}
@@ -48,7 +48,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene04Valproate"
           component={Scene04Valproate}
-          durationInFrames={456}
+          durationInFrames={419}
           fps={30}
           width={1920}
           height={1080}
@@ -56,7 +56,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene05Institutional"
           component={Scene05Institutional}
-          durationInFrames={453}
+          durationInFrames={390}
           fps={30}
           width={1920}
           height={1080}
@@ -64,7 +64,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition
           id="Scene06Closing"
           component={Scene06Closing}
-          durationInFrames={358}
+          durationInFrames={402}
           fps={30}
           width={1920}
           height={1080}

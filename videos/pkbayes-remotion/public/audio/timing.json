@@ -1,32 +1,44 @@
 {
   "scene01": {
-    "durationSec": 12.552,
-    "recommendedFrames30fps": 410,
-    "text": "La dosis estándar trata al paciente promedio. Pero en cuidados intensivos y neurología, ningún paciente es el promedio. PK-Bayes individualiza cada tratamiento con inferencia bayesiana de precisión."
+    "durationSec": 14.8,
+    "recommendedFrames30fps": 474,
+    "voice": "Andy - Deep Storyteller & Corporate (es-chilean, BVaCob8tJHDfBG5Bl5lk)",
+    "model": "eleven_v4",
+    "text": "Dosificar con fórmulas promedio pone en riesgo a tus pacientes más complejos. En cuidados intensivos y neurología, cada hora cuenta. Conoce PK-Bayes: farmacocinética bayesiana de precisión diseñada para decidir con certeza."
   },
   "scene02": {
-    "durationSec": 14.712,
-    "recommendedFrames30fps": 474,
-    "text": "En vancomicina, cinco modelos bicompartimentales exigen dato renal real desde el primer paso: creatinina dinámica por tramos, hemodiálisis y terapia de reemplazo renal continua, con estado estacionario exacto para alcanzar la ventana terapéutica desde el primer día."
+    "durationSec": 14.24,
+    "recommendedFrames30fps": 457,
+    "voice": "Andy - Deep Storyteller & Corporate (es-chilean, BVaCob8tJHDfBG5Bl5lk)",
+    "model": "eleven_v4",
+    "text": "Alcanza la ventana terapéutica desde el primer día. En vancomicina, cinco modelos bicompartimentales exigen dato renal real, integrando creatinina dinámica, hemodiálisis y terapia de reemplazo renal continua con precisión clínica."
   },
   "scene03": {
-    "durationSec": 16.728,
-    "recommendedFrames30fps": 535,
-    "text": "Para fenitoína, un integrador de Michaelis-Menten dieciocho veces más rápido combina tres modelos poblacionales, farmacogenética CYP2C9, albúmina medida obligatoria y corrección urémica Winter-Tozer con coeficiente k igual a cero coma uno, avisando cuando el nivel total pierde fiabilidad."
+    "durationSec": 17.92,
+    "recommendedFrames30fps": 568,
+    "voice": "Andy - Deep Storyteller & Corporate (es-chilean, BVaCob8tJHDfBG5Bl5lk)",
+    "model": "eleven_v4",
+    "text": "Domina la farmacocinética no lineal sin fricción. Para fenitoína, un motor dieciocho veces más rápido combina farmacogenética C-Y-P-2-C-9, albúmina obligatoria y corrección urémica Winter-Tozer, avisando al instante cuando el nivel total pierde fiabilidad."
   },
   "scene04": {
-    "durationSec": 14.112,
-    "recommendedFrames30fps": 456,
-    "text": "Ahora incorporamos ácido valproico oral e intravenoso: estimación simultánea de aclaramiento y volumen con efecto mecanístico de albúmina, ajuste pediátrico y una alarma crítica ante carbapenémicos que evita escaladas inútiles y protege el aprendizaje del hospital."
+    "durationSec": 12.96,
+    "recommendedFrames30fps": 419,
+    "voice": "Andy - Deep Storyteller & Corporate (es-chilean, BVaCob8tJHDfBG5Bl5lk)",
+    "model": "eleven_v4",
+    "text": "Ahora incorporamos ácido valproico oral e intravenoso: ajuste mecanístico por albúmina, soporte pediátrico y una alerta crítica ante carbapenémicos que evita escaladas inútiles y protege el aprendizaje de tu hospital."
   },
   "scene05": {
-    "durationSec": 13.992,
-    "recommendedFrames30fps": 453,
-    "text": "Cada centro calibra sus propios priors sin mezclar vías fisiológicas: cinco estratos renales para vancomicina y seis bandas de peso para fenitoína y ácido valproico, con informe clínico imprimible e inmutable y exportación NONMEM independiente por fármaco."
+    "durationSec": 12.0,
+    "recommendedFrames30fps": 390,
+    "voice": "Andy - Deep Storyteller & Corporate (es-chilean, BVaCob8tJHDfBG5Bl5lk)",
+    "model": "eleven_v4",
+    "text": "Haz que cada caso fortalezca a tu equipo. Calibra priors locales por estrato fisiológico, emite informes clínicos imprimibles e inmutables y exporta datos listos para NONMEM en segundos."
   },
   "scene06": {
-    "durationSec": 10.824,
-    "recommendedFrames30fps": 358,
-    "text": "Precisión farmacocinética auditada con más de mil setenta pruebas automatizadas y validación retrospectiva real. Evalúa PK-Bayes gratis durante quince días en pk-bayes punto com."
+    "durationSec": 12.4,
+    "recommendedFrames30fps": 402,
+    "voice": "Andy - Deep Storyteller & Corporate (es-chilean, BVaCob8tJHDfBG5Bl5lk)",
+    "model": "eleven_v4",
+    "text": "Respaldado por más de mil setenta pruebas automatizadas y validación retrospectiva real. Eleva el estándar clínico de tu equipo hoy: prueba PK-Bayes gratis durante quince días en pk-bayes punto com."
   }
 }

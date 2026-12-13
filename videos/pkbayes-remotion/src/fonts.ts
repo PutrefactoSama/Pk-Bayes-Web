@@ -1,5 +1,5 @@
 import { loadFont as loadPlusJakarta } from "@remotion/google-fonts/PlusJakartaSans";
-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
+import { loadFont as loadDMSans } from "@remotion/google-fonts/DMSans";
 import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsMono";
 
 export const { fontFamily: displayFont } = loadPlusJakarta("normal", {
@@ -7,7 +7,7 @@ export const { fontFamily: displayFont } = loadPlusJakarta("normal", {
   subsets: ["latin"],
 });
 
-export const { fontFamily: bodyFont } = loadInter("normal", {
+export const { fontFamily: bodyFont } = loadDMSans("normal", {
   weights: ["400", "500", "600", "700"],
   subsets: ["latin"],
 });

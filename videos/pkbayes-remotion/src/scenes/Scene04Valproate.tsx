@@ -1,277 +1,444 @@
 import React from "react";
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 import {
-  AbsoluteFill,
-  Easing,
-  Interactive,
-  interpolate,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { Audio } from "@remotion/media";
+  ClinicalWindowHeader,
+  CoolSlideCanvas,
+  CraftCard,
+  EMIL_EASE_IN_OUT,
+  EMIL_EASE_OUT,
+  EyebrowPill,
+  PK_COLORS,
+  useEmilEnter,
+} from "../components/CoolLightPrimitives";
 import { bodyFont, displayFont, monoFont } from "../fonts";
 
+/**
+ * Slide 4 — Narrative-Synced New Valproic Acid Module:
+ * Narration: "Ahora incorporamos ácido valproico oral e intravenoso:
+ * ajuste mecanístico por albúmina, soporte pediátrico y una alerta crítica
+ * ante carbapenémicos que evita escaladas inútiles y protege el aprendizaje de tu hospital."
+ *
+ * Visual: Real Valproic Acid Concentration Timeline showing sudden -71% crash
+ * upon Meropenem/Ertapenem start -> instant Sonner-style Critical Carbapenem Alert
+ * blocking useless dose escalation & protecting hospital priors!
+ */
 export const Scene04Valproate: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const steadyDraw = 1000 * (1 - interpolate(frame, [1.0 * fps, 5.0 * fps], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.bezier(0.22, 1, 0.36, 1),
-  }));
+  const hAnim = useEmilEnter(0.18, 0.45, 18);
+  const subAnim = useEmilEnter(0.5, 0.42, 12);
+  const pairAnim = useEmilEnter(2.2, 0.45, 14);
+  const guardAnim = useEmilEnter(6.2, 0.45, 14);
 
-  const dropDraw = 600 * (1 - interpolate(frame, [5.8 * fps, 9.4 * fps], [0, 1], {
+  // Timeline clip-path reveal: Day 0..2 stable therapeutic (0.8s -> 4.6s), then crash when carbapenem starts (5.4s -> 8.2s)
+  const stableReveal = interpolate(frame, [0.8 * fps, 4.2 * fps], [100, 48], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.bezier(0.22, 1, 0.36, 1),
-  }));
+    easing: EMIL_EASE_IN_OUT,
+  });
+  const crashReveal = interpolate(frame, [5.4 * fps, 8.2 * fps], [48, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: EMIL_EASE_IN_OUT,
+  });
+  const totalClipRight = frame < 5.4 * fps ? stableReveal : crashReveal;
 
-  const alarmOpacity = interpolate(frame, [6.4 * fps, 7.2 * fps], [0, 1], {
+  const carbLineOpacity = interpolate(frame, [5.2 * fps, 5.7 * fps], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
+    easing: EMIL_EASE_OUT,
   });
 
+  const alertToastAnim = useEmilEnter(7.0, 0.48, 16);
+
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: "#f5f5f7",
-        fontFamily: bodyFont,
-        padding: "76px 104px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-      }}
+    <CoolSlideCanvas
+      slideNumber={4}
+      audioSrc="audio/scene04.mp3"
+      accentColor={PK_COLORS.amberBright}
+      accentGradient="linear-gradient(90deg, #D97706 0%, #10B981 55%, #0066CC 100%)"
+      bottomTag="ÁCIDO VALPROICO ORAL E IV · ALBÚMINA MECANÍSTICA · ALERTA CARBAPENÉMICOS"
+      ambientGlowPosition="74% 42%"
+      ambientGlowColor="rgba(217, 119, 6, 0.085)"
     >
-      <Audio src={staticFile("audio/scene04.mp3")} from={8} />
-
-      {/* Header */}
-      <Interactive.Div
-        name="Valproate Header"
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          opacity: interpolate(frame, [0, 0.6 * fps], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-          <span
-            style={{
-              fontFamily: monoFont,
-              fontSize: 18,
-              fontWeight: 700,
-              color: "#ffffff",
-              backgroundColor: "#6d28d9",
-              borderRadius: 9999,
-              padding: "8px 20px",
-            }}
-          >
-            NUEVO FÁRMACO · ÁCIDO VALPROICO (ORAL / IV)
-          </span>
-          <span style={{ fontFamily: monoFont, fontSize: 18, fontWeight: 700, color: "#6d28d9" }}>
-            1C BATEMAN · CL/F Y V/F · ESCUDO CARBAPENÉMICO
-          </span>
-        </div>
-        <span style={{ fontFamily: monoFont, fontSize: 18, color: "#59595e" }}>04 / 06</span>
-      </Interactive.Div>
-
-      {/* Headline */}
-      <Interactive.Div
-        name="Valproate Headline"
-        style={{
-          marginTop: 14,
-          opacity: interpolate(frame, [0.3 * fps, 1.1 * fps], [0, 1], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          }),
-          translate: interpolate(frame, [0.3 * fps, 1.1 * fps], ["0px 22px", "0px 0px"], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-            easing: Easing.bezier(0.16, 1, 0.3, 1),
-          }),
-        }}
-      >
-        <div
-          style={{
-            fontFamily: displayFont,
-            fontSize: 64,
-            fontWeight: 800,
-            color: "#1d1d1f",
-            letterSpacing: "-0.03em",
-            lineHeight: 1.08,
-          }}
-        >
-          Covariable de albúmina y <span style={{ color: "#6d28d9" }}>alarma crítica</span> ante carbapenémicos.
-        </div>
-      </Interactive.Div>
-
-      {/* Main Split */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1.25fr 0.75fr",
-          gap: 32,
-          flex: 1,
-          marginTop: 26,
+          gridTemplateColumns: "0.92fr 1.08fr",
+          gap: 40,
+          height: "100%",
+          alignItems: "center",
         }}
       >
-        {/* Left: Bateman Curve + Carbapenem Drop */}
-        <Interactive.Div
-          name="Valproate Curve Panel"
-          style={{
-            backgroundColor: "#ffffff",
-            border: "1px solid #e0e0e0",
-            borderRadius: 24,
-            padding: 32,
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "space-between",
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontFamily: displayFont, fontSize: 26, fontWeight: 700, color: "#1d1d1f" }}>
-              Perfil 1C Bateman · Rango ILAE 50 - 100 mg/L
-            </span>
-            <span
+        {/* LEFT COLUMN: Innovation Copy + Compact Cards + Featured Clinical Safeguard */}
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <EyebrowPill
+            label="Nuevo Módulo · Ácido Valproico"
+            color={PK_COLORS.amber}
+            bg={PK_COLORS.amberSoft}
+          />
+
+          <div
+            style={{
+              ...hAnim,
+              fontFamily: displayFont,
+              fontSize: 64,
+              fontWeight: 800,
+              lineHeight: 1.05,
+              letterSpacing: "-0.036em",
+              color: PK_COLORS.ink,
+              marginTop: 20,
+            }}
+          >
+            <div>Oral e intravenoso.</div>
+            <div style={{ color: PK_COLORS.blue }}>Seguridad activa.</div>
+          </div>
+
+          <div
+            style={{
+              ...subAnim,
+              fontFamily: bodyFont,
+              fontSize: 23,
+              lineHeight: 1.44,
+              color: PK_COLORS.inkSecondary,
+              marginTop: 16,
+            }}
+          >
+            Estimación simultánea de aclaramiento y volumen con protección
+            automática frente a interacciones que distorsionan la clínica.
+          </div>
+
+          {/* 2 Equal-Height Feature Cards */}
+          <div
+            style={{
+              ...pairAnim,
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              alignItems: "stretch",
+              gap: 16,
+              marginTop: 26,
+            }}
+          >
+            <CraftCard radius={18} style={{ padding: "20px 22px" }}>
+              <div
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: PK_COLORS.emerald,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                UNIÓN PROTEICA
+              </div>
+              <div
+                style={{
+                  fontFamily: displayFont,
+                  fontSize: 21,
+                  fontWeight: 700,
+                  color: PK_COLORS.ink,
+                  marginTop: 8,
+                }}
+              >
+                Ajuste mecanístico por albúmina
+              </div>
+              <div
+                style={{
+                  fontSize: 15,
+                  color: PK_COLORS.inkMuted,
+                  marginTop: 6,
+                  lineHeight: 1.4,
+                }}
+              >
+                Calcula unión saturable en hipoalbuminemia y paciente crítico.
+              </div>
+            </CraftCard>
+
+            <CraftCard radius={18} style={{ padding: "20px 22px" }}>
+              <div
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: PK_COLORS.blue,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                COBERTURA CLÍNICA
+              </div>
+              <div
+                style={{
+                  fontFamily: displayFont,
+                  fontSize: 21,
+                  fontWeight: 700,
+                  color: PK_COLORS.ink,
+                  marginTop: 8,
+                }}
+              >
+                Soporte pediátrico y adulto
+              </div>
+              <div
+                style={{
+                  fontSize: 15,
+                  color: PK_COLORS.inkMuted,
+                  marginTop: 6,
+                  lineHeight: 1.4,
+                }}
+              >
+                Modelado oral e intravenoso adaptado por edad y peso.
+              </div>
+            </CraftCard>
+          </div>
+
+          {/* Highlighted Safeguard Card */}
+          <div style={{ ...guardAnim, marginTop: 18 }}>
+            <CraftCard
+              radius={18}
               style={{
-                fontFamily: monoFont,
-                fontSize: 16,
-                fontWeight: 700,
-                color: "#6d28d9",
-                backgroundColor: "#f5f3ff",
-                border: "1px solid #ddd6fe",
-                borderRadius: 9999,
-                padding: "6px 16px",
+                padding: "20px 24px",
+                backgroundColor: "#FFFDF7",
+                boxShadow:
+                  "0 0 0 1px rgba(217, 119, 6, 0.34), 0 10px 28px rgba(217, 119, 6, 0.08)",
+                borderLeft: `5px solid ${PK_COLORS.amberBright}`,
               }}
             >
-              ORAL · BOLO IV · INFUSIÓN IV
-            </span>
+              <div
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 12,
+                  fontWeight: 800,
+                  color: PK_COLORS.amber,
+                  letterSpacing: "0.08em",
+                }}
+              >
+                ALERTA CRÍTICA · INTERACCIÓN CARBAPENÉMICOS
+              </div>
+              <div
+                style={{
+                  fontFamily: displayFont,
+                  fontSize: 22,
+                  fontWeight: 800,
+                  color: PK_COLORS.ink,
+                  marginTop: 6,
+                }}
+              >
+                Evita escaladas inútiles y protege los priors del centro
+              </div>
+              <div
+                style={{
+                  fontSize: 16,
+                  color: PK_COLORS.inkSecondary,
+                  marginTop: 5,
+                  lineHeight: 1.4,
+                }}
+              >
+                Excluye automáticamente episodios con meropenem o ertapenem del
+                aprendizaje estadístico del hospital.
+              </div>
+            </CraftCard>
           </div>
+        </div>
 
-          <svg viewBox="0 0 880 320" style={{ width: "100%", height: 320 }}>
-            {/* ILAE Target Band 50-100 mg/L */}
-            <rect x="48" y="64" width="796" height="104" fill="#f5f3ff" rx="8" />
-            <line x1="48" y1="64" x2="844" y2="64" stroke="#6d28d9" strokeDasharray="5 5" strokeWidth="2" />
-            <line x1="48" y1="168" x2="844" y2="168" stroke="#6d28d9" strokeDasharray="5 5" strokeWidth="2" />
-            <text x="832" y="92" fill="#6d28d9" fontSize="16" fontFamily={monoFont} fontWeight="700" textAnchor="end">
-              DIANA ILAE: 50 - 100 mg/L
-            </text>
+        {/* RIGHT COLUMN: Live Valproate x Carbapenem Crash Timeline UI */}
+        <CraftCard
+          bezel
+          bezelBg="rgba(254, 243, 199, 0.52)"
+          radius={24}
+          style={{ height: 742 }}
+        >
+          <ClinicalWindowHeader
+            title="ÁCIDO VALPROICO · MONITOR DE INTERACCIÓN CLÍNICA"
+            badge={frame >= 6.2 * fps ? "⚠ CARBAPENÉMICO DETECTADO" : "RANGO META 50–100 µg/mL"}
+            badgeColor={frame >= 6.2 * fps ? PK_COLORS.red : PK_COLORS.emerald}
+            badgeBg={frame >= 6.2 * fps ? PK_COLORS.redSoft : PK_COLORS.emeraldSoft}
+          />
 
-            {/* Axes */}
-            <line x1="48" y1="288" x2="844" y2="288" stroke="#d2d2d7" strokeWidth="2" />
-            <line x1="48" y1="24" x2="48" y2="288" stroke="#d2d2d7" strokeWidth="2" />
-
-            {/* Normal Steady-State Curve (Violet) */}
-            <path
-              d="M 48,142 C 110,96 165,112 224,136 C 284,96 340,112 400,136 C 460,96 516,112 576,136 C 636,96 692,112 752,136 L 844,128"
-              fill="none"
-              stroke="#6d28d9"
-              strokeWidth="5.5"
-              strokeDasharray="1000"
-              strokeDashoffset={steadyDraw}
-              strokeLinecap="round"
-            />
-
-            {/* Carbapenem Precipitous Drop (Crimson dashed) */}
-            <path
-              d="M 400,136 C 455,198 535,244 650,258 L 844,264"
-              fill="none"
-              stroke="#c00000"
-              strokeWidth="5.5"
-              strokeDasharray="600"
-              strokeDashoffset={dropDraw}
-              strokeLinecap="round"
-            />
-
-            {/* Meropenem Marker */}
-            <g opacity={alarmOpacity}>
-              <line x1="400" y1="36" x2="400" y2="288" stroke="#c00000" strokeDasharray="4 4" strokeWidth="2" />
-              <rect x="424" y="182" width="408" height="64" rx="14" fill="#fef2f2" stroke="#fecaca" strokeWidth="2" />
-              <text x="628" y="210" fill="#c00000" fontSize="17" fontFamily={monoFont} fontWeight="800" textAnchor="middle">
-                MEROPENEM: -60% A -90% EN &lt;24h
-              </text>
-              <text x="628" y="234" fill="#7f1d1d" fontSize="15" fontFamily={bodyFont} fontWeight="600" textAnchor="middle">
-                Escalar la dosis NO revierte la interacción (Wu 2016)
-              </text>
-            </g>
-
-            <text x="48" y="312" fill="#59595e" fontSize="15" fontFamily={monoFont}>0h</text>
-            <text x="400" y="312" fill="#c00000" fontSize="15" fontFamily={monoFont} fontWeight="700">Inicio Carbapenémico</text>
-            <text x="800" y="312" fill="#59595e" fontSize="15" fontFamily={monoFont}>+24h</text>
-          </svg>
-
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-            <div style={{ backgroundColor: "#fafafc", border: "1px solid #e0e0e0", borderRadius: 16, padding: "14px 18px" }}>
-              <div style={{ fontFamily: monoFont, fontSize: 15, fontWeight: 700, color: "#6d28d9" }}>ALBÚMINA (ZHANG 2024)</div>
-              <div style={{ fontFamily: monoFont, fontSize: 22, fontWeight: 800, color: "#1d1d1f", marginTop: 4 }}>CL/F ∝ (ALB / 4.0)^-0.873</div>
-            </div>
-            <div style={{ backgroundColor: "#fafafc", border: "1px solid #e0e0e0", borderRadius: 16, padding: "14px 18px" }}>
-              <div style={{ fontFamily: monoFont, fontSize: 15, fontWeight: 700, color: "#0066cc" }}>PEDIATRÍA E INDUCTORES</div>
-              <div style={{ fontFamily: monoFont, fontSize: 22, fontWeight: 800, color: "#1d1d1f", marginTop: 4 }}>Rampa 1.8x → 1.0x · Ind. 1.5x</div>
-            </div>
-          </div>
-        </Interactive.Div>
-
-        {/* Right: Critical Safety Alarm + Institutional Shield */}
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <Interactive.Div
-            name="Carbapenem Alarm Card"
+          <div
             style={{
-              backgroundColor: "#fef2f2",
-              border: "2px solid #fecaca",
-              borderRadius: 24,
-              padding: 28,
               flex: 1,
+              padding: "20px 26px 24px",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
+              gap: 14,
             }}
           >
-            <div>
-              <div style={{ fontFamily: monoFont, fontSize: 16, fontWeight: 800, color: "#c00000" }}>
-                REVISIÓN OBLIGATORIA DE COMEDICACIÓN
-              </div>
-              <div style={{ fontFamily: displayFont, fontSize: 30, fontWeight: 800, color: "#7f1d1d", marginTop: 8, lineHeight: 1.18 }}>
-                Escudo Clínico ante Carbapenémicos
-              </div>
-              <div style={{ fontSize: 20, color: "#7f1d1d", marginTop: 12, lineHeight: 1.45 }}>
-                Detecta meropenem, ertapenem, imipenem o doripenem y advierte de inmediato evitar escaladas fútiles de dosis.
-              </div>
+            {/* Active Patient Parameter Pills */}
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {[
+                { k: "VÍA", v: "Oral / IV", c: PK_COLORS.blue, bg: PK_COLORS.blueSoft },
+                { k: "PERFIL", v: "Pediátrico · Adulto", c: PK_COLORS.violet, bg: PK_COLORS.violetSoft },
+                { k: "ALBÚMINA", v: "2,6 g/dL (Mecanístico)", c: PK_COLORS.emerald, bg: PK_COLORS.emeraldSoft },
+              ].map((pill) => (
+                <div
+                  key={pill.k}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    backgroundColor: pill.bg,
+                    borderRadius: 999,
+                    padding: "6px 14px",
+                    boxShadow: `inset 0 0 0 1px ${pill.c}28`,
+                  }}
+                >
+                  <span style={{ fontFamily: monoFont, fontSize: 11, fontWeight: 800, color: pill.c }}>
+                    {pill.k}:
+                  </span>
+                  <span style={{ fontFamily: displayFont, fontSize: 14, fontWeight: 700, color: PK_COLORS.ink }}>
+                    {pill.v}
+                  </span>
+                </div>
+              ))}
             </div>
-            <div style={{ fontFamily: monoFont, fontSize: 16, fontWeight: 700, color: "#c00000", backgroundColor: "#ffffff", borderRadius: 12, padding: "10px 14px", border: "1px solid #fecaca" }}>
-              Sin falsos avisos de fracción libre
-            </div>
-          </Interactive.Div>
 
-          <Interactive.Div
-            name="Prior Protection Card"
-            style={{
-              backgroundColor: "#ffffff",
-              border: "1px solid #e0e0e0",
-              borderRadius: 24,
-              padding: 28,
-              flex: 0.9,
-              display: "flex",
-              flexDirection: "column",
-              justifyContent: "center",
-            }}
-          >
-            <div style={{ fontFamily: monoFont, fontSize: 16, fontWeight: 700, color: "#047857" }}>
-              INTEGRIDAD DEL APRENDIZAJE LOCAL
+            {/* Live Interaction Timeline Plot SVG */}
+            <div
+              style={{
+                backgroundColor: "#FAFBFD",
+                borderRadius: 16,
+                padding: "14px 16px 8px",
+                boxShadow: "inset 0 0 0 1px rgba(15, 23, 42, 0.06)",
+              }}
+            >
+              <svg viewBox="0 0 800 340" style={{ width: "100%", height: 345 }}>
+                <defs>
+                  <linearGradient id="valproateDrop" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#047857" />
+                    <stop offset="52%" stopColor="#0066CC" />
+                    <stop offset="66%" stopColor="#D97706" />
+                    <stop offset="100%" stopColor="#DC2626" />
+                  </linearGradient>
+                </defs>
+
+                {/* Therapeutic Window 50 - 100 ug/mL */}
+                <rect x="64" y="42" width="716" height="122" rx="8" fill="#ECFDF5" stroke="#10B981" strokeOpacity="0.32" />
+                <text x="768" y="66" textAnchor="end" fill="#047857" fontFamily={monoFont} fontSize="12" fontWeight="700">
+                  VENTANA TERAPÉUTICA VALPROICO (50 – 100 µg/mL)
+                </text>
+
+                {/* Subtherapeutic Red Alert Zone < 50 ug/mL */}
+                <rect x="64" y="176" width="716" height="126" rx="8" fill="#FEF2F2" />
+                <rect x="78" y="266" width="352" height="26" rx="6" fill="#FFFFFF" fillOpacity="0.86" />
+                <text x="90" y="283" textAnchor="start" fill="#C00000" fontFamily={monoFont} fontSize="12" fontWeight="700">
+                  DESPLOME SUBTERAPÉUTICO (&lt; 50 µg/mL)
+                </text>
+
+                {/* Axes */}
+                <line x1="64" y1="304" x2="780" y2="304" stroke="#CBD5E1" strokeWidth="1.5" />
+                <line x1="64" y1="30" x2="64" y2="304" stroke="#CBD5E1" strokeWidth="1.5" />
+
+                <text x="54" y="48" textAnchor="end" fill="#047857" fontFamily={monoFont} fontSize="12" fontWeight="700">100</text>
+                <text x="54" y="166" textAnchor="end" fill="#047857" fontFamily={monoFont} fontSize="12" fontWeight="700">50</text>
+                <text x="54" y="308" textAnchor="end" fill="#64748B" fontFamily={monoFont} fontSize="12">0</text>
+
+                {[
+                  { x: 64, lbl: "Día 1" },
+                  { x: 243, lbl: "Día 2" },
+                  { x: 422, lbl: "Día 3" },
+                  { x: 601, lbl: "Día 4" },
+                  { x: 774, lbl: "Día 5" },
+                ].map((t) => (
+                  <text key={t.lbl} x={t.x} y="328" textAnchor="middle" fill="#64748B" fontFamily={monoFont} fontSize="13" fontWeight="600">
+                    {t.lbl}
+                  </text>
+                ))}
+
+                {/* Carbapenem Start Vertical Marker */}
+                <g style={{ opacity: carbLineOpacity }}>
+                  <line x1="422" y1="24" x2="422" y2="304" stroke={PK_COLORS.redBright} strokeWidth="2.5" strokeDasharray="6 5" />
+                  <rect x="316" y="12" width="212" height="30" rx="8" fill={PK_COLORS.redBright} />
+                  <text x="422" y="32" textAnchor="middle" fill="#FFFFFF" fontFamily={monoFont} fontSize="12" fontWeight="800">
+                    + MEROPENEM / ERTAPENEM
+                  </text>
+                </g>
+
+                {/* Valproate Concentration Curve (Stable -> Rapid -71% Drop!) */}
+                <g style={{ clipPath: `inset(0 ${totalClipRight}% 0 0)` }}>
+                  <path
+                    d="M 64 98 C 120 82 175 112 243 96 C 310 80 365 110 422 98 C 466 112 518 228 601 258 C 668 272 722 276 778 278"
+                    fill="none"
+                    stroke="url(#valproateDrop)"
+                    strokeWidth="5.5"
+                    strokeLinecap="round"
+                  />
+                  {/* Stable point */}
+                  <circle cx="243" cy="96" r="7" fill="#FFFFFF" stroke="#047857" strokeWidth="3.5" />
+                  <rect x="176" y="112" width="134" height="26" rx="7" fill="#047857" />
+                  <text x="243" y="129" textAnchor="middle" fill="#FFFFFF" fontFamily={monoFont} fontSize="12" fontWeight="700">
+                    82 µg/mL ✓
+                  </text>
+
+                  {/* Crashed point */}
+                  <circle cx="630" cy="264" r="14" fill="#DC2626" opacity="0.2" />
+                  <circle cx="630" cy="264" r="7" fill="#DC2626" stroke="#FFFFFF" strokeWidth="2.5" />
+                  <rect x="546" y="218" width="168" height="30" rx="8" fill="#C00000" />
+                  <text x="630" y="238" textAnchor="middle" fill="#FFFFFF" fontFamily={monoFont} fontSize="13" fontWeight="800">
+                    24 µg/mL (−71%)
+                  </text>
+                </g>
+              </svg>
             </div>
-            <div style={{ fontFamily: displayFont, fontSize: 28, fontWeight: 800, color: "#1d1d1f", marginTop: 8, lineHeight: 1.2 }}>
-              Exclusión automática en aprendizaje y desempeño
+
+            {/* Sonner-Style Critical Decision Banner */}
+            <div
+              style={{
+                ...alertToastAnim,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 18,
+                padding: "16px 22px",
+                borderRadius: 16,
+                backgroundColor: "#FFFBEB",
+                boxShadow:
+                  "0 0 0 1px rgba(217, 119, 6, 0.36), 0 12px 30px rgba(217, 119, 6, 0.12)",
+              }}
+            >
+              <div>
+                <div
+                  style={{
+                    fontFamily: monoFont,
+                    fontSize: 12,
+                    fontWeight: 800,
+                    color: PK_COLORS.red,
+                    letterSpacing: "0.08em",
+                  }}
+                >
+                  ⚠ INTERACCIÓN MAYOR · NO ESCALAR DOSIS DE VALPROICO
+                </div>
+                <div
+                  style={{
+                    fontFamily: displayFont,
+                    fontSize: 19,
+                    fontWeight: 800,
+                    color: PK_COLORS.ink,
+                    marginTop: 3,
+                  }}
+                >
+                  Considerar alternativa antibiótica · Caso excluido de priors locales
+                </div>
+              </div>
+              <span
+                style={{
+                  fontFamily: monoFont,
+                  fontSize: 13,
+                  fontWeight: 800,
+                  color: PK_COLORS.emerald,
+                  backgroundColor: PK_COLORS.emeraldSoft,
+                  padding: "8px 14px",
+                  borderRadius: 10,
+                  whiteSpace: "nowrap",
+                  boxShadow: "inset 0 0 0 1px rgba(4, 120, 87, 0.25)",
+                }}
+              >
+                ✓ PRIORS PROTEGIDOS
+              </span>
             </div>
-            <div style={{ fontSize: 19, color: "#424245", marginTop: 10, lineHeight: 1.45 }}>
-              Los episodios con carbapenémico nunca contaminan el CL/F ni el desempeño institucional del hospital.
-            </div>
-          </Interactive.Div>
-        </div>
+          </div>
+        </CraftCard>
       </div>
-    </AbsoluteFill>
+    </CoolSlideCanvas>
   );
 };

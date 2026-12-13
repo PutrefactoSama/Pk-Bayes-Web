@@ -1,110 +1,73 @@
-# PK-Bayes — Sitio web (marketing + puerta de pago)
+# PK-Bayes Web
 
-Sitio estático (HTML/CSS/JS puro, sin build ni frameworks) que presenta PK-Bayes,
-explica sus funcionalidades con ejemplos clínicos, y sirve de **puerta de entrada
-de pago** antes de acceder a la aplicación real en:
+Sitio promocional estático para equipos de farmacia clínica y medicina. Abre la portada
+en el navegador o ejecuta el servidor desde esta carpeta y visita
+[la vista previa](http://127.0.0.1:8791/index.html).
 
-```
-https://pk-bayes-frontend.onrender.com
-```
-
-## Estructura
-
-```
-index.html            → Home: hero, problema, cómo funciona, funcionalidades, fármacos, precios (teaser)
-funcionalidades.html   → Las 6 funcionalidades explicadas en detalle, con simulador interactivo
-farmacos.html          → Modelos PK de vancomicina y fenitoína, priors institucionales
-ejemplos.html          → 3 casos clínicos sintéticos paso a paso (timeline) + simulador
-precios.html           → 3 planes + checkout de Stripe + FAQ
-acceso.html            → Puerta de entrada para clientes existentes → app real
-gracias.html           → Página de éxito tras el pago (success_url de Stripe)
-cancelado.html         → Página si el usuario cancela el pago (cancel_url de Stripe)
-assets/css/styles.css  → Todo el sistema de diseño (paleta clínica oficial)
-assets/js/config.js    → ⚠️ ÚNICO archivo que necesitas editar para activar pagos reales
-assets/js/main.js      → Navegación, simulador PK interactivo unificado, estaciones interactivas y menú móvil
-assets/js/checkout.js  → Integración de Stripe Checkout (sin backend)
-assets/js/i18n.js      → Motor de traducción (ES/EN/ZH/JA) + geolocalización de idioma
-tools/                 → Auditorías para correr ANTES de publicar (ver sección 7)
+```bash
+python3 -m http.server 8791 --bind 127.0.0.1
 ```
 
-No hay build ni dependencias — puedes abrir `index.html` directamente en el navegador,
-o desplegarlo en cualquier hosting estático.
+## 1. Páginas
 
-## 1. Conectar el pago real (Stripe)
+- `index.html` compara un caso antes y después de una muestra, permite explorar escenarios y explica cuánto pesan los datos del hospital.
+- `farmacos.html` distingue los modelos de referencia de los institucionales. `ejemplos.html` reúne casos ficticios y fuentes clínicas.
+- `funcionalidades.html` muestra el seguimiento y un ejemplo de exportación de vancomicina en CSV.
+- `presentacion.html` incluye siete diapositivas y notas. La opción de impresión genera una página por diapositiva. La presentación antigua en formato PPTX quedó fuera de la navegación.
+- `precios.html` explica la prueba, el piloto y el acceso. `acceso.html` enlaza al portal clínico. Las páginas `gracias.html` y `cancelado.html` orientan al visitante para consultar el estado del pago.
 
-Este sitio usa **Stripe Checkout "client-only"**: no necesita backend ni servidor propio,
-solo tu clave **pública** de Stripe y los "Price ID" de cada plan.
+## 2. Solicitudes y acceso
 
-1. Crea una cuenta en [stripe.com](https://stripe.com) si no la tienes.
-2. En el Dashboard → **Productos**, crea un producto para "Piloto Clínico" (y otro para
-   "Hospitalario" si quieres venderlo también por checkout en vez de solo por contacto).
-   Cada producto necesita un **precio recurrente** (para modo `subscription`) o de pago
-   único (para modo `payment`).
-3. Copia el **Price ID** de cada plan (empieza por `price_...`).
-4. Ve a **Desarrolladores → Claves API** y copia tu **clave publicable** (empieza por `pk_...`,
-   nunca copies la clave secreta `sk_...` aquí).
-5. Abre [`assets/js/config.js`](assets/js/config.js) y sustituye:
+En `assets/js/config.js`, `APP_URL` y `REGISTER_URL` apuntan al portal clínico.
+`CONTACT_EMAIL` configura el destinatario del piloto. Si cambia, actualiza también el
+enlace alternativo de `index.html` para navegadores sin JavaScript.
 
-```js
-STRIPE_PUBLISHABLE_KEY: "pk_live_TU_CLAVE_PUBLICA_AQUI",
-PRICES: {
-  piloto: { id: "price_ID_PLAN_PILOTO_CLINICO", mode: "subscription" },
-  hospitalario: { id: "price_ID_PLAN_HOSPITALARIO", mode: "subscription" },
-},
+La solicitud abre un borrador por `mailto`. Solo se entrega si el visitante la envía
+desde su cliente de correo. Las páginas públicas no procesan el pago ni activan
+cuentas. El administrador revisa las solicitudes y asigna el hospital. Las condiciones
+de prueba y renovación se comprueban en el portal antes de contratar.
+
+## 3. Demostración reproducible
+
+El navegador lee `assets/js/demostracion.js`. La demostración utiliza perfiles
+ficticios, sin acceso a historias clínicas. Cada curva tiene 97 valores separados por
+media hora. Hay 108 escenarios poblacionales para tres fármacos, tres perfiles,
+cuatro dosis y tres intervalos. Las concentraciones a las 24 y 48 horas corresponden
+al momento previo a la siguiente dosis.
+
+El caso de vancomicina usa Thomson 2009, un hombre ficticio de 60 años y 75 kg con
+creatinina de 1,0 mg/dL y 1.000 mg IV en una hora cada 12 h. El ajuste MAP utiliza tres
+dosis y un nivel de 15 mg/L a las 35,5 h. La cuarta dosis es una proyección. El AUC₂₄
+de 528 y 670 mg·h/L corresponde al estado estacionario estimado antes y después del
+ajuste. La gráfica cubre las primeras 48 h.
+
+Para repetir los cálculos, usa el entorno Python del motor y el repositorio clínico
+local. La extracción temporal conserva intacta la rama de trabajo. La web se puede
+abrir sin el repositorio clínico.
+
+```bash
+MOTOR="$(mktemp -d)"
+git -C "../PK-Bayes Software/pk-bayes" archive 2f5166d939afed2edf9f4109d3ae647e2c196a89 \
+  core bayes backend_api/model_registry.py priors | tar -xf - -C "$MOTOR"
+PYTHONPATH="$MOTOR" python3 tools/generar-demostracion.py
+node tools/verificar-demostracion.mjs
 ```
 
-6. En el Dashboard de Stripe, configura las URLs de éxito/cancelación de tu Checkout
-   (o dejar que el sitio las pase dinámicamente, que es lo que ya hace `checkout.js`
-   apuntando a `gracias.html` y `precios.html` de tu dominio publicado).
+Si se cambia de versión del motor, revisa las cifras, las leyendas, los ejemplos
+de exportación y las cuatro traducciones antes de publicar.
 
-Hasta que rellenes esos valores, el botón de pago mostrará un aviso ("Stripe todavía
-no está configurado") en vez de fallar en silencio o cobrar por error.
+## 4. Publicación
 
-> **Nota:** el checkout "client-only" es válido para precios fijos y simples. Si más
-> adelante necesitas cupones dinámicos, impuestos por país, facturación B2B compleja o
-> verificación server-side de la compra, lo natural es añadir un pequeño backend
-> (Stripe recomienda una Cloud Function/endpoint que cree la sesión de Checkout).
+Sirve los archivos HTML y sus recursos estáticos desde el mismo directorio base.
+La web funciona sin compilación. Revisa los enlaces al portal y al correo, el plazo
+de prueba, el video y los materiales descargables al preparar cada publicación.
 
-## 2. Cambiar la URL de la app / el email de contacto
+## 5. Alcance clínico
 
-También en `assets/js/config.js`:
-
-```js
-APP_URL: "https://pk-bayes-frontend.onrender.com",
-CONTACT_EMAIL: "pabloisaezr@gmail.com",
-```
-
-Todos los botones "Entrar a PK-Bayes" (`data-app-link`) y los enlaces de contacto
-(`data-contact-email`) del sitio se actualizan automáticamente desde aquí.
-
-## 3. Precios mostrados
-
-El plan Piloto Clínico está fijado en **1.000 USD / año** (fase de prueba del modelo).
-Los demás importes en `precios.html` siguen siendo **precios de referencia** propuestos
-porque la especificación técnica del software no incluía tarifas comerciales completas
-para el resto de planes. Edítalos directamente en el HTML de
-`precios.html` cuando definas tus precios finales.
-
-## 4. Desplegar
-
-Al ser un sitio 100% estático, puedes desplegarlo en cualquiera de estas opciones sin
-configuración adicional:
-
-- **Netlify / Vercel**: arrastra la carpeta o conéctala a un repositorio Git.
-- **GitHub Pages**: sube la carpeta a un repo y activa Pages sobre la rama principal.
-- **Render (Static Site)**: ya usas Render para el frontend de la app — puedes crear
-  ahí mismo un segundo servicio de tipo "Static Site" apuntando a esta carpeta.
-
-No hay variables de entorno de servidor que configurar: toda la configuración vive en
-`assets/js/config.js`.
-
-## 5. Aviso clínico
-
-El simulador interactivo (`assets/js/simulator.js`) usa una ecuación simplificada de
-1 compartimento con fines **educativos y comerciales** — no es el motor bayesiano real
-de PK-Bayes ni debe usarse para decisiones clínicas. Los casos clínicos de
-`ejemplos.html` usan pacientes y valores **sintéticos**. Este aviso ya está incluido
-como texto visible en el propio sitio; consérvalo si añades más ejemplos.
+Los ejemplos son educativos. Las curvas ilustran el comportamiento del motor en
+casos ficticios. El desempeño predictivo requiere comparar estimaciones y mediciones
+en la población de interés. La evaluación de desenlaces clínicos y económicos requiere
+datos específicos del centro.
 
 ## 6. Idiomas y geolocalización
 
@@ -131,9 +94,7 @@ y usa `data-i18n="clave"` en el HTML, o `window.PKBAYES_I18N.t("clave")` desde J
 
 ## 7. Auditorías antes de publicar
 
-Dos comprobaciones que conviene correr después de tocar el HTML o el CSS. Las dos
-terminan con código de salida 1 si encuentran algo, así que sirven igual a mano o
-enganchadas a un hook.
+Ejecuta la verificación de escenarios y las auditorías de traducciones y contraste después de actualizar el sitio.
 
 ### Traducciones
 

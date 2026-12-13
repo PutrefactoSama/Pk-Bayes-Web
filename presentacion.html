@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="deck.meta_title">Presentación Institucional · PK-Bayes CDSS v3.5</title>
+  <title data-i18n="deck.meta_title">PK-Bayes · Presentación institucional</title>
   <meta name="description" content="Presentación interactiva y clínica sobre PK-Bayes: Sistema de Apoyo a la Decisión Clínica en Farmacocinética Bayesiana para Vancomicina, Fenitoína y Ácido Valproico.">
   <meta name="theme-color" content="#0066cc">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.6.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.7.0">
   <style>
     :root {
       --canvas-bg: #f5f5f7;
@@ -239,72 +239,6 @@
       gap: 16px;
     }
 
-    /* DOUBLE-BEZEL (DOPPELRAND) NESTED CARDS */
-    .scard-shell {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 4px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
-      transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms ease-out;
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .scard-shell:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
-      }
-    }
-    .scard-shell:active {
-      transform: scale(0.985);
-    }
-    .scard-core {
-      background: #ffffff;
-      border-radius: 8px;
-      padding: 16px 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid #e2e8f0;
-      position: relative;
-    }
-    .scard-accent-bar {
-      position: absolute;
-      top: 12px;
-      left: 0;
-      width: 4px;
-      height: calc(100% - 24px);
-      border-radius: 0 4px 4px 0;
-    }
-    .scard-kpi {
-      font-size: 34px;
-      font-weight: 900;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-bottom: 6px;
-    }
-    .scard-tag {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .scard-title {
-      font-size: 13.5px;
-      font-weight: 750;
-      margin-bottom: 6px;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-    .scard-desc {
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-      margin: 0;
-    }
-
     /* SLIDE FOOTER */
     .slide-footer {
       height: 36px;
@@ -514,6 +448,53 @@
         filter: none !important;
       }
     }
+    .deck-stage { min-height: 0; padding-inline: clamp(54px, 6vw, 88px); }
+    .slide-frame { max-height: 100%; overflow-y: auto; }
+    .slide-content { overflow: visible; flex: 1 0 auto; justify-content: center; padding: clamp(24px, 4vw, 54px); }
+    .slide-heading { font-size: clamp(24px, 3.1vw, 44px); letter-spacing: -.035em; font-weight: 650; margin-block: 8px 14px; text-wrap: balance; }
+    .slide-subheading { font-size: clamp(15px, 1.5vw, 20px); line-height: 1.45; max-width: 870px; }
+    .slide-pill { font-size: 12px; color: #00559e; }
+    .slide-body { grid-template-columns: repeat(3, minmax(0,1fr)); flex: none; gap: 28px; margin-block: 18px 28px; }
+    .deck-item { padding-top: 18px; border-top: 1px solid #cbd5e1; }
+    .deck-item strong { color: #0066cc; font-size: clamp(24px,2.5vw,36px); letter-spacing: -.035em; font-weight: 600; }
+    .deck-item h2 { font-size: clamp(17px,1.55vw,21px); line-height: 1.2; margin: 8px 0; }
+    .deck-item p { font-size: clamp(14px,1.2vw,17px); line-height: 1.5; color: #424245; }
+    .slide-footer { flex-shrink: 0; font-size: 12px; }
+    .nav-prev { left: 8px; }
+    .nav-next { right: 8px; }
+    .filmstrip { justify-content: safe center; }
+    .deck-print { display: none; }
+    @media screen and (max-width: 910px) {
+      .deck-topbar { height: auto; min-height: 54px; padding: 10px 14px; gap: 6px; flex-wrap: wrap; }
+      .deck-badge, .deck-actions svg { display: none; }
+      .deck-actions { gap: 6px; flex-wrap: wrap; }
+      .deck-actions button, .deck-actions a { font-size: 12px; padding: 6px 8px; }
+      .slide-frame { aspect-ratio: auto; height: 100%; }
+      .slide-body { grid-template-columns: 1fr; gap: 18px; margin-top: 0; }
+      .deck-item strong { font-size: 22px; }
+      .slide-footer { padding-inline: 20px; }
+    }
+    @media screen and (max-width: 600px) {
+      .nav-arrow { display: none; }
+      .deck-stage { padding: 10px; }
+      .filmstrip { gap: 5px; padding: 0 10px; }
+      .thumb-btn { width: auto; aspect-ratio: auto; flex: 1; }
+      .slide-content { padding: 20px; }
+      .deck-actions { flex: auto; }
+      .slide-counter { display: none; }
+    }
+    @page { size: landscape; margin: 10mm; }
+    @media print {
+      body.presentation-mode { overflow: visible; height: auto; display: block; }
+      body > :not(.deck-print) { display: none !important; }
+      .deck-print { display: block; }
+      .deck-print section { break-after: page; break-inside: avoid; }
+      .deck-print section:last-child { break-after: auto; }
+      .deck-print .pk-link { display: none; }
+      .deck-print .slide-heading { font-size: 28pt; }
+      .deck-print .slide-content { padding: 20px; }
+    }
+
   </style>
 </head>
 <body class="presentation-mode">
@@ -525,11 +506,11 @@
         <img src="assets/img/logo-icon-256.png" alt="PK-Bayes" data-i18n-alt="a11y.pk_bayes_logo">
         <span class="deck-title" data-i18n="nav.brand_title">PK-Bayes</span>
       </a>
-      <span class="deck-badge" data-i18n="deck.badge_pitch">CDSS v3.5 · Pitch Institucional</span>
+      <span class="deck-badge" data-i18n="deck.badge_pitch">Evaluación institucional</span>
     </div>
 
     <div class="deck-actions">
-      <span class="slide-counter" id="slide-indicator" translate="no">01 / 14</span>
+      <span class="slide-counter" id="slide-indicator" translate="no">01 / 07</span>
       <button type="button" class="deck-btn deck-btn-secondary" id="btn-notes" title="Alternar Notas de Orador (N)" data-i18n-attr-title="deck.shortcut_notes">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span data-i18n="deck.btn_notes">Notas</span>
@@ -542,10 +523,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
         <span data-i18n="deck.btn_fullscreen">Fullscreen</span>
       </button>
-      <a href="assets/docs/PK-Bayes_Presentacion_Clinica_Institucional.pptx" download class="deck-btn deck-btn-primary" title="Descargar presentación editable en PowerPoint (.pptx)" data-i18n-attr-title="deck.btn_download_pptx">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span data-i18n="deck.btn_download_pptx">Descargar PPTX (1.1 MB)</span>
-      </a>
+      <button type="button" id="print-slides" class="deck-btn deck-btn-primary" data-i18n="deck.print">Imprimir o guardar PDF</button>
       <a href="index.html" class="deck-btn deck-btn-secondary" data-i18n="deck.btn_back">Volver al Sitio</a>
     </div>
 
@@ -558,7 +536,7 @@
     <button class="nav-arrow nav-prev" id="btn-prev" aria-label="Anterior diapositiva" data-i18n-aria-label="deck.prev_slide">❮</button>
 
     <!-- SLIDE CONTAINER -->
-    <div class="slide-frame" id="current-slide">
+    <div class="slide-frame" id="current-slide" aria-live="polite">
       <!-- Inyectado por JS -->
     </div>
 
@@ -567,7 +545,7 @@
     <!-- SPEAKER NOTES DRAWER -->
     <div class="notes-drawer" id="notes-drawer">
       <span class="notes-tag" data-i18n="deck.speaker_notes">NOTAS DE ORADOR</span>
-      <div id="notes-content" data-i18n="deck.loading_notes">Cargando notas de la diapositiva...</div>
+      <div id="notes-content"></div>
     </div>
   </main>
 
@@ -592,555 +570,60 @@
     </div>
   </div>
 
+  <div class="deck-print" aria-hidden="true"></div>
+  <script src="assets/js/i18n.js?v=3.7.0"></script>
+  <script src="assets/js/demostracion.js?v=3.7.0"></script>
   <script>
-    const slidesData = [
-      {
-        id: 1,
-        dark: false,
-        pill: "CDSS v3.5 · SISTEMA CLÍNICO DE APOYO A LA DECISIÓN",
-        title: "PK-Bayes: Farmacocinética Bayesiana Individualizada",
-        subtitle: "Optimización posológica de precisión en UCI guiada por modelos poblacionales e inferencia MAP.",
-        notes: "Comenzar destacando la necesidad de precisión farmacocinética en pacientes de alta complejidad. PK-Bayes es un CDSS probado a la cabecera del paciente que resuelve el desfasaje entre la dosis estándar fija y la farmacodinámica real en UPC/UCI.",
-        html: `
-          <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center; margin-top: 10px;">
-            <div>
-              <p style="font-size: 14.5px; line-height: 1.6; color: var(--text-secondary); margin-bottom: 24px;">
-                Plataforma médica de medicina de precisión que integra modelos farmacocinéticos poblacionales (PopPK), fisiología renal dinámica (eGFR, ARC, TCRR) y concentraciones plasmáticas medidas para maximizar la probabilidad en diana (PTA > 90%) y reducir la nefrotoxicidad a la mitad.
-              </p>
-              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
-                <div class="scard-shell">
-                  <div class="scard-core" style="padding: 12px 14px;">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-cyan);">RIGOR MAP</div>
-                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Verosimilitud exacta y estado estacionario 2C auditado.</div>
-                  </div>
-                </div>
-                <div class="scard-shell">
-                  <div class="scard-core" style="padding: 12px 14px;">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-emerald);">3 FÁRMACOS</div>
-                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Vancomicina, Fenitoína y Ácido Valproico en producción.</div>
-                  </div>
-                </div>
-                <div class="scard-shell">
-                  <div class="scard-core" style="padding: 12px 14px;">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-purple);">INFORME &amp; NONMEM</div>
-                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Informe clínico inmutable y exportación PopPK por fármaco.</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div style="display: flex; justify-content: center; align-items: center;">
-              <div style="width: 220px; height: 220px; border-radius: 28px; background: #f8fafc; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);">
-                <img src="assets/img/logo-icon-512.png" style="width: 170px; height: 170px; object-fit: contain;" alt="Logo PK-Bayes">
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 2,
-        dark: false,
-        pill: "PROBLEMA ASISTENCIAL EN UCI",
-        title: "El Riesgo de la Dosis Estándar en Pacientes Críticos",
-        subtitle: "Fisiopatología hiperdinámica: las guías posológicas de prospecto fallan en el paciente crítico.",
-        notes: "Mencionar que el 42% de los pacientes sépticos en UCI quedan subdosificados las primeras 48h con dosis estándar de prospecto. El retraso de esperar 3-4 días al valle estático cuesta vidas y genera cepas resistentes.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 0.9fr 1.1fr; align-items: center;">
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core">
-                  <div class="scard-accent-bar" style="background: var(--accent-rose);"></div>
-                  <div class="scard-kpi" style="color: var(--accent-rose);">42%</div>
-                  <div class="scard-tag" style="color: var(--accent-rose);">SUBDOSIFICACIÓN INICIAL</div>
-                  <div class="scard-title">Fracaso Terapéutico Temprano</div>
-                  <p class="scard-desc">Ocurre en las primeras 48h críticas de sepsis. Incrementa el fracaso clínico y la selección de bacterias resistentes.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core">
-                  <div class="scard-accent-bar" style="background: var(--accent-amber);"></div>
-                  <div class="scard-kpi" style="color: var(--accent-amber);">28%</div>
-                  <div class="scard-tag" style="color: var(--accent-amber);">TOXICIDAD Y NEFROTOXICIDAD</div>
-                  <div class="scard-title">Lesión Renal Aguda (LRA)</div>
-                  <p class="scard-desc">Acumulación en pacientes con falla orgánica o shock. Coste de $8,000-$14,000 USD por paciente en diálisis.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core">
-                  <div class="scard-accent-bar" style="background: var(--brand-purple);"></div>
-                  <div class="scard-kpi" style="color: var(--brand-purple);">65%</div>
-                  <div class="scard-tag" style="color: var(--brand-purple);">ACLARAMIENTO AUMENTADO (ARC)</div>
-                  <div class="scard-title">ClCr > 130 mL/min en UCI</div>
-                  <p class="scard-desc">Hiperfiltración en trauma y sepsis temprana con eliminación acelerada del antimicrobiano.</p>
-                </div>
-              </div>
-            </div>
-            <div class="img-bezel">
-              <img src="assets/img/product/01-dashboard.png" alt="Dashboard Clínico UCI">
-              <div class="caption">Figura 1: Telemetría farmacocinética integral en UCI (PK-Bayes Dashboard).</div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 3,
-        dark: false,
-        pill: "FUNDAMENTO MATEMÁTICO & FARMACOMETRÍA",
-        title: "El Motor Bayesiano MAP (Maximum A Posteriori)",
-        subtitle: "Contracción estadística de la incertidumbre combinando el modelo poblacional previo con la muestra TDM.",
-        notes: "Explicar el gráfico científico: la curva gris representa el prior poblacional amplio; la naranja representa la verosimilitud de la muestra; y la verde representa el posterior bayesiano MAP concentrado.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1.1fr 0.9fr; align-items: center;">
-            <div class="img-bezel">
-              <img src="assets/img/charts/bayesian_prior_posterior.png" alt="Inferencia Bayesiana MAP">
-              <div class="caption">Figura 2: Contracción Bayesiana de Incertidumbre: Prior P(θ) vs Verosimilitud L(Y|θ) vs Posterior MAP.</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 16px;">
-                  <span style="font-size: 10px; font-weight: 800; color: var(--brand-cyan);">1. PRIOR POBLACIONAL P(θ)</span>
-                  <div class="scard-title">Modelos PopPK Validados</div>
-                  <p class="scard-desc">Distribución a priori de aclaramiento y volumen de distribución según edad, peso y función renal basal.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 16px;">
-                  <span style="font-size: 10px; font-weight: 800; color: var(--accent-amber);">2. VEROSIMILITUD TDM L(Y|θ)</span>
-                  <div class="scard-title">Muestra Plasmática Medida</div>
-                  <p class="scard-desc">Nivel en sangre real incorporado con el error residual del analizador. No requiere esperar a estado estacionario.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 16px;">
-                  <span style="font-size: 10px; font-weight: 800; color: var(--brand-emerald);">3. POSTERIOR MAP P(θ|Y)</span>
-                  <div class="scard-title">Estimación Individualizada (< 25 ms)</div>
-                  <p class="scard-desc">Ajuste de parámetros específicos del paciente con reducción del 64% en la incertidumbre predictiva.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 4,
-        dark: false,
-        pill: "FISIOLOGÍA RENAL DINÁMICA",
-        title: "Estratificación de Aclaramiento Renal y Soporte TCRR",
-        subtitle: "Gestión integral desde el Aclaramiento Renal Aumentado (ARC > 130 mL/min) hasta la Terapia Dialítica Continua.",
-        notes: "La creatinina en UCI nunca es estática. PK-Bayes modela los cambios de aclaramiento y calcula la depuración extracorpórea por CVVH, CVVHD y CVVHDF.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1fr 1fr; align-items: center;">
-            <div class="img-bezel">
-              <img src="assets/img/charts/renal_arc_spectrum.png" alt="Espectro Renal y ARC">
-              <div class="caption">Figura 3: Espectro dinámico de función renal en UCI y zonas de riesgo identificadas.</div>
-            </div>
-            <div class="img-bezel">
-              <img src="assets/img/product/03-funcion-renal.png" alt="Módulo de Función Renal">
-              <div class="caption">Figura 4: Cinética de creatinina, balance hídrico y parámetros TCRR (PK-Bayes).</div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 5,
-        dark: false,
-        pill: "CATÁLOGO TERAPÉUTICO EN PRODUCCIÓN",
-        title: "Farmacopea Validada y Aprendizaje Institucional Dual",
-        subtitle: "10 modelos poblacionales en producción para Vancomicina, Fenitoína y Ácido Valproico.",
-        notes: "Destacar los 3 fármacos activos en producción: Vancomicina (5 modelos bicompartimentales + dato renal real obligatorio y Thomson Tabla 2), Fenitoína no lineal (3 modelos Michaelis-Menten + CYP2C9 y Winter-Tozer urémico k = 0,1 sobre total) y Ácido Valproico (Bateman 1C oral/IV, albúmina mecanística y exclusión de carbapenémicos en aprendizaje y desempeño).",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1.1fr 0.9fr; align-items: center;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-cyan);">GLICOPÉPTIDOS · 5 MODELOS 2C</span>
-                  <div class="scard-title">Vancomicina (AUC24 400-600)</div>
-                  <p class="scard-desc">Goti, Thomson Tabla 2, Rodvold, Yamamoto e Institucional VFG. Dato renal real obligatorio y HD/TRRC.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--accent-amber);">NO LINEALES · 3 MODELOS MM</span>
-                  <div class="scard-title">Fenitoína (CYP2C9 + Uremia)</div>
-                  <p class="scard-desc">Michaelis-Menten 18x más rápido (Winter, Neurocrítico Km 6.41, Grasela 1983) con k = 0,1 en uremia y albúmina obligatoria.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-purple);">ANTIEPILÉPTICOS · NUEVO</span>
-                  <div class="scard-title">Ácido Valproico (50-100 mg/L)</div>
-                  <p class="scard-desc">Bateman 1C oral/IV, covariable de albúmina (ALB^-0.873) y escudo carbapenémico en aprendizaje y desempeño.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-emerald);">APRENDIZAJE LOCAL DUAL</span>
-                  <div class="scard-title">Priors del Propio Hospital</div>
-                  <p class="scard-desc">5 estratos VFG por tramo y 6 bandas de peso (n >= 10) con exportación NONMEM independiente por fármaco.</p>
-                </div>
-              </div>
-            </div>
-            <div class="img-bezel">
-              <img src="assets/img/product/08-administracion.png" alt="Registro de Administración">
-              <div class="caption">Figura 5: Registro de administración y esquemas posológicos (PK-Bayes).</div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 6,
-        dark: false,
-        pill: "USABILIDAD & FACTORES HUMANOS",
-        title: "Flujo Clínico en 4 Pasos: De la Muestra a la Dosis",
-        subtitle: "Diseñado para la ronda clínica en UCI en menos de 2 minutos por paciente sin fricción.",
-        notes: "Un gran valor de PK-Bayes es su rapidez: un farmacéutico o médico no tiene 45 minutos para calcular. En 4 pasos simples y menos de 2 minutos tiene la recomendación lista con trazabilidad.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1fr; gap: 12px;">
-            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 10px 12px;">
-                  <span style="font-weight: 800; font-size: 10px; color: var(--brand-cyan);">PASO 01 · DATOS</span>
-                  <div class="scard-title" style="margin-top: 2px; font-size: 12px;">Paciente Anónimo</div>
-                  <p class="scard-desc" style="font-size: 10.5px;">Edad, peso magro/ajustado y creatinina sérica dinámica.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 10px 12px;">
-                  <span style="font-weight: 800; font-size: 10px; color: var(--brand-sapphire);">PASO 02 · HISTORIAL</span>
-                  <div class="scard-title" style="margin-top: 2px; font-size: 12px;">Dosis Administradas</div>
-                  <p class="scard-desc" style="font-size: 10.5px;">Horario exacto de perfusión, dosis de carga e intervalos.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 10px 12px;">
-                  <span style="font-weight: 800; font-size: 10px; color: var(--accent-amber);">PASO 03 · TDM</span>
-                  <div class="scard-title" style="margin-top: 2px; font-size: 12px;">Nivel de Laboratorio</div>
-                  <p class="scard-desc" style="font-size: 10.5px;">Concentración plasmática medida y error analítico.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 10px 12px;">
-                  <span style="font-weight: 800; font-size: 10px; color: var(--brand-emerald);">PASO 04 · REPORTE</span>
-                  <div class="scard-title" style="margin-top: 2px; font-size: 12px;">Dosis Optimizada</div>
-                  <p class="scard-desc" style="font-size: 10.5px;">Inferencia MAP exacta e informe clínico imprimible e inmutable.</p>
-                </div>
-              </div>
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-              <div class="img-bezel">
-                <img src="assets/img/product/02-datos-anonimos.png" alt="Ingreso Seguro de Datos">
-                <div class="caption">Figura 6a: Ingreso ultrarrápido y anonimizado en origen.</div>
-              </div>
-              <div class="img-bezel">
-                <img src="assets/img/product/06-informe.png" alt="Informe Clínico Generado">
-                <div class="caption">Figura 6b: Informe clínico automatizado con trazabilidad completa.</div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 7,
-        dark: false,
-        pill: "COCKPIT DE TELEMETRÍA CLÍNICA",
-        title: "Curvas Farmacocinéticas Interactivas y Ventana Terapéutica",
-        subtitle: "Visualización continua C(t) con bandas de credibilidad del 95% y marcadores de niveles medidos.",
-        notes: "Mostrar el cockpit clínico: no hay gráficos confusos ni tablas interminables. La curva predicha tiene bandas de incertidumbre y un semáforo claro de riesgo de toxicidad vs riesgo de fallo.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1.15fr 0.85fr; align-items: center;">
-            <div class="img-bezel">
-              <img src="assets/img/charts/pk_curve_therapeutic_target.png" alt="Curva Farmacocinética con Diana Terapéutica">
-              <div class="caption">Figura 7: Curva C(t) individualizada: diana verde (15-20 µg/mL), alerta roja (>25) y puntos TDM.</div>
-            </div>
-            <div class="img-bezel">
-              <img src="assets/img/product/07-monitorizacion.png" alt="Telemetría en Vivo">
-              <div class="caption">Figura 8: Módulo de monitorización clínica en vivo con diales de alerta (PK-Bayes).</div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 8,
-        dark: false,
-        pill: "SIMULACIÓN POSOLÓGICA PREDICTIVA",
-        title: "Comparación Simulada de Regímenes Alternativos",
-        subtitle: "Evaluación posológica 'what-if' en tiempo real: explore dosis e intervalos antes de administrar.",
-        notes: "El simulador permite anticipar qué pasará con la dosis antes de tocar al paciente. Podemos probar cambiar de 1g c/12h a infusión continua de 2.5g en 24h y ver el AUC en tiempo real.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1fr 1fr; align-items: center;">
-            <div class="img-bezel">
-              <img src="assets/img/product/04-simulacion.png" alt="Simulador Posológico">
-              <div class="caption">Figura 9: Simulador posológico: ajuste de dosis en diales y superposición de curvas.</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--accent-rose);">RÉGIMEN A · ESTÁNDAR HOSPITALARIO</span>
-                  <div class="scard-title">1000 mg cada 12h (Perfusión 1h)</div>
-                  <p class="scard-desc">AUC24: 340 mg·h/L (Subterapéutico - 42% fallo) · Cvalle: 11.2 µg/mL.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--accent-amber);">RÉGIMEN B · AJUSTE EMPÍRICO</span>
-                  <div class="scard-title">1500 mg cada 12h (Perfusión 1.5h)</div>
-                  <p class="scard-desc">AUC24: 670 mg·h/L (Supraterapéutico) · Cvalle: 24.5 µg/mL (38% riesgo toxicidad).</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-emerald);">RÉGIMEN C · OPTIMIZADO PK-BAYES</span>
-                  <div class="scard-title">1250 mg cada 8h (Perfusión extendida 2h)</div>
-                  <p class="scard-desc">AUC24: 512 mg·h/L (EN META 400-600) · Cvalle: 17.1 µg/mL (PTA diana: 96%).</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 9,
-        dark: false,
-        pill: "SEGURIDAD DEL PACIENTE & CALIDAD ASISTENCIAL",
-        title: "Evidencia Clínica de Impacto en Resultados Sanitarios",
-        subtitle: "Reducción significativa de lesión renal aguda y logro rápido de la diana terapéutica.",
-        notes: "Métricas contundentes para directores médicos: 50% menos de falla renal aguda y diana alcanzada en menos de 24 horas frente a los 3 días tradicionales.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1.15fr 0.85fr; align-items: center;">
-            <div class="img-bezel">
-              <img src="assets/img/charts/clinical_evidence_chart.png" alt="Evidencia Clínica Comparativa">
-              <div class="caption">Figura 10: Comparativa clínica: TDM estándar de sólo valle vs Dosificación guiada por PK-Bayes.</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-kpi" style="color: var(--brand-emerald); font-size: 26px;">-50%</div>
-                  <div class="scard-title" style="color: var(--brand-emerald);">Nefrotoxicidad (LRA)</div>
-                  <p class="scard-desc">Disminución demostrada de lesión renal por glicopéptidos y aminoglucósidos.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-kpi" style="color: var(--brand-cyan); font-size: 26px;">> 92%</div>
-                  <div class="scard-title" style="color: var(--brand-cyan);">En Meta a las 24h</div>
-                  <p class="scard-desc">Frente a menos del 46% con protocolos empíricos de ajuste por sólo valle.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-kpi" style="color: var(--brand-purple); font-size: 26px;">-1.8 Días</div>
-                  <div class="scard-title" style="color: var(--brand-purple);">Estancia en UCI</div>
-                  <p class="scard-desc">Reducción de complicaciones secundarias y menor necesidad de diálisis aguda.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 10,
-        dark: false,
-        pill: "FARMACOECONOMÍA & GESTIÓN SANITARIA",
-        title: "Retorno de Inversión Hospitalaria y Eficiencia PROA",
-        subtitle: "Cada episodio de Lesión Renal Aguda evitado genera un ahorro directo medible para la institución.",
-        notes: "Presentar el ROI para el equipo de finanzas hospitalarias: evitar solo 3 diálisis agudas paga el software por varios años.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: repeat(3, 1fr);">
-            <div class="scard-shell">
-              <div class="scard-core">
-                <div class="scard-accent-bar" style="background: var(--brand-emerald);"></div>
-                <div class="scard-kpi" style="color: var(--brand-emerald); font-size: 28px;">$8,000 - $14,000</div>
-                <div class="scard-tag" style="color: var(--brand-emerald);">AHORRO POR LRA EVITADA</div>
-                <div class="scard-title">Prevención de Diálisis Aguda</div>
-                <p class="scard-desc">Menor consumo de filtros, kits de TCRR, catéteres centrales y estancia en UCI. Retorno de inversión del software amortizado en menos de 90 días con 10 pacientes protegidos.</p>
-              </div>
-            </div>
-            <div class="scard-shell">
-              <div class="scard-core">
-                <div class="scard-accent-bar" style="background: var(--brand-cyan);"></div>
-                <div class="scard-kpi" style="color: var(--brand-cyan); font-size: 28px;">-40%</div>
-                <div class="scard-tag" style="color: var(--brand-cyan);">EXTRACCIONES DE SANGRE</div>
-                <div class="scard-title">Eficiencia en Laboratorio TDM</div>
-                <p class="scard-desc">No exige esperar al valle estricto de madrugada. Muestras tomadas en horarios convenientes para enfermería con ahorro en reactivos de laboratorio e inmunométricos.</p>
-              </div>
-            </div>
-            <div class="scard-shell">
-              <div class="scard-core">
-                <div class="scard-accent-bar" style="background: var(--brand-purple);"></div>
-                <div class="scard-kpi" style="color: var(--brand-purple); font-size: 28px;">PROA / AMS</div>
-                <div class="scard-tag" style="color: var(--brand-purple);">OPTIMIZACIÓN ANTIMICROBIANA</div>
-                <div class="scard-title">Cumplimiento Normativo OMS</div>
-                <p class="scard-desc">Prevención de resistencia bacteriana por subdosificación. Trazabilidad clínica completa para auditorías del Ministerio de Salud y comités hospitalarios.</p>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 11,
-        dark: false,
-        pill: "CIBERSEGURIDAD & CUMPLIMIENTO NORMATIVO",
-        title: "Anonimización por Diseño y Arquitectura Zero-PHI",
-        subtitle: "Garantía de privacidad médica: los datos identificables del paciente nunca salen de la red del hospital.",
-        notes: "Mencionar que el motor matemático no necesita nombres de pacientes para calcular. Opera con tokens anónimos, cumpliendo las leyes de privacidad médica más estrictas.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1fr 1fr; align-items: center;">
-            <div class="img-bezel">
-              <img src="assets/img/product/09-modelo-institucional.png" alt="Configuración Institucional">
-              <div class="caption">Figura 11: Configuración de seguridad, roles institucionales y gestión de modelos (PK-Bayes).</div>
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-cyan);">Anonimización en Origen (Zero-PHI)</div>
-                  <p class="scard-desc">Nombre y documento de identidad nunca se transmiten externamente. El motor opera exclusivamente con variables fisiológicas anónimas.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-emerald);">Cifrado TLS 1.3 y AES-256</div>
-                  <p class="scard-desc">Cumplimiento estricto de estándares HIPAA y GDPR para salvaguarda de datos de salud en tránsito y reposo.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-purple);">Control de Acceso Basado en Roles (RBAC)</div>
-                  <p class="scard-desc">Permisos segregados para Farmacéuticos Clínicos, Médicos Prescriptores y Auditores PROA con registro inmutable de auditoría.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 12,
-        dark: false,
-        pill: "AUDITORÍA, VALIDACIÓN & INVESTIGACIÓN POPPK",
-        title: "Validación Retrospectiva y Exportación NONMEM por Fármaco",
-        subtitle: "Más de 1.070 pruebas automatizadas, informes clínicos inmutables y datasets limpios para investigación.",
-        notes: "Destacar el rigor auditable: 658 pruebas backend y 419 frontend, validación retrospectiva con pacientes reales (Sheiner y Beal), control de zonas horarias IANA ante cambio de hora y un DataSet NONMEM independiente por fármaco.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1fr 1fr; align-items: center;">
-            <div style="display: flex; flex-direction: column; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-cyan);">Validación Retrospectiva (Sheiner &amp; Beal)</div>
-                  <p class="scard-desc">Evaluación a priori, pronóstico bayesiano y a posteriori con pacientes reales desidentificados sin contaminación del propio paciente.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-emerald);">1.077 Pruebas Automatizadas</div>
-                  <p class="scard-desc">658 pruebas de backend y 419 de frontend protegiendo dosis omitidas, zonas horarias DST, creatinina real y seguridad RBAC.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-purple);">DataSets NONMEM / Monolix por Fármaco</div>
-                  <p class="scard-desc">Vancomicina (CMT 1), Fenitoína y Valproico (ADVAN2) con convención -99 para covariables no registradas y sin dosis omitidas.</p>
-                </div>
-              </div>
-            </div>
-            <div class="scard-shell" style="height: 100%; max-height: 380px;">
-              <div class="scard-core" style="background: #fafafc; font-family: monospace; font-size: 10px; line-height: 1.5; overflow: hidden;">
-                <div style="color: var(--brand-cyan); font-weight: bold; margin-bottom: 6px;">// DATASET INSTITUCIONAL NONMEM (ADVAN2)</div>
-                <div style="color: var(--text-secondary);">
-                  $PROBLEM PK-Bayes Dataset por Farmaco<br>
-                  $INPUT ID TIME DV AMT RATE EVID CMT SEX WGT AGE SETTING ALB BAND INDUCER CARBA<br>
-                  $DATA dataset_institucional_valproate.csv<br>
-                  $SUBROUTINES ADVAN2 TRANS2<br><br>
-                  ID,TIME,DV,AMT,EVID,CMT,WGT,ALB,BAND,CARBA<br>
-                  104,0.0,-99,750,1,1,70.0,3.4,4,0<br>
-                  104,12.0,73.9,0,0,2,70.0,3.4,4,0<br>
-                  104,12.0,-99,750,1,1,70.0,3.4,4,0
-                </div>
-              </div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 13,
-        dark: false,
-        pill: "ADOPCIÓN HOSPITALARIA & IMPLEMENTACIÓN",
-        title: "Programa Piloto Clínico de 60 Días en UCI",
-        subtitle: "Metodología estructurada de validación asistencial sin coste inicial para el servicio de salud.",
-        notes: "Explicar que la adopción es progresiva: primero parametrizamos las metas institucionales, capacitamos al equipo, luego corremos el piloto de 30-60 días y presentamos resultados.",
-        html: `
-          <div class="slide-body" style="grid-template-columns: 1.15fr 0.85fr; align-items: center;">
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-cyan);">DÍAS 1-15</span>
-                  <div class="scard-title">Parametrización</div>
-                  <p class="scard-desc">Definición de modelos PopPK prioritarios y rangos diana institucionales acordados con Farmacia.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-sapphire);">DÍAS 16-30</span>
-                  <div class="scard-title">Capacitación</div>
-                  <p class="scard-desc">Talleres con casos reales para farmacéuticos de UCI, infectólogos de PROA y médicos intensivistas.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--accent-amber);">DÍAS 31-45</span>
-                  <div class="scard-title">Cálculo Paralelo</div>
-                  <p class="scard-desc">Uso clínico guiado y comparación ciega entre dosificación convencional y PK-Bayes.</p>
-                </div>
-              </div>
-              <div class="scard-shell">
-                <div class="scard-core" style="padding: 12px 14px;">
-                  <span class="scard-tag" style="color: var(--brand-emerald);">DÍAS 46-60</span>
-                  <div class="scard-title">Auditoría & ROI</div>
-                  <p class="scard-desc">Informe de impacto clínico, LRA evitada y ahorro económico proyectado para el hospital.</p>
-                </div>
-              </div>
-            </div>
-            <div class="img-bezel">
-              <img src="assets/img/product/10-exportacion.png" alt="Auditoría y Exportación">
-              <div class="caption">Figura 12: Módulo de auditoría de calidad y exportación de datos clínicos (PK-Bayes).</div>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 14,
-        dark: false,
-        pill: "MEDICINA DE PRECISIÓN · EVALUACIÓN INSTITUCIONAL",
-        title: "Inicie la Individualización Farmacocinética en su Hospital",
-        subtitle: "De la dosificación empírica al estándar de oro en farmacocinética clínica individualizada.",
-        notes: "Cierre y llamado a la acción. Ofrecer una prueba directa en el entorno online y agendar una sesión clínica con el equipo farmacocinético para el diseño del piloto.",
-        html: `
-          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 24px;">
-            <div class="scard-shell">
-              <div class="scard-core" style="background: #ffffff; border-color: var(--border-color);">
-                <span class="scard-tag" style="color: var(--brand-cyan);">1. WORKSHOP TÉCNICO</span>
-                <div class="scard-title" style="margin-top: 6px;">Estación Clínica en Vivo</div>
-                <p class="scard-desc" style="margin-bottom: 16px;">Demostración interactiva con casos reales de vancomicina, fenitoína y ácido valproico en nuestro simulador.</p>
-                <a href="https://pk-bayes.onrender.com" target="_blank" style="color: var(--brand-cyan); font-weight: 700; text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">Abrir Estación Clínica ↗</a>
-              </div>
-            </div>
-            <div class="scard-shell">
-              <div class="scard-core" style="background: #ffffff; border-color: var(--border-color);">
-                <span class="scard-tag" style="color: var(--brand-emerald);">2. ACTIVACIÓN PILOTO</span>
-                <div class="scard-title" style="margin-top: 6px;">Programa 60 Días UCI</div>
-                <p class="scard-desc" style="margin-bottom: 16px;">Acceso sin coste a la plataforma durante 60 días para evaluación asistencial por su equipo de farmacia y UCI.</p>
-                <a href="mailto:contacto@pk-bayes.com" style="color: var(--brand-emerald); font-weight: 700; text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">Solicitar Piloto Institucional ↗</a>
-              </div>
-            </div>
-            <div class="scard-shell">
-              <div class="scard-core" style="background: #ffffff; border-color: var(--border-color);">
-                <span class="scard-tag" style="color: var(--brand-purple);">3. DESCARGA COMPLETA</span>
-                <div class="scard-title" style="margin-top: 6px;">Presentación en PPTX</div>
-                <p class="scard-desc" style="margin-bottom: 16px;">Descargue las 14 diapositivas institucionales editables en PowerPoint con gráficos y notas de orador.</p>
-                <a href="assets/docs/PK-Bayes_Presentacion_Clinica_Institucional.pptx" download style="color: var(--brand-purple); font-weight: 700; text-decoration: none; font-size: 12px; display: inline-flex; align-items: center; gap: 4px;">Descargar PPTX (1.1 MB) ↓</a>
-              </div>
-            </div>
-          </div>
-        `
-      }
-    ];
+    const t = window.PKBAYES_I18N.t;
+    const sample = window.PK_DEMO.example;
+    function buildSlides() {
+      const items = [
+        ["intro.context", "intro.title", "intro.subtitle", "deck.prompt", [
+          ["01", "workflow.record", "workflow.inputs"],
+          ["02", "workflow.check", "workflow.actions"],
+          ["03", "workflow.review", "workflow.analysis"]
+        ]],
+        ["farm.bc_drugs", "drug.hero_title_3drugs", "drug.hero_lead_3drugs", "drug.models_10_lead", [
+          ["05", "sim.vanco_btn", "deck.van"],
+          ["03", "sim.feni_btn", "deck.phen"],
+          ["02", "sim.valpro_btn", "deck.val"]
+        ]],
+        ["proof.type", "deck.changes", "proof.setup", "proof.basis", [
+          [sample.prior.auc + " mg·h/L", "proof.prior", "proof.auc"],
+          [sample.sample + " mg/L", "deck.level", "proof.drug"],
+          [sample.map.auc + " mg·h/L", "proof.map", "proof.auc"]
+        ], ["ejemplos.html#caso-renal", "workflow.cases"]],
+        ["workflow.kicker", "feat.b2_title", "feat.b2_desc", "deck.prompt", [
+          ["01", "wb.rf_btn_native", "renal.native"],
+          ["02", "wb.rf_btn_hd", "renal.hd"],
+          ["03", "wb.rf_btn_crrt", "renal.crrt"]
+        ]],
+        ["drug.aprendizaje_institucional", "learning.title", "learning.how", "learning.note", [
+          ["n < 10", "learning.reference", "learning.wait"],
+          ["n ≥ 10", "learning.local", "learning.active"],
+          ["8 + 6 + 6", "deck.individual", "learning.group"]
+        ], ["index.html#cohortes", "learning.link"]],
+        ["deck.badge_pitch", "deck.decision", "deck.evaluation", "case.un_equipo_de_farmacocinetica_v35", [
+          ["01", "deck.bias", "deck.bias_text"],
+          ["02", "deck.error", "deck.error_text"],
+          ["03", "deck.scope", "deck.scope_text"]
+        ]],
+        ["lead.pill", "lead.title", "lead.desc", "plan.la_prueba_gratuita_no_genera", [
+          ["01", "plan.crear_una_cuenta", "plan.registra_tus_datos_basicos_y"],
+          ["02", "plan.validar_la_solicitud", "plan.el_administrador_revisa_la_a"],
+          ["03", "plan.acceder_a_pk_bayes", "plan.una_vez_aprobada_la_cuenta_r"]
+        ], ["index.html#demo", "nav.solicitar_piloto"]]
+      ];
+      return items.map(([pill, title, subtitle, notes, columns, link], i) => ({
+        id: i+1, pill: t(pill), title: t(title), subtitle: t(subtitle), notes: t(notes),
+        html: '<div class="slide-body">' + columns.map(([metric, label, desc]) =>
+          '<article class="deck-item"><strong>' + metric + '</strong><h2>' + t(label) +
+          '</h2><p>' + t(desc) + '</p></article>').join("") + '</div>' +
+          (link ? '<a class="pk-link" href="' + link[0] + '">' + t(link[1]) + '</a>' : '')
+      }));
+    }
+    let slidesData = buildSlides();
+
 
     let currentIndex = 0;
     const currentSlideEl = document.getElementById('current-slide');
@@ -1164,18 +647,16 @@
       slidesData.forEach((s, idx) => {
         const btn = document.createElement('button');
         btn.className = `thumb-btn ${idx === currentIndex ? 'active' : ''}`;
-        btn.title = `Diapositiva ${idx + 1}: ${s.title}`;
-        btn.innerHTML = `<span style="font-size: 8px; opacity: 0.7;">SLIDE</span><span>${String(idx + 1).padStart(2, '0')}</span>`;
+        btn.title = s.title;
+        btn.textContent = String(idx + 1).padStart(2, '0');
+        btn.setAttribute("aria-label", (idx + 1) + ". " + s.title);
         btn.addEventListener('click', () => goToSlide(idx));
         filmstripEl.appendChild(btn);
       });
     }
 
-    function renderSlide(index) {
-      const s = slidesData[index];
-      currentSlideEl.classList.remove('dark-slide');
-
-      currentSlideEl.innerHTML = `
+    function slideMarkup(s) {
+      return `
         <div class="slide-content">
           <div class="slide-header">
             <div class="slide-pill">${s.pill}</div>
@@ -1185,28 +666,19 @@
           ${s.html}
         </div>
         <div class="slide-footer">
-          <span>PK-Bayes · CDSS v3.2 · Apoyo a la Decisión Clínica Farmacocinética</span>
-          <span>Confidencial · Uso Hospitalario Institucional</span>
-          <span style="font-family: var(--font-mono, monospace); font-weight: 700;">${String(s.id).padStart(2, '0')} / ${String(slidesData.length).padStart(2, '0')}</span>
-        </div>
-      `;
+          <span>PK-Bayes · CDSS</span>
+          <span>${String(s.id).padStart(2, '0')} / ${String(slidesData.length).padStart(2, '0')}</span>
+        </div>`;
+    }
 
+    function renderSlide(index) {
+      const s = slidesData[index];
+      currentSlideEl.innerHTML = slideMarkup(s);
+      currentSlideEl.scrollTop = 0;
+      btnPrev.disabled = index === 0;
+      btnNext.disabled = index === slidesData.length - 1;
       indicatorEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slidesData.length).padStart(2, '0')}`;
-      notesContent.innerHTML = `<strong>Diapositiva ${index + 1}:</strong> ${s.notes}`;
-
-      // Micro-stagger entrance de tarjetas (Emil Kowalski design engineering)
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const cards = currentSlideEl.querySelectorAll('.scard-shell, .img-bezel');
-        cards.forEach((card, i) => {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(6px)';
-          setTimeout(() => {
-            card.style.transition = 'opacity 200ms ease-out, transform 200ms cubic-bezier(0.16, 1, 0.3, 1)';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, i * 35);
-        });
-      }
+      notesContent.textContent = s.notes;
 
       // Actualizar barra de progreso continua
       const progressPercent = ((index + 1) / slidesData.length) * 100;
@@ -1217,9 +689,11 @@
       thumbs.forEach((t, i) => {
         if (i === index) {
           t.classList.add('active');
+          t.setAttribute("aria-current", "step");
           t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
         } else {
           t.classList.remove('active');
+          t.removeAttribute("aria-current");
         }
       });
     }
@@ -1275,7 +749,8 @@
     btnPrev.addEventListener('click', prevSlide);
     btnNext.addEventListener('click', nextSlide);
     btnNotes.addEventListener('click', toggleNotes);
-    btnFullscreen.addEventListener('click', toggleFullscreen);
+    if (document.fullscreenEnabled) btnFullscreen.addEventListener('click', toggleFullscreen);
+    else btnFullscreen.style.display = 'none';
 
     btnHelp.addEventListener('click', () => helpModal.classList.add('open'));
     btnCloseModal.addEventListener('click', () => helpModal.classList.remove('open'));
@@ -1285,7 +760,7 @@
 
     // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') {
+      if (e.key === 'ArrowRight' || (e.key === ' ' && !e.target.closest('button, a'))) {
         e.preventDefault();
         nextSlide();
       } else if (e.key === 'ArrowLeft') {
@@ -1303,10 +778,17 @@
       }
     });
 
-    // Init
-    renderFilmstrip();
-    renderSlide(0);
+    function displayDeck() {
+      slidesData = buildSlides();
+      renderFilmstrip();
+      renderSlide(currentIndex);
+      document.querySelector(".deck-print").innerHTML = slidesData.map(s =>
+        "<section>" + slideMarkup(s) + "</section>").join("");
+    }
+    window.addEventListener("pkbayes_language_changed", displayDeck);
+    document.getElementById("print-slides").addEventListener("click", () => window.print());
+    displayDeck();
   </script>
-  <script src="assets/js/i18n.js?v=3.6.0"></script>
+
 </body>
 </html>
