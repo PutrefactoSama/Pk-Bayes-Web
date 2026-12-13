@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es" data-i18n-title="meta.title_cases" data-i18n-desc="meta.desc_cases"><head><meta charset="UTF-8"><title data-i18n="meta.title_cases">Casos clínicos - PK-Bayes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Casos clínicos interactivos de PK-Bayes: Vancomicina en fallo renal y TRRC, Fenitoína libre y CYP2C9, y Ácido Valproico con escudo carbapenémico."><meta name="theme-color" content="#0066cc"><link rel="icon" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css?v=3.5.0"></head><body>
+<!DOCTYPE html><html lang="es" data-i18n-title="meta.title_cases" data-i18n-desc="meta.desc_cases"><head><meta charset="UTF-8"><title data-i18n="meta.title_cases">Casos clínicos - PK-Bayes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Casos clínicos interactivos de PK-Bayes: Vancomicina en fallo renal y TRRC, Fenitoína con Winter-Tozer urémico y CYP2C9, y Ácido Valproico con escudo carbapenémico."><meta name="theme-color" content="#0066cc"><link rel="icon" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css?v=3.6.0"></head><body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
 <header class="site-header">
     <div class="container">
@@ -128,19 +128,19 @@
     </div>
   </section>
 
-  <!-- Interactive Case 02: Fenitoína Libre, Uremia y Farmacogenética CYP2C9 -->
+  <!-- Interactive Case 02: Fenitoína No Lineal, Uremia y Farmacogenética CYP2C9 -->
   <section class="section section-alt" id="caso-fenitoina">
     <div class="container">
       <div class="wb-console">
         <div class="wb-console-header">
           <div>
-            <h2 style="font-size: 18px; font-weight: 700; color: #1d1d1f; margin: 0;" data-i18n="caseflow.c2_feni_title_v35">Caso 02: Fenitoína No Lineal, Uremia, Nivel Libre y CYP2C9</h2>
+            <h2 style="font-size: 18px; font-weight: 700; color: #1d1d1f; margin: 0;" data-i18n="caseflow.c2_feni_title_v35">Caso 02: Fenitoína No Lineal, Uremia y CYP2C9</h2>
           </div>
           <span class="wb-badge-pill wb-badge-amber" data-i18n="case.fenitoina_mm_cyp">Fenitoína · Michaelis-Menten + CYP2C9</span>
         </div>
 
         <div class="wb-console-body" style="grid-template-columns: 1fr;">
-          <p style="font-size: 13px; color: #424245; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c2_feni_desc_v35">En hipoalbuminemia (Alb &lt; 3.0 g/dL), insuficiencia renal avanzada (CrCl &lt; 20 mL/min o diálisis) o paciente neurocrítico (Km = 6.41 mg/L), el nivel total engaña. PK-Bayes corrige por Winter-Tozer sensible a uremia, ajusta Vmax por genotipo CYP2C9 (CPIC 2020) y acepta fenitoína libre directa sin doble corrección.</p>
+          <p style="font-size: 13px; color: #424245; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c2_feni_desc_v35">En hipoalbuminemia (Alb < 3.0 g/dL), insuficiencia renal avanzada (CrCl ≤ 15 mL/min o diálisis) o paciente neurocrítico (Km = 6.41 mg/L), el nivel total engaña. PK-Bayes corrige por Winter-Tozer con coeficiente urémico k = 0,1, ajusta Vmax por genotipo CYP2C9 (CPIC 2020) y avisa cuando la corrección no es fiable.</p>
           
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
             <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
@@ -152,13 +152,13 @@
             <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px;">
               <span style="font-size: 11px; font-weight: 700; color: #9a4d00; text-transform: uppercase;" data-i18n="caseflow.c2_calc_label_uremia">Winter-Tozer + Ajuste por Uremia:</span>
               <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #9a4d00;" data-i18n="case.feni_val_corr">18.5 mg/L (Corregida)</div>
-              <p style="font-size: 12px; color: #78350f; margin: 0;" data-i18n="case.feni_uremia_warn">Detecta CrCl &lt; 20 mL/min o TRRC (coeficiente 0.1) y alerta cuando medir fracción libre es indispensable.</p>
+              <p style="font-size: 12px; color: #78350f; margin: 0;" data-i18n="case.feni_uremia_warn">Detecta CrCl ≤ 15 mL/min con creatinina medida o TRRC (coeficiente k = 0,1) y avisa cuando la corrección no es fiable.</p>
             </div>
 
             <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 18px;">
-              <span style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;" data-i18n="case.feni_free_direct_title">Ingreso Directo de Fenitoína Libre:</span>
-              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #047857;" data-i18n="case.feni_val_free">1.8 mg/L (Diana 1 - 2)</div>
-              <p style="font-size: 12px; color: #065f46; margin: 0;" data-i18n="case.feni_free_direct_desc">Ajuste MAP directo contra la fracción libre activa y multiplicador CYP2C9 (*1/*3 o *3/*3) para evitar neurotoxicidad.</p>
+              <span style="font-size: 11px; font-weight: 700; color: #047857; text-transform: uppercase;" data-i18n="case.feni_free_direct_title">Corrección por albúmina medida:</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #047857;" data-i18n="case.feni_val_free">10 - 20 mg/L (Diana total)</div>
+              <p style="font-size: 12px; color: #065f46; margin: 0;" data-i18n="case.feni_free_direct_desc">Ajuste MAP sobre el nivel total corregido por albúmina y multiplicador CYP2C9 (*1/*3 o *3/*3) para anticipar la neurotoxicidad.</p>
             </div>
           </div>
         </div>
@@ -217,7 +217,7 @@
             <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
               <span style="font-size: 11px; font-weight: 700; color: #6d28d9; text-transform: uppercase;" data-i18n="case.valpro_alb_title">Efecto Mecanístico Albúmina (Zhang 2024):</span>
               <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #1d1d1f;" data-i18n="case.valpro_alb_formula">CL/F x 1.46 (Alb 2.6 g/dL)</div>
-              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_alb_desc">Con unión saturable (&ge; 90 mg/L o Alb &lt; 3.0 g/dL), el aclaramiento aparente sube y la concentración total cae aunque la fracción libre permanezca alta.</p>
+              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_alb_desc">La albúmina actúa como covariable mecanística de CL/F (opcional y validada si se registra) sin emitir avisos de fracción libre.</p>
             </div>
 
             <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 18px;">
@@ -229,7 +229,7 @@
             <div style="background: #fafafc; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
               <span style="font-size: 11px; font-weight: 700; color: #0066cc; text-transform: uppercase;" data-i18n="case.valpro_shield_title">Protección del Prior Institucional:</span>
               <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #0066cc;" data-i18n="case.valpro_shield_val">6 Bandas de Peso Protegidas</div>
-              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_shield_desc">PK-Bayes excluye automáticamente los episodios con carbapenémicos del aprendizaje local para no sesgar el CL/F institucional del hospital.</p>
+              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_shield_desc">PK-Bayes excluye automáticamente los episodios con carbapenémicos tanto del aprendizaje local como del registro de desempeño institucional.</p>
             </div>
           </div>
         </div>
@@ -276,5 +276,5 @@
 </main>
 
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt=""><div class="brand-text"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-sub" data-i18n="nav.brand_sub">Precision Dosing System</span></div></a><p data-i18n="ui.plataforma_de_apoyo_a_la_dec">Plataforma de apoyo a la decisión clínica para dosificación farmacocinética de precisión.</p></div><div class="footer-col"><h5 data-i18n="footer.product">Producto</h5><ul><li><a href="funcionalidades.html" data-i18n="func.bc_func">Funcionalidades</a></li><li><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a></li><li><a href="ejemplos.html" data-i18n="cases.bc_cases">Casos clínicos</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.access">Acceso</h5><ul><li><a href="precios.html" data-i18n="nav.cta">Empezar ahora</a></li><li><a href="acceso.html" data-i18n="nav.login">Acceso clientes</a></li><li><a data-app-link href="#" data-i18n="ui.abrir_plataforma">Abrir plataforma ↗</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.contact">Contacto</h5><ul><li><a data-contact-email data-subject="Consulta general PK-Bayes" href="#" data-i18n="footer.contact">Contacto</a></li><li><a data-contact-email data-subject="Solicitud de demo - PK-Bayes" href="#" data-i18n="common.request_demo_nav">Solicitar una demo</a></li></ul></div></div><div class="footer-bottom"><span data-i18n-html="footer.rights_copy">© <span data-year></span> PK-Bayes. Todos los derechos reservados.</span><span data-i18n="footer.developed_for">Desarrollado para equipos de farmacocinética clínica.</span></div><p class="footer-legal-note" data-i18n="ui.pk_bayes_es_un_software_de_a">PK-Bayes es un software de apoyo a la decisión clínica. Sus resultados deben ser revisados por un profesional sanitario cualificado.</p></div></footer>
-<script src="assets/js/config.js?v=3.5.0"></script><script src="assets/js/i18n.js?v=3.5.0"></script><script src="assets/js/main.js?v=3.5.0"></script>
+<script src="assets/js/config.js?v=3.6.0"></script><script src="assets/js/i18n.js?v=3.6.0"></script><script src="assets/js/main.js?v=3.6.0"></script>
 </body></html>

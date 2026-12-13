@@ -7,8 +7,10 @@ Thumbs.db
 /package-lock.json
 /package.json
 
-# HyperFrames artifacts y renders temporales
+# HyperFrames & Remotion artifacts, dependencies y renders temporales
 videos/**/.hyperframes/artifacts/
 videos/**/.hyperframes/*-lock/
 videos/**/renders/
+videos/**/node_modules/
+videos/**/out/
 

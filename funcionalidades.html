@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.5.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.6.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -37,7 +37,7 @@
         <!-- Trust Indicators Bar -->
         <div class="trust-row" style="display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap; margin-top: 24px;">
           <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #0066cc; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_samd">
-            SaMD Class II Validado
+            Apoyo a la decisión clínica
           </span>
           <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_stan">
             Motor MAP Bayesiano
@@ -46,7 +46,7 @@
             Vancomicina · Fenitoína · Valproico
           </span>
           <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #424245; background: #fafafc; border: 1px solid #e0e0e0; padding: 4px 12px; border-radius: 9999px;" data-i18n="wb.trust_fhir">
-            0 Desfase LIS / HIS (HL7 FHIR)
+            Informe clínico imprimible e inmutable
           </span>
         </div>
       </div>
@@ -121,7 +121,7 @@
                   </svg>
                   <div>
                     <strong style="display: block; font-size: 13px; color: #1d1d1f;" data-i18n="wb.triage_patient_3">Mateo Silva · NEU-08</strong>
-                    <span style="font-size: 11px; color: #424245;" data-i18n="wb.regimen_p3_feni">Fenitoína · Nivel Libre 1.5 mg/L</span>
+                    <span style="font-size: 11px; color: #424245;" data-i18n="wb.regimen_p3_feni">Fenitoína · Total corregido 15.8 mg/L</span>
                   </div>
                 </div>
                 <span class="wb-badge-pill wb-badge-amber" data-i18n="wb.triage_status_target">En Meta</span>
@@ -302,7 +302,7 @@
               <span style="color: #047857; font-weight: 700;" data-i18n="wb.bayes_engine_title">MOTOR BAYESIANO // PRIOR + LIKELIHOOD = POSTERIOR MAP</span>
             </div>
             <div style="display: flex; gap: 6px;">
-              <button type="button" class="atlas-nav-btn active" data-wb-bayes="all" style="padding: 4px 10px; font-size: 11px;" data-i18n="wb.bayes_btn_map">3. Ajuste MAP (Stan)</button>
+              <button type="button" class="atlas-nav-btn active" data-wb-bayes="all" style="padding: 4px 10px; font-size: 11px;" data-i18n="wb.bayes_btn_map">3. Ajuste MAP Bayesiano</button>
               <button type="button" class="atlas-nav-btn" data-wb-bayes="sample" style="padding: 4px 10px; font-size: 11px;" data-i18n="wb.bayes_btn_sample">2. Muestra TDM Sangre</button>
               <button type="button" class="atlas-nav-btn" data-wb-bayes="prior" style="padding: 4px 10px; font-size: 11px;" data-i18n="wb.bayes_btn_prior">1. Prior Poblacional</button>
             </div>
@@ -578,8 +578,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/config.js?v=3.5.0"></script>
-  <script src="assets/js/i18n.js?v=3.5.0"></script>
-  <script src="assets/js/main.js?v=3.5.0"></script>
+  <script src="assets/js/config.js?v=3.6.0"></script>
+  <script src="assets/js/i18n.js?v=3.6.0"></script>
+  <script src="assets/js/main.js?v=3.6.0"></script>
 </body>
 </html>

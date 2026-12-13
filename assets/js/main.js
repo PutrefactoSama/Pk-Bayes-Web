@@ -372,7 +372,7 @@
         covarLabelKey: "sim.alb_label",
         scaleKeys: ["sim.alb_low", "sim.alb_mid", "sim.alb_norm"],
         kpi1Key: "sim.res_ccorr_label",
-        kpi2Key: "sim.res_cfree_label",
+        kpi2Key: "sim.res_ctotal_label",
         maxC: 32
       },
       valpro: {
@@ -472,16 +472,15 @@
             : Math.max(22, Math.round((auc24 / 400) * 75)) + "%";
       } else if (selectedDrug === "feni") {
         if (crclText) crclText.textContent = `${covarVal.toFixed(1)} g/dL`;
-        // Michaelis-Menten steady-state approximation (Vmax ~ 490 mg/d, Km = 4.0 mg/L) + Winter-Tozer
+        // Michaelis-Menten steady-state approximation (Vmax ~ 490 mg/d, Km = 4.0 mg/L) + Winter-Tozer (k=0.2, no corr if Alb >= 4.5)
         const vmaxDay = 490;
         const km = 4.0;
         const cappedR = Math.min(vmaxDay * 0.92, dailyDose);
         const cssTotal = (km * cappedR) / Math.max(25, vmaxDay - cappedR);
-        const denom = 0.2 * covarVal + 0.1;
-        const cCorr = cssTotal / Math.min(1.0, denom);
-        const cFree = cCorr * 0.10;
+        const denom = Math.min(1.0, 0.2 * covarVal + 0.1);
+        const cCorr = cssTotal / denom;
         if (liveAuc) liveAuc.textContent = `${cCorr.toFixed(1)} mg/L`;
-        if (liveCmin) liveCmin.textContent = `${cFree.toFixed(2)} mg/L`;
+        if (liveCmin) liveCmin.textContent = `${cssTotal.toFixed(1)} mg/L`;
         inTarget = cCorr >= 10 && cCorr <= 20;
         isToxic = cCorr > 20;
         statusKey = inTarget ? "sim.status_target_feni" : isToxic ? "sim.toxic_generic" : "sim.sub_generic";
@@ -1076,7 +1075,7 @@
     const patientData = {
       p1: { name: "wb.triage_patient_1", drug: "wb.regimen_p1", aucLabel: "wb.triage_auc_label", troughLabel: "wb.triage_cmin_label", trough: "16.2 mg/L", auc: "485 mg·h/L", badge: "wb.badge_target_96", cls: "wb-badge-green", pinLeft: "52%", pinBg: "#047857" },
       p2: { name: "wb.triage_patient_2", drug: "wb.regimen_p2", aucLabel: "wb.triage_auc_label", troughLabel: "wb.triage_cmin_label", trough: "24.5 mg/L", auc: "680 mg·h/L", badge: "wb.triage_status_warn", cls: "wb-badge-red", pinLeft: "88%", pinBg: "#c00000" },
-      p3: { name: "wb.triage_patient_3", drug: "wb.regimen_p3_feni", aucLabel: "wb.triage_feni_corr_label", troughLabel: "wb.triage_feni_free_label", trough: "1.5 mg/L", auc: "15.8 mg/L", badge: "wb.triage_status_target", cls: "wb-badge-amber", pinLeft: "54%", pinBg: "#9a4d00" },
+      p3: { name: "wb.triage_patient_3", drug: "wb.regimen_p3_feni", aucLabel: "wb.triage_feni_corr_label", troughLabel: "wb.triage_feni_meas_label", trough: "10.0 mg/L", auc: "15.8 mg/L", badge: "wb.triage_status_target", cls: "wb-badge-amber", pinLeft: "54%", pinBg: "#9a4d00" },
       p4: { name: "wb.triage_patient_4_valpro", drug: "wb.regimen_p4_valpro", aucLabel: "wb.triage_valpro_cl_label", troughLabel: "wb.triage_cmin_label", trough: "76.4 mg/L", auc: "0.58 L/h", badge: "wb.triage_status_target", cls: "wb-badge-violet", pinLeft: "50%", pinBg: "#6d28d9" }
     };
 
@@ -1310,27 +1309,26 @@
       const alb = parseFloat(albSlider.value);
       const isUremic = Boolean(uremiaToggle && uremiaToggle.checked);
       albVal.textContent = alb.toFixed(1) + " g/dL";
-      // Winter-Tozer: C_corr = 10 / (0.2 * alb + 0.1), uremia reduces protein affinity further
-      const baseDenom = Math.min(1.0, 0.2 * alb + 0.1);
-      const effectiveDenom = isUremic ? Math.max(0.25, baseDenom * 0.82) : baseDenom;
+      // Winter-Tozer (Dec 12 clinical rule): k = 0.1 in uremia (HD, CRRT or CrCl <= 15 with measured Cr), k = 0.2 otherwise
+      const kCoeff = isUremic ? 0.1 : 0.2;
+      const effectiveDenom = Math.min(1.0, kCoeff * alb + 0.1);
       const corrNum = 10 / effectiveDenom;
-      const freeNum = corrNum * 0.10;
       feniCorr.textContent = corrNum.toFixed(1) + " mg/L";
       feniCorr.style.color = corrNum > 20 ? "var(--red-dark)" : "var(--green-dark)";
 
       if (feniFreeEst) {
         const unreliable = isUremic || alb < 3.0;
-        const warnText = unreliable ? i18nT("atlas.feni_measure_free") : i18nT("atlas.feni_free_ok");
-        feniFreeEst.textContent = `${freeNum.toFixed(2)} mg/L · ${warnText}`;
+        const warnText = unreliable ? i18nT("atlas.feni_unreliable") : i18nT("atlas.feni_reliable");
+        feniFreeEst.textContent = `k = ${kCoeff.toFixed(1)} · ${warnText}`;
         feniFreeEst.style.color = unreliable ? "var(--amber-dark)" : "var(--green-dark)";
       }
 
-      const freePercentage = Math.min(60, Math.max(10, Math.round(10 / effectiveDenom)));
-      const boundPercentage = 100 - freePercentage;
-      if (boundBar) boundBar.style.transform = `scaleX(${(boundPercentage / 100).toFixed(3)})`;
-      if (freeBar) freeBar.style.transform = `scaleX(${(freePercentage / 100).toFixed(3)})`;
-      if (boundPct) boundPct.textContent = boundPercentage + "%";
-      if (freePct) freePct.textContent = freePercentage + "%";
+      const measuredPct = Math.min(100, Math.max(20, Math.round((10 / corrNum) * 100)));
+      const upliftPct = 100 - measuredPct;
+      if (boundBar) boundBar.style.transform = `scaleX(${(measuredPct / 100).toFixed(3)})`;
+      if (freeBar) freeBar.style.transform = `scaleX(${(upliftPct / 100).toFixed(3)})`;
+      if (boundPct) boundPct.textContent = measuredPct + "%";
+      if (freePct) freePct.textContent = `+${upliftPct}%`;
     }
 
     if (albSlider) {

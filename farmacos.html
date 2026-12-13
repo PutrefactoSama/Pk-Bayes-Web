@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.5.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.6.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -37,11 +37,11 @@
         </div>
         <span class="eyebrow" style="margin-top: 14px;" data-i18n="drug.alcance_farmacocinetico">Alcance farmacocinético</span>
         <h1 data-i18n="drug.hero_title_3drugs">Tres comportamientos farmacocinéticos. Diez modelos en producción.</h1>
-        <p class="lead" style="max-width: 760px;" data-i18n="drug.hero_lead_3drugs">PK-Bayes no aplica una fórmula genérica: modela la eliminación renal bicompartimental de la vancomicina, la saturación enzimática Michaelis-Menten y fracción libre de la fenitoína, y la cinética con interacciones críticas del ácido valproico.</p>
+        <p class="lead" style="max-width: 760px;" data-i18n="drug.hero_lead_3drugs">PK-Bayes no aplica una fórmula genérica: modela la eliminación renal bicompartimental de la vancomicina, la saturación enzimática Michaelis-Menten y la corrección por albúmina de la fenitoína, y la cinética con interacciones críticas del ácido valproico.</p>
 
         <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px;">
           <a href="#vancomicina" class="wb-badge-pill wb-badge-blue" style="padding: 6px 14px; font-size: 12px;" data-i18n="drug.pill_vanco_5">Vancomicina · 5 Modelos 2C + VFG</a>
-          <a href="#fenitoina" class="wb-badge-pill wb-badge-amber" style="padding: 6px 14px; font-size: 12px;" data-i18n="drug.pill_feni_3">Fenitoína · 3 Modelos MM + CYP2C9 + Libre</a>
+          <a href="#fenitoina" class="wb-badge-pill wb-badge-amber" style="padding: 6px 14px; font-size: 12px;" data-i18n="drug.pill_feni_3">Fenitoína · 3 Modelos MM + CYP2C9</a>
           <a href="#valproico" class="wb-badge-pill wb-badge-violet" style="padding: 6px 14px; font-size: 12px;" data-i18n="drug.pill_valpro_2">Ácido Valproico · 2 Modelos 1C + Alarma Carbapenémicos</a>
         </div>
       </div>
@@ -142,15 +142,15 @@
             <!-- Two Interactive Mechanistic Deep-Dives: Phenytoin & Valproic Acid -->
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;">
 
-              <!-- Deep-Dive 1: Fenitoína (Winter-Tozer + Uremia + Libre 1-2 mg/L + CYP2C9 + Km Neurocrítico) -->
+              <!-- Deep-Dive 1: Fenitoína (Winter-Tozer + Uremia k=0.1 + CYP2C9 + Km Neurocrítico) -->
               <div id="fenitoina" style="background: var(--surface-pearl); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                    <span class="wb-badge-pill wb-badge-amber" data-i18n="atlas.feni_badge_mm">FENITOÍNA · MICHAELIS-MENTEN &amp; LIBRE</span>
+                    <span class="wb-badge-pill wb-badge-amber" data-i18n="atlas.feni_badge_mm">FENITOÍNA · MICHAELIS-MENTEN &amp; WINTER-TOZER</span>
                     <span style="font-family: var(--font-mono); font-size: 11px; color: var(--amber-dark); font-weight: 700;" data-i18n="atlas.feni_speed_tag">Motor 18x más rápido</span>
                   </div>
-                  <h3 style="font-size: 1.1rem; margin-bottom: 6px;" data-i18n="atlas.feni_panel_title">Corrección Winter-Tozer, Uremia y Nivel Libre</h3>
-                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;" data-i18n="atlas.feni_panel_desc">Exige albúmina medida (sin imputar datos), ajusta en uremia (diálisis, CRRT o CrCl &lt; 20 mL/min) y admite niveles libres medidos directos (1 - 2 mg/L) junto a fenotipo CYP2C9 y Km neurocrítico (6.41 mg/L, Li 2019).</p>
+                  <h3 style="font-size: 1.1rem; margin-bottom: 6px;" data-i18n="atlas.feni_panel_title">Corrección Winter-Tozer con albúmina medida</h3>
+                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;" data-i18n="atlas.feni_panel_desc">Exige albúmina medida (sin imputar datos), aplica el coeficiente urémico k = 0,1 (diálisis, TRRC o CrCl ≤ 15 mL/min con creatinina medida) y avisa cuando la corrección no es fiable, junto a fenotipo CYP2C9 y Km neurocrítico (6.41 mg/L, Li 2019).</p>
 
                   <!-- Interactive Albumin Slider + Uremia Checkbox -->
                   <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
@@ -163,9 +163,9 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
                       <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); cursor: pointer;">
                         <input type="checkbox" id="atlas-uremia-toggle" style="accent-color: var(--primary);">
-                        <span data-i18n="atlas.feni_uremia_chk">Uremia / Diálisis / CrCl &lt; 20 mL/min</span>
+                        <span data-i18n="atlas.feni_uremia_chk">Uremia / Diálisis / CrCl ≤ 15 mL/min</span>
                       </label>
-                      <span id="atlas-feni-free-est" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--amber-dark);" data-i18n="atlas.feni_free_default">Libre est.: 1.67 mg/L (Medir libre)</span>
+                      <span id="atlas-feni-free-est" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--amber-dark);" data-i18n="atlas.feni_free_default">k = 0.2 · Poco fiable: guiar por clínica</span>
                     </div>
 
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft);">
@@ -173,14 +173,14 @@
                       <span id="atlas-feni-corr" style="font-family: var(--font-mono); font-weight: 700; font-size: 15px; color: var(--green-dark);" translate="no">16.7 mg/L</span>
                     </div>
 
-                    <!-- Bound vs Free Visual Bar -->
+                    <!-- Measured vs Correction Uplift Visual Bar -->
                     <div style="position: relative; height: 10px; border-radius: 9999px; background: #e5e5ea; overflow: hidden; margin-top: 10px;">
-                      <div id="atlas-bound-bar" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0066cc; transform-origin: left; transform: scaleX(0.83); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);"></div>
-                      <div id="atlas-free-bar" style="position: absolute; right: 0; top: 0; width: 100%; height: 100%; background: #047857; transform-origin: right; transform: scaleX(0.17); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);"></div>
+                      <div id="atlas-bound-bar" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0066cc; transform-origin: left; transform: scaleX(0.60); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);"></div>
+                      <div id="atlas-free-bar" style="position: absolute; right: 0; top: 0; width: 100%; height: 100%; background: #9a4d00; transform-origin: right; transform: scaleX(0.40); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);"></div>
                     </div>
                     <div style="display: flex; justify-content: space-between; font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary); margin-top: 6px;">
-                      <span style="color: var(--primary);"><span data-i18n="atlas.bound_label">Unida:</span> <strong id="atlas-bound-pct" translate="no">83%</strong></span>
-                      <span style="color: var(--green-dark);"><span data-i18n="atlas.free_label">Libre activa:</span> <strong id="atlas-free-pct" translate="no">17%</strong></span>
+                      <span style="color: var(--primary);"><span data-i18n="atlas.bound_label">Medido:</span> <strong id="atlas-bound-pct" translate="no">60%</strong></span>
+                      <span style="color: var(--amber-dark);"><span data-i18n="atlas.free_label">Ajuste albúmina:</span> <strong id="atlas-free-pct" translate="no">+40%</strong></span>
                     </div>
                   </div>
                 </div>
@@ -207,7 +207,7 @@
                     <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px;">
                       <span style="font-size: 10.5px; font-family: var(--font-mono); font-weight: 700; color: var(--violet); display: block;" data-i18n="atlas.valpro_cov1_t">ALBÚMINA (ZHANG 2024)</span>
                       <strong style="font-family: var(--font-mono); font-size: 12.5px; color: var(--text-primary); display: block; margin-top: 3px;" data-i18n="atlas.valpro_cov1_v">CL/F &prop; (ALB/4.0)^-0.873</strong>
-                      <span style="font-size: 11px; color: var(--text-secondary);" data-i18n="atlas.valpro_cov1_d">Hipoalbuminemia eleva fracción libre y CL total</span>
+                      <span style="font-size: 11px; color: var(--text-secondary);" data-i18n="atlas.valpro_cov1_d">La hipoalbuminemia eleva el CL/F aparente</span>
                     </div>
                     <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px;">
                       <span style="font-size: 10.5px; font-family: var(--font-mono); font-weight: 700; color: var(--primary); display: block;" data-i18n="atlas.valpro_cov2_t">EDAD E INDUCTORES</span>
@@ -228,7 +228,7 @@
 
                 <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;">
                   <span class="apple-strata-chip" data-i18n="atlas.valpro_chip_1">Vías Oral, Bolo e Infusión IV</span>
-                  <span class="apple-strata-chip" data-i18n="atlas.valpro_chip_2">Aviso Fracción Libre &ge;90 mg/L</span>
+                  <span class="apple-strata-chip" data-i18n="atlas.valpro_chip_2">Excluido del aprendizaje con carbapenémico</span>
                 </div>
               </div>
 
@@ -251,7 +251,7 @@
         <div style="margin-top: 36px;">
           <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
             <h3 style="font-size: 1.15rem;" data-i18n="farm.group_vanco_title">Vancomicina IV · 5 Modelos Bicompartimentales (2C)</h3>
-            <span class="wb-badge-pill wb-badge-blue" data-i18n="farm.group_vanco_sub">Solución analítica exacta por tramos de creatinina CL(t)</span>
+            <span class="wb-badge-pill wb-badge-blue" data-i18n="farm.group_vanco_sub">Dato renal real obligatorio · Infusión IV · Estado estacionario 2C exacto</span>
           </div>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
             <article class="apple-utility-card">
@@ -283,7 +283,7 @@
                   <span class="wb-badge-pill wb-badge-blue" data-i18n="farm.thomson_comp">2 Comp.</span>
                 </div>
                 <span style="font-size: 11px; color: var(--primary); font-weight: 600; display: block; margin-bottom: 8px;" data-i18n="farm.thomson_ref">J Antimicrob Chemother 2009</span>
-                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.thomson_desc">Modelo bicompartimental británico validado para TDM rutinario guiado por peso corporal total y aclaramiento de creatinina.</p>
+                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.thomson_desc">Modelo bicompartimental verificado según Tabla 2 (CL 2.99·[1+0.0154·(CLCR-66)], V1 0.675 y V2 0.732 L/kg, Q 2.28 L/h).</p>
               </div>
             </article>
 
@@ -305,7 +305,7 @@
                   <span class="wb-badge-pill wb-badge-blue" data-i18n="farm.goti_comp">2 Comp.</span>
                 </div>
                 <span style="font-size: 11px; color: var(--primary); font-weight: 600; display: block; margin-bottom: 8px;" data-i18n="farm.yamamoto_ref">J Clin Pharm Ther 2009</span>
-                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.yamamoto_desc">Alternativa bicompartimental con cinética distributiva diferenciada para contraste poblacional frente a cohortes locales.</p>
+                <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.yamamoto_desc">Desarrollado en pacientes adultos con covariables ajustadas.</p>
               </div>
             </article>
           </div>
@@ -318,7 +318,7 @@
           <div>
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
               <h3 style="font-size: 1.15rem;" data-i18n="farm.group_feni_title">Fenitoína · 3 Modelos Saturables (Michaelis-Menten)</h3>
-              <span class="wb-badge-pill wb-badge-amber" data-i18n="farm.group_feni_sub">Oral / IV + CYP2C9 + Libre</span>
+              <span class="wb-badge-pill wb-badge-amber" data-i18n="farm.group_feni_sub">Oral / IV + CYP2C9</span>
             </div>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
               <article class="apple-utility-card">
@@ -436,7 +436,7 @@
               </div>
             </div>
             <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border-soft); font-family: var(--font-mono); font-size: 11.5px; color: var(--violet); font-weight: 600;" data-i18n="drug.learn_hepatic_export">
-              Exportación NONMEM ADVAN2: ALB, BAND, CYP2C9/FREE o INDUCER/CARBA
+              Exportación NONMEM ADVAN2: ALB, BAND, CYP2C9 o INDUCER/CARBA (-99 si no medido)
             </div>
           </div>
         </div>
@@ -458,6 +458,6 @@
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt=""><div class="brand-text"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-sub" data-i18n="nav.brand_sub">Precision Dosing System</span></div></a><p data-i18n="ui.plataforma_de_apoyo_a_la_dec">Plataforma de apoyo a la decisión clínica para dosificación farmacocinética de precisión.</p></div><div class="footer-col"><h5 data-i18n="footer.product">Producto</h5><ul><li><a href="funcionalidades.html" data-i18n="func.bc_func">Funcionalidades</a></li><li><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a></li><li><a href="ejemplos.html" data-i18n="cases.bc_cases">Casos clínicos</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.access">Acceso</h5><ul><li><a href="precios.html" data-i18n="nav.cta">Empezar ahora</a></li><li><a href="acceso.html" data-i18n="nav.login">Acceso clientes</a></li><li><a data-app-link href="#" data-i18n="ui.abrir_plataforma">Abrir plataforma ↗</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.contact">Contacto</h5><ul><li><a data-contact-email data-subject="Consulta general PK-Bayes" href="#" data-i18n="footer.contact">Contacto</a></li><li><a data-contact-email data-subject="Solicitud de demo - PK-Bayes" href="#" data-i18n="common.request_demo_nav">Solicitar una demo</a></li></ul></div></div><div class="footer-bottom"><span data-i18n-html="footer.rights_copy">© <span data-year></span> PK-Bayes. Todos los derechos reservados.</span><span data-i18n="footer.developed_for">Desarrollado para equipos de farmacocinética clínica.</span></div><p class="footer-legal-note" data-i18n="ui.pk_bayes_es_un_software_de_a">PK-Bayes es un software de apoyo a la decisión clínica. Sus resultados deben ser revisados por un profesional sanitario cualificado.</p></div></footer>
-  <script src="assets/js/config.js?v=3.5.0"></script><script src="assets/js/i18n.js?v=3.5.0"></script><script src="assets/js/main.js?v=3.5.0"></script>
+  <script src="assets/js/config.js?v=3.6.0"></script><script src="assets/js/i18n.js?v=3.6.0"></script><script src="assets/js/main.js?v=3.6.0"></script>
 </body>
 </html>

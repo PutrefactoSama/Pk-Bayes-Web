@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.5.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.6.0">
   <style>
     :root {
       --canvas-bg: #f5f5f7;
@@ -611,19 +611,19 @@
                 <div class="scard-shell">
                   <div class="scard-core" style="padding: 12px 14px;">
                     <div style="font-size: 11px; font-weight: 800; color: var(--brand-cyan);">RIGOR MAP</div>
-                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Inferencia en < 25 ms con PopPK multicompartimental.</div>
+                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Verosimilitud exacta y estado estacionario 2C auditado.</div>
                   </div>
                 </div>
                 <div class="scard-shell">
                   <div class="scard-core" style="padding: 12px 14px;">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-emerald);">-50% LRA</div>
-                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Protección renal y cumplimiento de guías PROA.</div>
+                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-emerald);">3 FÁRMACOS</div>
+                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Vancomicina, Fenitoína y Ácido Valproico en producción.</div>
                   </div>
                 </div>
                 <div class="scard-shell">
                   <div class="scard-core" style="padding: 12px 14px;">
-                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-purple);">HL7 FHIR</div>
-                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Integración directa LIS/HIS con arquitectura Zero-PHI.</div>
+                    <div style="font-size: 11px; font-weight: 800; color: var(--brand-purple);">INFORME &amp; NONMEM</div>
+                    <div style="font-size: 10px; color: var(--text-secondary); margin-top: 4px;">Informe clínico inmutable y exportación PopPK por fármaco.</div>
                   </div>
                 </div>
               </div>
@@ -746,7 +746,7 @@
         pill: "CATÁLOGO TERAPÉUTICO EN PRODUCCIÓN",
         title: "Farmacopea Validada y Aprendizaje Institucional Dual",
         subtitle: "10 modelos poblacionales en producción para Vancomicina, Fenitoína y Ácido Valproico.",
-        notes: "Destacar los 3 fármacos activos en producción: Vancomicina (5 modelos bicompartimentales + VFG dinámica y TRRC), Fenitoína no lineal (3 modelos Michaelis-Menten + CYP2C9, Winter-Tozer sensible a uremia y nivel libre directo) y Ácido Valproico (Bateman 1C oral/IV, albúmina mecanística y escudo ante carbapenémicos).",
+        notes: "Destacar los 3 fármacos activos en producción: Vancomicina (5 modelos bicompartimentales + dato renal real obligatorio y Thomson Tabla 2), Fenitoína no lineal (3 modelos Michaelis-Menten + CYP2C9 y Winter-Tozer urémico k = 0,1 sobre total) y Ácido Valproico (Bateman 1C oral/IV, albúmina mecanística y exclusión de carbapenémicos en aprendizaje y desempeño).",
         html: `
           <div class="slide-body" style="grid-template-columns: 1.1fr 0.9fr; align-items: center;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
@@ -754,28 +754,28 @@
                 <div class="scard-core" style="padding: 12px 14px;">
                   <span class="scard-tag" style="color: var(--brand-cyan);">GLICOPÉPTIDOS · 5 MODELOS 2C</span>
                   <div class="scard-title">Vancomicina (AUC24 400-600)</div>
-                  <p class="scard-desc">Consenso ASHP/IDSA 2020 (Goti, Thomson, Rodvold, Yamamoto e Institucional VFG con HD/TRRC).</p>
+                  <p class="scard-desc">Goti, Thomson Tabla 2, Rodvold, Yamamoto e Institucional VFG. Dato renal real obligatorio y HD/TRRC.</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
                   <span class="scard-tag" style="color: var(--accent-amber);">NO LINEALES · 3 MODELOS MM</span>
-                  <div class="scard-title">Fenitoína (CYP2C9 + Libre)</div>
-                  <p class="scard-desc">Michaelis-Menten (Winter, Neurocrítico Km 6.41, Grasela 1983), uremia y nivel libre directo (1-2 mg/L).</p>
+                  <div class="scard-title">Fenitoína (CYP2C9 + Uremia)</div>
+                  <p class="scard-desc">Michaelis-Menten 18x más rápido (Winter, Neurocrítico Km 6.41, Grasela 1983) con k = 0,1 en uremia y albúmina obligatoria.</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
                   <span class="scard-tag" style="color: var(--brand-purple);">ANTIEPILÉPTICOS · NUEVO</span>
                   <div class="scard-title">Ácido Valproico (50-100 mg/L)</div>
-                  <p class="scard-desc">Bateman 1C oral/IV, covariable mecanística de albúmina (ALB^-0.873) y alarma ante carbapenémicos.</p>
+                  <p class="scard-desc">Bateman 1C oral/IV, covariable de albúmina (ALB^-0.873) y escudo carbapenémico en aprendizaje y desempeño.</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
                   <span class="scard-tag" style="color: var(--brand-emerald);">APRENDIZAJE LOCAL DUAL</span>
                   <div class="scard-title">Priors del Propio Hospital</div>
-                  <p class="scard-desc">5 estratos VFG y 6 bandas de peso (n >= 10) con exportación NONMEM independiente por fármaco.</p>
+                  <p class="scard-desc">5 estratos VFG por tramo y 6 bandas de peso (n >= 10) con exportación NONMEM independiente por fármaco.</p>
                 </div>
               </div>
             </div>
@@ -821,7 +821,7 @@
                 <div class="scard-core" style="padding: 10px 12px;">
                   <span style="font-weight: 800; font-size: 10px; color: var(--brand-emerald);">PASO 04 · REPORTE</span>
                   <div class="scard-title" style="margin-top: 2px; font-size: 12px;">Dosis Optimizada</div>
-                  <p class="scard-desc" style="font-size: 10.5px;">Inferencia MAP en < 25 ms y exportación para el EHR.</p>
+                  <p class="scard-desc" style="font-size: 10.5px;">Inferencia MAP exacta e informe clínico imprimible e inmutable.</p>
                 </div>
               </div>
             </div>
@@ -1014,48 +1014,44 @@
       {
         id: 12,
         dark: false,
-        pill: "INFRAESTRUCTURA & CONECTIVIDAD HOSPITALARIA",
-        title: "Interoperabilidad Nativa HL7 FHIR R4/R5",
-        subtitle: "Integración sin fricción con los sistemas de historia clínica electrónica (EHR) y laboratorio (LIS).",
-        notes: "Para el equipo de informática médica: disponemos de conectores HL7 FHIR para recibir concentraciones de laboratorio e historial de dosis de enfermería sin doble digitación.",
+        pill: "AUDITORÍA, VALIDACIÓN & INVESTIGACIÓN POPPK",
+        title: "Validación Retrospectiva y Exportación NONMEM por Fármaco",
+        subtitle: "Más de 1.070 pruebas automatizadas, informes clínicos inmutables y datasets limpios para investigación.",
+        notes: "Destacar el rigor auditable: 658 pruebas backend y 419 frontend, validación retrospectiva con pacientes reales (Sheiner y Beal), control de zonas horarias IANA ante cambio de hora y un DataSet NONMEM independiente por fármaco.",
         html: `
           <div class="slide-body" style="grid-template-columns: 1fr 1fr; align-items: center;">
             <div style="display: flex; flex-direction: column; gap: 10px;">
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-cyan);">Conexión EHR / HIS</div>
-                  <p class="scard-desc">Integrable con Epic, Cerner, SAP Health y Philips Tasy mediante SMART on FHIR Apps.</p>
+                  <div class="scard-title" style="color: var(--brand-cyan);">Validación Retrospectiva (Sheiner &amp; Beal)</div>
+                  <p class="scard-desc">Evaluación a priori, pronóstico bayesiano y a posteriori con pacientes reales desidentificados sin contaminación del propio paciente.</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-emerald);">Recepción de Laboratorio (LIS)</div>
-                  <p class="scard-desc">Alimentación automática de creatininas y niveles TDM desde analizadores Roche, Abbott o Siemens.</p>
+                  <div class="scard-title" style="color: var(--brand-emerald);">1.077 Pruebas Automatizadas</div>
+                  <p class="scard-desc">658 pruebas de backend y 419 de frontend protegiendo dosis omitidas, zonas horarias DST, creatinina real y seguridad RBAC.</p>
                 </div>
               </div>
               <div class="scard-shell">
                 <div class="scard-core" style="padding: 12px 14px;">
-                  <div class="scard-title" style="color: var(--brand-purple);">Despliegue Flexible</div>
-                  <p class="scard-desc">Contenedores Docker On-Premise en la infraestructura del hospital o nube médica dedicada de alta disponibilidad.</p>
+                  <div class="scard-title" style="color: var(--brand-purple);">DataSets NONMEM / Monolix por Fármaco</div>
+                  <p class="scard-desc">Vancomicina (CMT 1), Fenitoína y Valproico (ADVAN2) con convención -99 para covariables no registradas y sin dosis omitidas.</p>
                 </div>
               </div>
             </div>
             <div class="scard-shell" style="height: 100%; max-height: 380px;">
-              <div class="scard-core" style="background: #f8fafc; font-family: monospace; font-size: 10px; line-height: 1.45; overflow: hidden;">
-                <div style="color: var(--brand-cyan); font-weight: bold; margin-bottom: 6px;">// RECURSO FHIR: DOSIS RECOMENDADA</div>
+              <div class="scard-core" style="background: #fafafc; font-family: monospace; font-size: 10px; line-height: 1.5; overflow: hidden;">
+                <div style="color: var(--brand-cyan); font-weight: bold; margin-bottom: 6px;">// DATASET INSTITUCIONAL NONMEM (ADVAN2)</div>
                 <div style="color: var(--text-secondary);">
-                  {<br>
-                  &nbsp;&nbsp;"resourceType": "MedicationRequest",<br>
-                  &nbsp;&nbsp;"id": "pk-bayes-rec-202610-4491",<br>
-                  &nbsp;&nbsp;"status": "draft",<br>
-                  &nbsp;&nbsp;"intent": "proposal",<br>
-                  &nbsp;&nbsp;"medication": "Vancomycin",<br>
-                  &nbsp;&nbsp;"dosageInstruction": [{<br>
-                  &nbsp;&nbsp;&nbsp;&nbsp;"timing": { "period": 8, "periodUnit": "h" },<br>
-                  &nbsp;&nbsp;&nbsp;&nbsp;"doseQuantity": { "value": 1250, "unit": "mg" }<br>
-                  &nbsp;&nbsp;}],<br>
-                  &nbsp;&nbsp;"note": "AUC24 predicho: 512 mg·h/L. Cl: 4.2 L/h"<br>
-                  }
+                  $PROBLEM PK-Bayes Dataset por Farmaco<br>
+                  $INPUT ID TIME DV AMT RATE EVID CMT SEX WGT AGE SETTING ALB BAND INDUCER CARBA<br>
+                  $DATA dataset_institucional_valproate.csv<br>
+                  $SUBROUTINES ADVAN2 TRANS2<br><br>
+                  ID,TIME,DV,AMT,EVID,CMT,WGT,ALB,BAND,CARBA<br>
+                  104,0.0,-99,750,1,1,70.0,3.4,4,0<br>
+                  104,12.0,73.9,0,0,2,70.0,3.4,4,0<br>
+                  104,12.0,-99,750,1,1,70.0,3.4,4,0
                 </div>
               </div>
             </div>
@@ -1311,6 +1307,6 @@
     renderFilmstrip();
     renderSlide(0);
   </script>
-  <script src="assets/js/i18n.js?v=3.5.0"></script>
+  <script src="assets/js/i18n.js?v=3.6.0"></script>
 </body>
 </html>

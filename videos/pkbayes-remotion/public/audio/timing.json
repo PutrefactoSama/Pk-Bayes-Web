@@ -1,0 +1,32 @@
+{
+  "scene01": {
+    "durationSec": 12.552,
+    "recommendedFrames30fps": 410,
+    "text": "La dosis estándar trata al paciente promedio. Pero en cuidados intensivos y neurología, ningún paciente es el promedio. PK-Bayes individualiza cada tratamiento con inferencia bayesiana de precisión."
+  },
+  "scene02": {
+    "durationSec": 14.712,
+    "recommendedFrames30fps": 474,
+    "text": "En vancomicina, cinco modelos bicompartimentales exigen dato renal real desde el primer paso: creatinina dinámica por tramos, hemodiálisis y terapia de reemplazo renal continua, con estado estacionario exacto para alcanzar la ventana terapéutica desde el primer día."
+  },
+  "scene03": {
+    "durationSec": 16.728,
+    "recommendedFrames30fps": 535,
+    "text": "Para fenitoína, un integrador de Michaelis-Menten dieciocho veces más rápido combina tres modelos poblacionales, farmacogenética CYP2C9, albúmina medida obligatoria y corrección urémica Winter-Tozer con coeficiente k igual a cero coma uno, avisando cuando el nivel total pierde fiabilidad."
+  },
+  "scene04": {
+    "durationSec": 14.112,
+    "recommendedFrames30fps": 456,
+    "text": "Ahora incorporamos ácido valproico oral e intravenoso: estimación simultánea de aclaramiento y volumen con efecto mecanístico de albúmina, ajuste pediátrico y una alarma crítica ante carbapenémicos que evita escaladas inútiles y protege el aprendizaje del hospital."
+  },
+  "scene05": {
+    "durationSec": 13.992,
+    "recommendedFrames30fps": 453,
+    "text": "Cada centro calibra sus propios priors sin mezclar vías fisiológicas: cinco estratos renales para vancomicina y seis bandas de peso para fenitoína y ácido valproico, con informe clínico imprimible e inmutable y exportación NONMEM independiente por fármaco."
+  },
+  "scene06": {
+    "durationSec": 10.824,
+    "recommendedFrames30fps": 358,
+    "text": "Precisión farmacocinética auditada con más de mil setenta pruebas automatizadas y validación retrospectiva real. Evalúa PK-Bayes gratis durante quince días en pk-bayes punto com."
+  }
+}
