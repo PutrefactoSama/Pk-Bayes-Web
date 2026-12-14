@@ -768,14 +768,15 @@
     }
   }
 
-  /* ---------- Formulario de Piloto Institucional (Envío automático Web3Forms) ---------- */
+  /* ---------- Formulario de Piloto Institucional (Apps Script con copia automática / Web3Forms respaldo) ---------- */
   function initLeadForm() {
     const leadForm = document.getElementById("pilot-lead-form");
     if (!leadForm) return;
     const cfg = window.PKBAYES_CONFIG || {};
-    const accessKey = cfg.WEB3FORMS_ACCESS_KEY;
-    const endpoint = cfg.WEB3FORMS_ENDPOINT || "https://api.web3forms.com/submit";
-    if (!accessKey) return;
+    const appsScriptUrl = String(cfg.PILOT_APPS_SCRIPT_URL || "").trim();
+    const accessKey = String(cfg.WEB3FORMS_ACCESS_KEY || "").trim();
+    const web3Endpoint = cfg.WEB3FORMS_ENDPOINT || "https://api.web3forms.com/submit";
+    if (!appsScriptUrl && !accessKey) return;
 
     const submitBtn = leadForm.querySelector('button[type="submit"]');
     const statusEl = leadForm.querySelector('[role="status"]');
@@ -878,16 +879,43 @@
       };
 
       try {
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && data.success) {
+        let ok = false;
+        if (appsScriptUrl) {
+          // Solicitud CORS simple (text/plain) para evitar preflight OPTIONS en Google Apps Script
+          const res = await fetch(appsScriptUrl, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              name,
+              email,
+              organization,
+              role,
+              phone,
+              whatsapp,
+              comments,
+              language: lang,
+              source_url: window.location.href,
+              botcheck: false,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          ok = Boolean(res.ok && data.success);
+          if (!ok) throw new Error(data.message || "Error al enviar por Apps Script");
+        } else {
+          const res = await fetch(web3Endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          ok = Boolean(res.ok && data.success);
+          if (!ok) throw new Error(data.message || "Error al enviar el formulario");
+        }
+
+        if (ok) {
           setStatus("is-success", i18nT("lead.success"));
           renderReceipt([
             [i18nT("lead.name_ph") || "Nombre", name],
@@ -899,8 +927,6 @@
             [i18nT("lead.comments_label") || "Comentarios", comments],
           ]);
           leadForm.reset();
-        } else {
-          throw new Error(data.message || "Error al enviar el formulario");
         }
       } catch (_err) {
         setStatus("is-error", i18nT("lead.error"));

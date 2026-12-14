@@ -22,7 +22,11 @@ window.PKBAYES_CONFIG = {
   // Email de contacto comercial / soporte
   CONTACT_EMAIL: "pabloisaezr@gmail.com",
 
-  // Envío automático del formulario de piloto (Web3Forms -> pabloisaezr@gmail.com)
+  // Envío automático del formulario de piloto (Google Apps Script: avisa a Pablo + copia al solicitante)
+  // Pega aquí la URL /exec generada desde tools/google-apps-script-piloto.gs
+  PILOT_APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbx7HzO4farUzXaoc-4pfkSBDry8uteMpEdCQAJ0MJvbIkNsszoB-SCvdVbKi4tRw8E/exec",
+
+  // Respaldo automático mientras PILOT_APPS_SCRIPT_URL esté vacío (Web3Forms -> pabloisaezr@gmail.com)
   WEB3FORMS_ENDPOINT: "https://api.web3forms.com/submit",
   WEB3FORMS_ACCESS_KEY: "ef59e4fc-466c-4970-8637-39ca523ce1b2",
 
