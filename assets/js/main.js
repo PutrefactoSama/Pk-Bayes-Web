@@ -843,7 +843,7 @@
       setStatus("is-sending", i18nT("lead.sending") || "Enviando solicitud…");
 
       const messageLines = [
-        `Solicitud de piloto institucional (15 días) recibida desde pk-bayes.com`,
+        `Solicitud de piloto institucional (30 días) recibida desde pk-bayes.com`,
         `------------------------------------------------------------`,
         `Nombre: ${name}`,
         `Correo institucional: ${email}`,
@@ -862,8 +862,8 @@
 
       const payload = {
         access_key: accessKey,
-        subject: `PK-Bayes | Solicitud de piloto de 15 días — ${organization || name}`,
-        from_name: "PK-Bayes Web (Piloto 15 días)",
+        subject: `PK-Bayes | Solicitud de piloto de 30 días — ${organization || name}`,
+        from_name: "PK-Bayes Web (Piloto 30 días)",
         replyto: email,
         name,
         email,

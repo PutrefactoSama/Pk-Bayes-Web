@@ -322,7 +322,7 @@ export const CoolSlideCanvas: React.FC<CoolSlideCanvasProps> = ({
               letterSpacing: "0.06em",
             }}
           >
-            PK-BAYES.COM · PRUEBA GRATIS 15 DÍAS
+            PK-BAYES.COM · PRUEBA GRATIS 30 DÍAS
           </span>
         </div>
 

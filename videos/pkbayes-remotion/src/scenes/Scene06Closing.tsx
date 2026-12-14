@@ -19,7 +19,7 @@ import { bodyFont, displayFont, monoFont } from "../fonts";
 /**
  * Slide 6 — Centered Cool-White Emil Kowalski Grand Finale:
  * Narration: "Respaldado por más de mil setenta pruebas automatizadas y validación retrospectiva real.
- * Eleva el estándar clínico de tu equipo hoy: prueba PK-Bayes gratis durante quince días en pk-bayes punto com."
+ * Eleva el estándar clínico de tu equipo hoy: prueba PK-Bayes gratis durante treinta días en pk-bayes punto com."
  *
  * Strictly accurate: 3 fármacos críticos (Vancomicina · Fenitoína · Ácido Valproico).
  */
@@ -308,7 +308,7 @@ export const Scene06Closing: React.FC = () => {
                   color: PK_COLORS.violet,
                 }}
               >
-                15 días
+                30 días
               </div>
               <div
                 style={{

@@ -1,5 +1,5 @@
 /**
- * PK-Bayes — Envío automático de solicitudes de piloto (15 días)
+ * PK-Bayes — Envío automático de solicitudes de piloto (30 días)
  * ----------------------------------------------------------------------
  * 1) Envía el aviso completo a pabloisaezr@gmail.com (con Reply-To al solicitante).
  * 2) Envía automáticamente una copia exacta al correo del solicitante.
@@ -68,9 +68,9 @@ function doPost(e) {
     // =========================================================================
     // 1. CORREO PARA EL ADMINISTRADOR (pabloisaezr@gmail.com)
     // =========================================================================
-    const adminSubject = "PK-Bayes | Piloto 15 días — " + organization + " (" + name + ")";
+    const adminSubject = "PK-Bayes | Piloto 30 días — " + organization + " (" + name + ")";
     const adminPlain = [
-      "Nueva solicitud de piloto de 15 días — PK-Bayes",
+      "Nueva solicitud de piloto de 30 días — PK-Bayes",
       "------------------------------------------------------------",
       "Fecha: " + timestamp,
       "Nombre: " + name,
@@ -88,7 +88,7 @@ function doPost(e) {
     const adminHtml =
       '<div style="font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#f4f7fb;padding:24px;color:#1d1d1f;">' +
         '<div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e0e6ef;border-radius:16px;padding:28px;">' +
-          '<div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0066cc;text-transform:uppercase;margin-bottom:8px;">PK-Bayes · Nueva solicitud de piloto (15 días)</div>' +
+          '<div style="font-size:12px;font-weight:700;letter-spacing:0.08em;color:#0066cc;text-transform:uppercase;margin-bottom:8px;">PK-Bayes · Nueva solicitud de piloto (30 días)</div>' +
           '<h2 style="margin:0 0 18px;font-size:22px;color:#1d1d1f;">' + escapeHtml(organization) + '</h2>' +
           '<table style="width:100%;border-collapse:collapse;font-size:15px;">' +
             '<tr><td style="padding:8px 0;color:#59595e;width:42%;"><strong>Nombre:</strong></td><td style="padding:8px 0;">' + escapeHtml(name) + '</td></tr>' +
@@ -120,10 +120,10 @@ function doPost(e) {
     // =========================================================================
     const copyDict = {
       es: {
-        subject: "Copia de tu solicitud de piloto (15 días) — PK-Bayes",
+        subject: "Copia de tu solicitud de piloto (30 días) — PK-Bayes",
         eyebrow: "PK-Bayes · Confirmación de solicitud",
         heading: "Recibimos tu solicitud de piloto",
-        intro: "Hola " + name + ", confirmamos que recibimos correctamente tu solicitud para evaluar PK-Bayes durante 15 días. Recibirás respuesta en tu correo institucional a la brevedad (máximo 24 horas desde el envío de tu solicitud).",
+        intro: "Hola " + name + ", confirmamos que recibimos correctamente tu solicitud para evaluar PK-Bayes durante 30 días. Recibirás respuesta en tu correo institucional a la brevedad (máximo 24 horas desde el envío de tu solicitud).",
         summaryTitle: "Copia de los datos enviados:",
         lName: "Nombre",
         lEmail: "Correo institucional",
@@ -136,10 +136,10 @@ function doPost(e) {
         footer: "Si necesitas agregar información adicional, puedes responder directamente a este correo.",
       },
       en: {
-        subject: "Copy of your 15-day pilot request — PK-Bayes",
+        subject: "Copy of your 30-day pilot request — PK-Bayes",
         eyebrow: "PK-Bayes · Request Confirmation",
         heading: "We received your pilot request",
-        intro: "Hello " + name + ", we have received your request to evaluate PK-Bayes for 15 days. You will receive a reply at your institutional email shortly (within 24 hours of submitting your request).",
+        intro: "Hello " + name + ", we have received your request to evaluate PK-Bayes for 30 days. You will receive a reply at your institutional email shortly (within 24 hours of submitting your request).",
         summaryTitle: "Copy of your submitted details:",
         lName: "Full name",
         lEmail: "Work email",
@@ -152,10 +152,10 @@ function doPost(e) {
         footer: "If you need to add any details, simply reply directly to this email.",
       },
       zh: {
-        subject: "PK-Bayes 15 天试用申请副本确认",
+        subject: "PK-Bayes 30 天试用申请副本确认",
         eyebrow: "PK-Bayes · 申请确认",
         heading: "我们已收到您的试用申请",
-        intro: "您好 " + name + "，我们已收到您的 PK-Bayes 15 天试用申请，将在提交申请后最多 24 小时内通过工作邮箱回复您。",
+        intro: "您好 " + name + "，我们已收到您的 PK-Bayes 30 天试用申请，将在提交申请后最多 24 小时内通过工作邮箱回复您。",
         summaryTitle: "您提交的信息副本：",
         lName: "姓名",
         lEmail: "工作邮箱",
@@ -168,10 +168,10 @@ function doPost(e) {
         footer: "如需补充信息，请直接回复此邮件。",
       },
       ja: {
-        subject: "PK-Bayes 15日間パイロットお申し込み控え",
+        subject: "PK-Bayes 30日間パイロットお申し込み控え",
         eyebrow: "PK-Bayes · お申し込み確認",
         heading: "パイロットのお申し込みを受け付けました",
-        intro: name + " 様、PK-Bayes 15日間パイロットのお申し込みありがとうございます。送信から最大24時間以内にご入力のメールアドレスへご連絡いたします。",
+        intro: name + " 様、PK-Bayes 30日間パイロットのお申し込みありがとうございます。送信から最大24時間以内にご入力のメールアドレスへご連絡いたします。",
         summaryTitle: "送信内容の控え：",
         lName: "お名前",
         lEmail: "メールアドレス",
