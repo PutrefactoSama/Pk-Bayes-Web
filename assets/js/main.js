@@ -780,6 +780,7 @@
 
     const submitBtn = leadForm.querySelector('button[type="submit"]');
     const statusEl = leadForm.querySelector('[role="status"]');
+    const spamNoticeEl = document.getElementById("pilot-spam-notice");
     const receiptEl = document.getElementById("pilot-receipt");
     if (!submitBtn || !statusEl) return;
 
@@ -839,6 +840,7 @@
       const defaultBtnLabel = i18nT("lead.submit") || submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = i18nT("lead.sending") || "Enviando solicitud…";
+      if (spamNoticeEl) spamNoticeEl.hidden = true;
       if (receiptEl) receiptEl.hidden = true;
       setStatus("is-sending", i18nT("lead.sending") || "Enviando solicitud…");
 
@@ -917,6 +919,10 @@
 
         if (ok) {
           setStatus("is-success", i18nT("lead.success"));
+          if (spamNoticeEl) {
+            spamNoticeEl.textContent = i18nT("lead.spam_notice") || spamNoticeEl.textContent;
+            spamNoticeEl.hidden = false;
+          }
           renderReceipt([
             [i18nT("lead.name_ph") || "Nombre", name],
             [i18nT("lead.email_ph") || "Correo", email],
