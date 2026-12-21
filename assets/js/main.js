@@ -727,6 +727,24 @@
     const video = document.getElementById("pkbayes-promo-video");
     if (!video) return;
 
+    // El reproductor nativo queda disponible aunque el script no se cargue.
+    const cover = document.querySelector("[data-play-promo]");
+    if (cover && video.paused && !video.currentTime && !video.error) {
+      const showControls = () => {
+        cover.hidden = true;
+        video.controls = true;
+      };
+      video.controls = false;
+      cover.hidden = false;
+      video.addEventListener("play", showControls, { once: true });
+      video.addEventListener("error", showControls, { once: true });
+      cover.addEventListener("click", () => {
+        showControls();
+        video.focus({ preventScroll: true });
+        video.play()?.catch(showControls);
+      });
+    }
+
     const chapterBtns = Array.from(document.querySelectorAll(".video-chapter-btn"));
 
     chapterBtns.forEach((btn) => {
@@ -745,7 +763,7 @@
     });
 
     const seekPoints = chapterBtns.map(btn => Number(btn.dataset.seek));
-    video.addEventListener("timeupdate", () => {
+    if (chapterBtns.length) video.addEventListener("timeupdate", () => {
       const ct = video.currentTime;
       let currentIdx = 0;
       for (let i = 0; i < seekPoints.length; i++) {
@@ -762,7 +780,8 @@
       setTimeout(() => {
         const promoSec = document.getElementById("video-promocional");
         if (promoSec) {
-          promoSec.scrollIntoView({ behavior: "smooth", block: "center" });
+          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          promoSec.scrollIntoView({ behavior: reduce ? "instant" : "smooth", block: "center" });
         }
       }, 250);
     }
