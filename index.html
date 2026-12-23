@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.12.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.13.0">
 </head>
 <body style="color: var(--text-primary); background: var(--bg-page);">
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -250,7 +250,7 @@
                   <th scope="row" data-i18n="comp.r2_name">Aprendizaje institucional automático</th>
                   <td class="col-pk">
                     <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r2_pk_s">Sí · por hospital y estrato</span></span>
-                    <span class="pk-cmp-detail" data-i18n="comp.r2_pk_d">8 rangos VFG + 6 bandas de peso con peso transparente n / (n + 10).</span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r2_pk_d">8 grupos renales y 6 bandas de peso calibrados progresivamente desde 10 pacientes elegibles.</span>
                   </td>
                   <td>
                     <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r2_blue_s">Priors externos fijos</span></span>
@@ -352,49 +352,7 @@
       </div>
     </section>
 
-    <section id="estimacion" class="pk-band pk-tint" aria-labelledby="example-title">
-      <div class="container pk-split">
-        <div class="pk-copy">
-          <p class="pk-kicker" data-i18n="intro.case_label">El caso del video</p>
-          <h2 id="example-title" data-i18n="intro.title">¿Qué cambia con un nivel plasmático?</h2>
-          <p class="pk-deck" data-i18n="intro.case_text">Explora el caso simulado de vancomicina. Activa y desactiva la muestra para ver cómo cambia la exposición estimada sin modificar la dosis.</p>
-          <div class="pk-actions">
-            <a href="#simulador" class="btn-stitch-glass" data-i18n="intro.explore">Explorar simulador</a>
-          </div>
-        </div>
-        <figure class="pk-case" data-example>
-          <figcaption>
-            <div>
-              <span class="pk-kicker" data-i18n="proof.type">Caso sintético</span>
-              <h2 data-i18n="proof.drug">Vancomicina IV</h2>
-            </div>
-            <span class="pk-method" data-i18n="proof.model">Thomson 2009 · 2 compartimentos</span>
-          </figcaption>
-          <div class="pk-switch" role="group" aria-label="Estimación" data-i18n-aria-label="proof.compare">
-            <button type="button" data-stage="prior" aria-pressed="false" data-i18n="proof.prior">Sin nivel plasmático</button>
-            <button type="button" data-stage="map" aria-pressed="true" data-i18n="proof.map">Con nivel plasmático</button>
-          </div>
-          <div class="pk-values" aria-live="polite" aria-atomic="true">
-            <div><span data-i18n="proof.auc">AUC₂₄ en equilibrio</span><strong data-auc>670</strong> <small data-i18n="zenith.unit_mghl">mg·h/L</small></div>
-            <div><span data-i18n="proof.clearance">Aclaramiento estimado</span><strong data-cl>2,98</strong> <small data-i18n="proof.cl_unit">L/h</small></div>
-          </div>
-          <svg class="pk-plot" viewBox="0 0 528 212" role="img" aria-label="Vancomicina en 48 horas" data-i18n-aria-label="proof.chart"></svg>
-          <div class="pk-legend">
-            <span class="pk-solid" data-i18n="proof.fitted">Ajuste individual MAP</span>
-            <span class="pk-dashed" data-i18n="proof.base">Modelo poblacional</span>
-            <span class="pk-dot" data-i18n="proof.sample">Muestra de 15 mg/L</span>
-          </div>
-          <p class="pk-caption" data-i18n="proof.insight">Con la misma pauta, la muestra a las 35,5 h cambia la estimación de AUC₂₄ de 528 a 670 mg·h/L.</p>
-          <details class="pk-details">
-            <summary data-i18n="proof.details">Ver datos y método</summary>
-            <p data-i18n="proof.setup">Hombre ficticio de 60 años y 75 kg, con creatinina de 1,0 mg/dL. Recibe 1.000 mg IV en una hora cada 12 h. Se simula la toma de muestra 30 minutos antes de la cuarta dosis.</p>
-            <p data-i18n="proof.basis">Curvas precalculadas con PK-Bayes. El ajuste MAP usa las tres primeras dosis y la muestra. El AUC₂₄ proyecta la pauta en estado estacionario. La gráfica muestra las primeras 48 h.</p>
-          </details>
-        </figure>
-      </div>
-    </section>
-
-    <section class="pk-band" id="simulador">
+    <section class="pk-band pk-tint" id="simulador">
       <div class="container">
         <header class="pk-heading">
           <p class="pk-kicker" data-i18n="demo.type">Simulador educativo</p>
@@ -438,57 +396,7 @@
       </div>
     </section>
 
-    <section class="pk-band pk-tint" id="cohortes">
-      <div class="container pk-split">
-        <div class="pk-copy">
-          <p class="pk-kicker" data-i18n="drug.aprendizaje_institucional">Aprendizaje institucional</p>
-          <h2 data-i18n="learning.title">¿Cuándo influyen los datos de tu hospital?</h2>
-          <p class="pk-deck" data-i18n="learning.how">Un nivel medido permite ajustar la estimación individual. Para modificar la referencia institucional se necesitan al menos 10 pacientes elegibles del mismo hospital, fármaco y grupo.</p>
-          <p class="pk-deck" data-i18n="learning.group">Vancomicina se agrupa en 8 rangos de función renal. Fenitoína y ácido valproico usan 6 bandas de peso cada uno. Los modelos de referencia permanecen fijos.</p>
-          <a class="pk-link" href="farmacos.html#modelos-locales" data-i18n="learning.link">Revisar grupos y criterios →</a>
-        </div>
-        <div class="pk-mix">
-          <h3 data-i18n="learning.heading">Peso de los datos locales</h3>
-          <label for="eligible-count"><span data-i18n="learning.count">Pacientes elegibles en el grupo</span><output for="eligible-count">10</output></label>
-          <input id="eligible-count" type="range" min="0" max="90" value="10">
-          <div class="pk-bar" aria-hidden="true"><div></div></div>
-          <div class="pk-share" aria-live="polite">
-            <div><span data-i18n="learning.local">Datos locales</span><strong data-local>50%</strong></div>
-            <div><span data-i18n="learning.reference">Referencia inicial</span><strong data-reference>50%</strong></div>
-          </div>
-          <p class="pk-caption" data-i18n="learning.active">Desde 10 pacientes, el peso local se calcula como n / (n + 10). Cada paciente cuenta una vez, aunque tenga varios niveles.</p>
-          <p class="pk-small" data-i18n="learning.note">El porcentaje indica cuánto aporta el grupo al modelo. La precisión se evalúa comparando predicciones con niveles medidos.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="pk-band">
-      <div class="container">
-        <header class="pk-heading">
-          <p class="pk-kicker" data-i18n="workflow.kicker">Flujo clínico sin fricción</p>
-          <h2 data-i18n="workflow.title">De la primera dosis al respaldo clínico en menos de 2 minutos</h2>
-        </header>
-        <div class="pk-flow">
-          <article>
-            <span>01</span><h3 data-i18n="workflow.record">Reconstruye el tratamiento</h3>
-            <p data-i18n="workflow.inputs">Ordena dosis, infusiones, muestras y cambios de función renal en una misma línea de tiempo.</p>
-            <a href="funcionalidades.html#evaluacion" class="pk-link" data-i18n="workflow.view">Ver el registro →</a>
-          </article>
-          <article>
-            <span>02</span><h3 data-i18n="workflow.check">Compara alternativas</h3>
-            <p data-i18n="workflow.actions">Revisa el ajuste individual, explora cambios de pauta y documenta la decisión del equipo en un informe imprimible.</p>
-            <a href="ejemplos.html" class="pk-link" data-i18n="workflow.cases">Explorar casos →</a>
-          </article>
-          <article>
-            <span>03</span><h3 data-i18n="workflow.review">Evalúa las predicciones</h3>
-            <p data-i18n="workflow.analysis">Consulta el sesgo y el error de predicción por grupo. Exporta los datos de cada fármaco para analizarlos con tu equipo.</p>
-            <a href="funcionalidades.html#institucion" class="pk-link" data-i18n="workflow.export">Ver ejemplo de exportación →</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="pk-band pk-tint" id="demo">
+    <section class="pk-band" id="demo">
       <div class="container pk-split">
         <div class="pk-copy">
           <p class="pk-kicker" data-i18n="lead.pill">Piloto institucional · 30 días gratis</p>
@@ -604,8 +512,8 @@
 
   <!-- Scripts -->
   <script src="assets/js/config.js?v=3.9.4"></script>
-  <script src="assets/js/i18n.js?v=3.12.10"></script>
+  <script src="assets/js/i18n.js?v=3.13.0"></script>
   <script src="assets/js/demostracion.js?v=3.7.0"></script>
-  <script src="assets/js/main.js?v=3.12.0"></script>
+  <script src="assets/js/main.js?v=3.13.0"></script>
 </body>
 </html>

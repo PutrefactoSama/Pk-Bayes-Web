@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es" data-i18n-title="meta.title_cases" data-i18n-desc="meta.desc_cases"><head><meta charset="UTF-8"><title data-i18n="meta.title_cases">Casos clínicos - PK-Bayes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explora ejemplos sintéticos de vancomicina, fenitoína y ácido valproico y revisa cómo interpretar los resultados de PK-Bayes."><meta name="theme-color" content="#0066cc"><link rel="icon" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css?v=3.12.0"></head><body>
+<!DOCTYPE html><html lang="es" data-i18n-title="meta.title_cases" data-i18n-desc="meta.desc_cases"><head><meta charset="UTF-8"><title data-i18n="meta.title_cases">Casos clínicos - PK-Bayes</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explora ejemplos sintéticos de vancomicina, fenitoína y ácido valproico y revisa cómo interpretar los resultados de PK-Bayes."><meta name="theme-color" content="#0066cc"><link rel="icon" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css?v=3.13.0"></head><body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
 <header class="site-header">
     <div class="container">
@@ -80,7 +80,7 @@
         </div>
 
         <div class="wb-console-body" style="grid-template-columns: 1fr;">
-          <p style="font-size: 13px; color: #424245; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c2_feni_desc_v35">Paciente ficticio con albúmina de 2,2 g/dL y ClCr de 80 mL/min. El modelo aplica Winter-Tozer con k = 0,2 al nivel total medido.</p>
+          <p style="font-size: 13px; color: #424245; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c2_feni_desc_v35">Paciente ficticio con hipoalbuminemia marcada (2,2 g/dL) y función renal conservada. PK-Bayes corrige el nivel total medido y advierte sobre el límite de fiabilidad.</p>
           
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px;">
             <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
@@ -92,7 +92,7 @@
             <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 18px;">
               <span style="font-size: 11px; font-weight: 700; color: #9a4d00; text-transform: uppercase;" data-i18n="caseflow.c2_calc_label_uremia">Estimación de Winter-Tozer</span>
               <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 22px; font-weight: 800; color: #9a4d00;" data-i18n="case.feni_val_corr">18,5 mg/L (corregida)</div>
-              <p style="font-size: 12px; color: #78350f; margin: 0;" data-i18n="case.feni_uremia_warn">El cálculo usa 10 / (0,2 × 2,2 + 0,1). La hipoalbuminemia limita la fiabilidad de esta estimación.</p>
+              <p style="font-size: 12px; color: #78350f; margin: 0;" data-i18n="case.feni_uremia_warn">El nivel corregido revela una exposición cercana al límite superior y alerta que la hipoalbuminemia reduce la fiabilidad de la estimación.</p>
             </div>
 
             <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px; padding: 18px;">
@@ -119,14 +119,14 @@
         </div>
 
         <div class="wb-console-body">
-          <p style="font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c3_crrt_desc">Ejemplo del cálculo interno para terapia continua con un coeficiente de cribado de 0,8.</p>
+          <p style="font-size: 13px; color: #475569; line-height: 1.6; margin-bottom: 18px;" data-i18n="caseflow.c3_crrt_desc">Escenario en UCI con soporte extracorpóreo continuo: PK-Bayes incorpora el flujo de efluente para estimar la eliminación efectiva de vancomicina.</p>
 
           <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
               <span style="font-weight: 700; font-size: 13px; color: #0f172a;" data-i18n="caseflow.c3_crrt_flow">Flujo de Efluente TRRC: 2000 mL/h</span>
-              <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #0369a1;" data-i18n="caseflow.c3_cl_filter">Aclaramiento efectivo de 1,6 L/h (26,7 mL/min)</span>
+              <span style="font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #0369a1;" data-i18n="caseflow.c3_cl_filter">Aclaramiento efectivo estimado en tiempo real</span>
             </div>
-            <p class="pk-small" data-i18n="renal.crrt">En este modelo, el efluente y el coeficiente de cribado determinan el aclaramiento efectivo. Se considera despreciable la función renal residual.</p>
+            <p class="pk-small" data-i18n="renal.crrt">El motor ajusta la eliminación según el soporte renal continuo prescrito, evitando subdosificación o acumulación por cambios de filtro.</p>
           </div>
         </div>
       </div>
@@ -149,9 +149,9 @@
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px;">
             <div style="background: #ffffff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 18px;">
-              <span style="font-size: 11px; font-weight: 700; color: #6d28d9; text-transform: uppercase;" data-i18n="case.valpro_alb_title">Efecto Mecanístico Albúmina (Zhang 2024):</span>
-              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #1d1d1f;" data-i18n="case.valpro_alb_formula">CL/F x 1.46 (Alb 2.6 g/dL)</div>
-              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_alb_desc">La albúmina actúa como covariable mecanística de CL/F (opcional y validada si se registra) sin emitir avisos de fracción libre.</p>
+              <span style="font-size: 11px; font-weight: 700; color: #6d28d9; text-transform: uppercase;" data-i18n="case.valpro_alb_title">Ajuste clínico por hipoalbuminemia:</span>
+              <div style="margin: 12px 0; font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: #1d1d1f;" data-i18n="case.valpro_alb_formula">Albúmina 2,6 g/dL considerada</div>
+              <p style="font-size: 12px; color: #424245; margin: 0;" data-i18n="case.valpro_alb_desc">Cuando se registra albúmina sérica medida, el modelo la integra como covariable clínica para ajustar la exposición esperada.</p>
             </div>
 
             <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 18px;">
@@ -172,45 +172,22 @@
     </div>
   </section>
 
-  <!-- Case 05: Cohorte & PopPK Research -->
-  <section class="section" id="caso-cohorte">
-    <div class="container feature-showcase">
-      <div class="feature-copy reveal">
-        <span class="feature-kicker" data-i18n="case.caso_04_investigacion">Investigación clínica</span>
-        <h2 data-i18n="case.revisar_el_desempeno_v35">Auditar MPE/RMSE y exportar datasets NONMEM por fármaco.</h2>
-        <p class="lead" data-i18n="case.un_equipo_de_farmacocinetica_v35">Compara las predicciones previas al ajuste con niveles medidos del mismo grupo. Evalúa los errores por fármaco antes de sacar conclusiones sobre el desempeño local.</p>
-        <ul class="benefit-list">
-          <li data-i18n="case.cohorte_b1_v35">8 grupos renales para vancomicina y 6 bandas de peso por anticonvulsivante</li>
-          <li data-i18n="case.cohorte_b2_v35">Auditoría longitudinal separada por fármaco con métricas MPE (sesgo) y RMSE (precisión).</li>
-          <li data-i18n="case.cohorte_b3_v35">Un archivo CSV por fármaco con las covariables pertinentes.</li>
-        </ul>
-      </div>
-      <div class="capability-visual reveal">
-        <div class="cohort-stack">
-          <div><span data-i18n="case.pacientes">Pacientes</span><strong data-i18n="case.cohorte_dual_strong">8 grupos renales · 6 bandas de peso</strong></div>
-          <div><span data-i18n="ui.evaluacion">Evaluación</span><strong data-i18n="case.desempeno_3_farmacos">MPE y RMSE en los 3 Fármacos</strong></div>
-          <div><span data-i18n="case.salida">Salida</span><strong data-i18n="case.base_nonmem_separada">DataSets NONMEM por Fármaco</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- CTA Band -->
-  <section class="section section-alt">
+  <section class="section">
     <div class="container">
       <div class="cta-band cta-band-premium reveal">
         <div>
           <span class="eyebrow" data-i18n="case.explorar_la_plataforma">Explorar la plataforma</span>
-          <h2 data-i18n="case.cta_title_v35">Explora PK-Bayes en tu hospital</h2>
-          <p data-i18n="case.cta_desc_v35">Solicita una prueba de 30 días. Un administrador revisará el acceso y la asociación con tu hospital.</p>
+          <h2 data-i18n="case.cta_title_v35">Comprueba estos resultados en tu propio hospital</h2>
+          <p data-i18n="case.cta_desc_v35">Activa 30 días gratis sin tarjeta ni instalaciones TI. Respuesta directa en menos de 24 horas.</p>
         </div>
-        <a href="precios.html" class="btn btn-primary btn-lg" data-i18n="hero.cta_trial_15d">Solicitar una prueba</a>
+        <a href="index.html#demo" class="btn btn-primary btn-lg" data-i18n="mkt.cta_trial_30">Solicitar piloto gratis (30 días)</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt=""><div class="brand-text"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-sub" data-i18n="nav.brand_sub">Precision Dosing System</span></div></a><p data-i18n="ui.plataforma_de_apoyo_a_la_dec">Plataforma de apoyo a la decisión clínica para dosificación farmacocinética de precisión.</p></div><div class="footer-col"><h5 data-i18n="footer.product">Producto</h5><ul><li><a href="funcionalidades.html" data-i18n="func.bc_func">Funcionalidades</a></li><li><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a></li><li><a href="ejemplos.html" data-i18n="cases.bc_cases">Casos clínicos</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.access">Acceso</h5><ul><li><a href="precios.html" data-i18n="nav.cta">Prueba y planes</a></li><li><a href="acceso.html" data-i18n="nav.login">Acceso clientes</a></li><li><a data-app-link href="#" data-i18n="ui.abrir_plataforma">Abrir plataforma ↗</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.contact">Contacto</h5><ul><li><a data-contact-email data-subject="Consulta general PK-Bayes" href="#" data-i18n="footer.contact">Contacto</a></li><li><a data-contact-email data-subject="Solicitud de demo - PK-Bayes" href="#" data-i18n="common.request_demo_nav">Solicitar una demo</a></li></ul></div></div><div class="footer-bottom"><span data-i18n-html="footer.rights_copy">© <span data-year></span> PK-Bayes. Todos los derechos reservados.</span><span data-i18n="footer.developed_for">Desarrollado para equipos de farmacocinética clínica.</span></div><p class="footer-legal-note" data-i18n="ui.pk_bayes_es_un_software_de_a">PK-Bayes es un software de apoyo a la decisión clínica. Sus resultados deben ser revisados por un profesional sanitario cualificado.</p></div></footer>
-<script src="assets/js/config.js?v=3.9.4"></script><script src="assets/js/i18n.js?v=3.12.0"></script><script src="assets/js/demostracion.js?v=3.7.0"></script>
-  <script src="assets/js/main.js?v=3.12.0"></script>
+<script src="assets/js/config.js?v=3.9.4"></script><script src="assets/js/i18n.js?v=3.13.0"></script><script src="assets/js/demostracion.js?v=3.7.0"></script>
+  <script src="assets/js/main.js?v=3.13.0"></script>
 </body></html>

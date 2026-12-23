@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.12.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.13.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -104,107 +104,12 @@
               </div>
             </div>
 
-            <figure class="pk-atlas">
+            <figure class="pk-atlas" style="margin-bottom: 0;">
               <figcaption data-i18n="atlas.case_vanco" id="atlas-case">Vancomicina IV · Thomson 2009 · 75 kg · 1.000 mg en una hora cada 12 h · creatinina de 1,0 mg/dL</figcaption>
               <svg class="pk-plot" id="atlas-curve" viewBox="0 0 528 212" role="img" aria-label="Perfil" data-i18n-aria-label="demo.chart"></svg>
               <p class="pk-small" id="atlas-corridor-label" data-i18n="atlas.corridor_vanco">AUC₂₄ de referencia de 400 a 600 mg·h/L en infecciones graves por SARM, con CIM de 1 mg/L por microdilución.</p>
               <a class="pk-link pk-source" href="https://www.idsociety.org/practice-guideline/vancomycin/" id="atlas-guide" data-i18n="atlas.guide">Consultar la guía de monitorización de vancomicina</a>
             </figure>
-
-            <!-- Two Interactive Mechanistic Deep-Dives: Phenytoin & Valproic Acid -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 20px;">
-
-              <!-- Deep-Dive 1: Fenitoína (Winter-Tozer + Uremia k=0.1 + CYP2C9 + Km Neurocrítico) -->
-              <div id="fenitoina" style="background: var(--surface-pearl); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                    <span class="wb-badge-pill wb-badge-amber" data-i18n="atlas.feni_badge_mm">FENITOÍNA · MICHAELIS-MENTEN &amp; WINTER-TOZER</span>
-                    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--amber-dark); font-weight: 700;" data-i18n="atlas.feni_speed_tag">Nivel total y albúmina</span>
-                  </div>
-                  <h3 style="font-size: 1.1rem; margin-bottom: 6px;" data-i18n="atlas.feni_panel_title">Corrección Winter-Tozer con albúmina medida</h3>
-                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;" data-i18n="atlas.feni_panel_desc">Exige albúmina medida (sin imputar datos), aplica el coeficiente urémico k = 0,1 (diálisis, TRRC o CrCl ≤ 15 mL/min con creatinina medida) y avisa cuando la corrección no es fiable, junto a fenotipo CYP2C9 y Km neurocrítico (6.41 mg/L, Li 2019).</p>
-
-                  <!-- Interactive Albumin Slider + Uremia Checkbox -->
-                  <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                      <label for="atlas-alb-slider" style="font-weight: 600; font-size: 12.5px; color: var(--text-primary);" data-i18n="atlas.feni_slider_label">Albúmina sérica medida (g/dL)</label>
-                      <span id="atlas-alb-val" style="font-family: var(--font-mono); font-weight: 700; font-size: 13.5px; color: var(--primary);" data-i18n="atlas.alb_default">2,5 g/dL</span>
-                    </div>
-                    <input type="range" id="atlas-alb-slider" min="1.5" max="4.5" step="0.1" value="2.5" class="roi-slider" aria-label="Albúmina sérica en g/dL" data-i18n-aria-label="atlas.feni_slider_label">
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
-                      <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); cursor: pointer;">
-                        <input type="checkbox" id="atlas-uremia-toggle" style="accent-color: var(--primary);">
-                        <span data-i18n="atlas.feni_uremia_chk">Uremia / Diálisis / CrCl ≤ 15 mL/min</span>
-                      </label>
-                      <span id="atlas-feni-free-est" style="font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--amber-dark);" data-i18n="atlas.feni_free_default">k = 0.2 · Poco fiable: guiar por clínica</span>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-soft);">
-                      <span style="font-size: 12px; color: var(--text-secondary);" data-i18n="atlas.feni_calc_note">Total medido de 10 mg/L. Total corregido estimado</span>
-                      <span id="atlas-feni-corr" style="white-space: nowrap; margin-left: 8px;font-family: var(--font-mono); font-weight: 700; font-size: 15px; color: var(--green-dark);" data-i18n="atlas.default_total">16,7 mg/L</span>
-                    </div>
-
-                    <!-- Measured vs Correction Uplift Visual Bar -->
-                    <div style="position: relative; height: 10px; border-radius: 9999px; background: #e5e5ea; overflow: hidden; margin-top: 10px;">
-                      <div id="atlas-bound-bar" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #0066cc; transform-origin: left; transform: scaleX(0.60); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);"></div>
-                      <div id="atlas-free-bar" style="position: absolute; right: 0; top: 0; width: 100%; height: 100%; background: #9a4d00; transform-origin: right; transform: scaleX(0.40); transition: transform 280ms cubic-bezier(0.23, 1, 0.32, 1);"></div>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
-                      <span style="color: var(--primary);"><span data-i18n="atlas.bound_label">Total medido</span> <strong id="atlas-bound-pct" translate="no">10 mg/L</strong></span>
-                      <span style="color: var(--amber-dark);"><span data-i18n="atlas.free_label">Diferencia por corrección</span> <strong id="atlas-free-pct" data-i18n="atlas.default_uplift">+6,7 mg/L</strong></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;">
-                  <span class="apple-strata-chip" data-i18n="atlas.feni_chip_cyp">CYP2C9 *1/*2/*3 (CPIC)</span>
-                  <span class="apple-strata-chip" data-i18n="atlas.feni_chip_km">Km 4.0 / 6.41 Neurocrítico</span>
-                  <span class="apple-strata-chip" data-i18n="atlas.feni_chip_grasela">Grasela 1983 NONMEM</span>
-                </div>
-              </div>
-
-              <!-- Deep-Dive 2: Ácido Valproico (Zhang 2024 Albumin + Pediatric Ramp + Carbapenem Critical Safety Alarm) -->
-              <div id="valproico" style="background: var(--surface-pearl); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between;">
-                <div>
-                  <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px;">
-                    <span class="wb-badge-pill wb-badge-violet" data-i18n="atlas.valpro_badge_new">ÁCIDO VALPROICO · NUEVO EN PRODUCCIÓN</span>
-                    <span style="font-family: var(--font-mono); font-size: 11px; color: var(--violet); font-weight: 700;" data-i18n="atlas.valpro_range_tag">50 - 100 mg/L</span>
-                  </div>
-                  <h3 style="font-size: 1.1rem; margin-bottom: 6px;" data-i18n="atlas.valpro_panel_title">Unión Saturable, Albúmina y Seguridad ante Carbapenémicos</h3>
-                  <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin-bottom: 14px;" data-i18n="atlas.valpro_panel_desc">Modelo monocompartimental oral e IV (ecuación de Bateman) con estimación MAP de CL/F y V/F (Wu 2024). Integra covariable de albúmina sobre CL/F aparente (Zhang 2024), rampa pediátrica e inductores enzimáticos (×1.5).</p>
-
-                  <!-- Mechanistic Covariate Grid -->
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px;">
-                    <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px;">
-                      <span style="font-size: 10.5px; font-family: var(--font-mono); font-weight: 700; color: var(--violet); display: block;" data-i18n="atlas.valpro_cov1_t">ALBÚMINA (ZHANG 2024)</span>
-                      <strong style="font-family: var(--font-mono); font-size: 12.5px; color: var(--text-primary); display: block; margin-top: 3px;" data-i18n="atlas.valpro_cov1_v">CL/F &prop; (ALB/4.0)^-0.873</strong>
-                      <span style="font-size: 11px; color: var(--text-secondary);" data-i18n="atlas.valpro_cov1_d">La hipoalbuminemia eleva el CL/F aparente</span>
-                    </div>
-                    <div style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 11px;">
-                      <span style="font-size: 10.5px; font-family: var(--font-mono); font-weight: 700; color: var(--primary); display: block;" data-i18n="atlas.valpro_cov2_t">EDAD E INDUCTORES</span>
-                      <strong style="font-family: var(--font-mono); font-size: 12.5px; color: var(--text-primary); display: block; margin-top: 3px;" data-i18n="atlas.valpro_cov2_v">Ped. 1.8x &rarr; 1.0x · Ind. 1.5x</strong>
-                      <span style="font-size: 11px; color: var(--text-secondary);" data-i18n="atlas.valpro_cov2_d">Rampa &le;2 a 15 años; CBZ, PHT, PB</span>
-                    </div>
-                  </div>
-
-                  <!-- Carbapenem Critical Alarm & Learning Shield -->
-                  <div class="apple-alert-critical">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
-                      <strong style="font-size: 12px; font-family: var(--font-mono); color: var(--red-dark);" data-i18n="atlas.valpro_carba_title">ALARMA CRÍTICA: CARBAPENÉMICOS</strong>
-                      <span style="font-size: 10.5px; font-family: var(--font-mono); font-weight: 700; background: #ffffff; color: var(--red-dark); padding: 2px 8px; border-radius: 9999px; border: 1px solid rgba(192,0,0,0.25);" data-i18n="atlas.valpro_carba_drop">Interacción relevante</span>
-                    </div>
-                    <p style="font-size: 12px; color: #7f1d1d; line-height: 1.45; margin: 0;" data-i18n="atlas.valpro_carba_desc">La aplicación solicita revisar la medicación concomitante y excluye los casos con carbapenémicos del aprendizaje de valproato.</p>
-                  </div>
-                </div>
-
-                <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px;">
-                  <span class="apple-strata-chip" data-i18n="atlas.valpro_chip_1">Vías Oral, Bolo e Infusión IV</span>
-                  <span class="apple-strata-chip" data-i18n="atlas.valpro_chip_2">Excluido del aprendizaje con carbapenémico</span>
-                </div>
-              </div>
-
-            </div>
           </div>
         </div>
       </div>
@@ -287,7 +192,7 @@
         <div class="feature-showcase pk-model-groups">
 
           <!-- Fenitoína 3 Models -->
-          <div>
+          <div id="fenitoina">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
               <h3 style="font-size: 1.15rem;" data-i18n="farm.group_feni_title">Fenitoína · 3 Modelos Saturables (Michaelis-Menten)</h3>
               <span class="wb-badge-pill wb-badge-amber" data-i18n="farm.group_feni_sub">Oral / IV + CYP2C9</span>
@@ -329,7 +234,7 @@
           </div>
 
           <!-- Ácido Valproico 2 Models -->
-          <div>
+          <div id="valproico">
             <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
               <h3 style="font-size: 1.15rem;" data-i18n="farm.group_valpro_title">Ácido Valproico · 2 Modelos (1C Bateman)</h3>
               <span class="wb-badge-pill wb-badge-violet" data-i18n="farm.group_valpro_sub">Oral / IV + Albúmina</span>
@@ -341,19 +246,19 @@
                     <h4 style="font-size: 14.5px; margin: 0;" data-i18n="farm.valpro_inst_t">Institucional Banda de Peso</h4>
                     <span class="wb-badge-pill wb-badge-green" data-i18n="farm.badge_default">Por defecto</span>
                   </div>
-                  <span style="font-size: 11px; color: var(--violet); font-weight: 600; display: block; margin-bottom: 6px;" data-i18n="farm.valpro_inst_ref">6 Bandas Alométricas · Blindado ante Carbapenémicos</span>
-                  <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.valpro_inst_d">Recalibra CL/F y V/F por kg en su propia base de datos institucional, descartando casos con carbapenémico para no sesgar el prior.</p>
+                  <span style="font-size: 11px; color: var(--violet); font-weight: 600; display: block; margin-bottom: 6px;" data-i18n="farm.valpro_inst_ref">6 Bandas de Peso · Protegido ante Carbapenémicos</span>
+                  <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.valpro_inst_d">Calibración adaptativa en la base de tu hospital que excluye automáticamente los casos con carbapenémicos.</p>
                 </div>
               </article>
 
               <article class="apple-utility-card">
                 <div>
                   <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 8px;">
-                    <h4 style="font-size: 14.5px; margin: 0;" data-i18n="farm.valpro_lit_t">Consenso PopPK 1C (Bateman)</h4>
+                    <h4 style="font-size: 14.5px; margin: 0;" data-i18n="farm.valpro_lit_t">Consenso PopPK 1C</h4>
                     <span class="wb-badge-pill wb-badge-violet" data-i18n="farm.comp_1c">1 Comp.</span>
                   </div>
-                  <span style="font-size: 11px; color: var(--violet); font-weight: 600; display: block; margin-bottom: 6px;" data-i18n="farm.valpro_lit_ref">Methaneethorn 2018 / Wu 2024 / Zhang 2024</span>
-                  <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.valpro_lit_d">Estima CL/F y V/F simultáneamente con ajuste por albúmina (exponente -0.873), rampa pediátrica (Battino 1995) e inducción enzimática.</p>
+                  <span style="font-size: 11px; color: var(--violet); font-weight: 600; display: block; margin-bottom: 6px;" data-i18n="farm.valpro_lit_ref">Referencia clínica oral e IV</span>
+                  <p style="font-size: 12.5px; color: var(--text-secondary); line-height: 1.5;" data-i18n="farm.valpro_lit_d">Considera la albúmina sérica, el perfil pediátrico o adulto, inductores enzimáticos y emite alerta crítica ante carbapenémicos.</p>
                 </div>
               </article>
             </div>
@@ -389,21 +294,26 @@
           <div class="apple-utility-card">
             <div>
               <span class="wb-badge-pill wb-badge-violet" data-i18n="drug.learn_hepatic_badge">METABOLISMO HEPÁTICO · FENITOÍNA &amp; VALPROICO</span>
-              <h3 style="margin-top: 12px; margin-bottom: 8px;" data-i18n="drug.learn_hepatic_title">Estratificación por 6 Bandas Alométricas de Peso</h3>
-              <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.55;" data-i18n="drug.learn_hepatic_desc">Fenitoína separa además los perfiles estándar y neurocrítico para ajustar Vmax. El ácido valproico ajusta CL/F y V/F y excluye los casos con carbapenémicos.</p>
-              <div class="apple-strata-pill-grid">
-                <span class="apple-strata-chip" data-i18n="strata.wt_1">&lt; 20 kg</span>
-                <span class="apple-strata-chip" data-i18n="strata.wt_2">20 - 39.9 kg</span>
-                <span class="apple-strata-chip" data-i18n="strata.wt_3">40 - 59.9 kg</span>
-                <span class="apple-strata-chip" data-i18n="strata.wt_4">60 - 79.9 kg</span>
-                <span class="apple-strata-chip" data-i18n="strata.wt_5">80 - 99.9 kg</span>
-                <span class="apple-strata-chip" data-i18n="strata.wt_6">&ge; 100 kg</span>
-              </div>
+              <h3 style="margin-top: 12px; margin-bottom: 8px;" data-i18n="drug.learn_hepatic_title">6 bandas de peso corporal</h3>
+              <p style="font-size: 13.5px; color: var(--text-secondary); line-height: 1.55;" data-i18n="drug.learn_hepatic_desc">Se han estructurado 6 bandas de peso para agrupar a los pacientes de fenitoína y ácido valproico, reduciendo la dispersión entre pesos extremos y protegiendo el modelo ante interacciones con carbapenémicos.</p>
             </div>
             <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border-soft); font-family: var(--font-mono); font-size: 11.5px; color: var(--violet); font-weight: 600;" data-i18n="drug.learn_hepatic_export">
-              Exportación NONMEM ADVAN2: ALB, BAND, CYP2C9 o INDUCER/CARBA (-99 si no medido)
+              Exportación por fármaco lista para auditoría e investigación institucional
             </div>
           </div>
+        </div>
+
+        <div class="pk-mix" style="margin-top: 24px;">
+          <h3 data-i18n="learning.heading">Peso de los datos locales</h3>
+          <label for="eligible-count"><span data-i18n="learning.count">Pacientes elegibles en el grupo</span><output for="eligible-count">10</output></label>
+          <input id="eligible-count" type="range" min="0" max="90" value="10">
+          <div class="pk-bar" aria-hidden="true"><div></div></div>
+          <div class="pk-share" aria-live="polite">
+            <div><span data-i18n="learning.local">Datos locales</span><strong data-local>50%</strong></div>
+            <div><span data-i18n="learning.reference">Referencia inicial</span><strong data-reference>50%</strong></div>
+          </div>
+          <p class="pk-caption" data-i18n="learning.active">Desde 10 pacientes, el peso local aumenta progresivamente según el tamaño del grupo. Cada paciente cuenta una vez, aunque tenga varios niveles.</p>
+          <p class="pk-small" data-i18n="learning.note">El porcentaje indica cuánto aporta el grupo al modelo. La precisión se evalúa comparando predicciones con niveles medidos.</p>
         </div>
       </div>
     </section>
@@ -423,6 +333,6 @@
   </main>
 
   <footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a href="index.html" class="brand"><img class="brand-mark" src="assets/img/logo-icon-256.png" width="36" height="36" alt=""><div class="brand-text"><span class="brand-title" data-i18n="nav.brand_title">PK-Bayes</span><span class="brand-sub" data-i18n="nav.brand_sub">Precision Dosing System</span></div></a><p data-i18n="ui.plataforma_de_apoyo_a_la_dec">Plataforma de apoyo a la decisión clínica para dosificación farmacocinética de precisión.</p></div><div class="footer-col"><h5 data-i18n="footer.product">Producto</h5><ul><li><a href="funcionalidades.html" data-i18n="func.bc_func">Funcionalidades</a></li><li><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a></li><li><a href="ejemplos.html" data-i18n="cases.bc_cases">Casos clínicos</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.access">Acceso</h5><ul><li><a href="precios.html" data-i18n="nav.cta">Prueba y planes</a></li><li><a href="acceso.html" data-i18n="nav.login">Acceso clientes</a></li><li><a data-app-link href="#" data-i18n="ui.abrir_plataforma">Abrir plataforma ↗</a></li></ul></div><div class="footer-col"><h5 data-i18n="footer.contact">Contacto</h5><ul><li><a data-contact-email data-subject="Consulta general PK-Bayes" href="#" data-i18n="footer.contact">Contacto</a></li><li><a data-contact-email data-subject="Solicitud de demo - PK-Bayes" href="#" data-i18n="common.request_demo_nav">Solicitar una demo</a></li></ul></div></div><div class="footer-bottom"><span data-i18n-html="footer.rights_copy">© <span data-year></span> PK-Bayes. Todos los derechos reservados.</span><span data-i18n="footer.developed_for">Desarrollado para equipos de farmacocinética clínica.</span></div><p class="footer-legal-note" data-i18n="ui.pk_bayes_es_un_software_de_a">PK-Bayes es un software de apoyo a la decisión clínica. Sus resultados deben ser revisados por un profesional sanitario cualificado.</p></div></footer>
-  <script src="assets/js/config.js?v=3.9.4"></script><script src="assets/js/i18n.js?v=3.12.14"></script><script src="assets/js/demostracion.js?v=3.7.0"></script><script src="assets/js/main.js?v=3.12.11"></script>
+  <script src="assets/js/config.js?v=3.9.4"></script><script src="assets/js/i18n.js?v=3.13.0"></script><script src="assets/js/demostracion.js?v=3.7.0"></script><script src="assets/js/main.js?v=3.13.0"></script>
 </body>
 </html>

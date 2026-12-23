@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.12.11">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.13.0">
 </head>
 <body>
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -55,7 +55,6 @@
       <div class="container">
         <a href="#panorama" class="active" data-i18n="feat.nav_overview">Panorama</a>
         <a href="#evaluacion" data-i18n="feat.nav_eval">Evaluación</a>
-        <a href="#estimacion" data-i18n="feat.nav_estimate">Estimación</a>
         <a href="#seguimiento" data-i18n="feat.nav_follow">Seguimiento</a>
         <a href="#institucion" data-i18n="feat.nav_inst">Institución</a>
       </div>
@@ -218,51 +217,8 @@
       </div>
     </section>
 
-    <!-- SECTION 03: ESTIMACIÓN // INFERENCIA BAYESIANA MAP (STAN) -->
-    <section class="function-block" id="estimacion" data-function-section>
-      <div class="container">
-        <header class="function-heading reveal">
-          <span data-i18n="feat.b3_kicker">Estimación individual</span>
-          <h2 data-i18n="feat.b3_title">Del modelo poblacional a una lectura propia del paciente.</h2>
-          <p data-i18n="feat.b3_desc">La estimación bayesiana contrasta el referente elegido con los datos observados y presenta los resultados necesarios para interpretar exposición y eliminación.</p>
-        </header>
-
-
-        <figure class="pk-case" data-example>
-          <figcaption>
-            <div>
-              <span class="pk-kicker" data-i18n="proof.type">Caso sintético</span>
-              <h2 data-i18n="proof.drug">Vancomicina IV</h2>
-            </div>
-            <span class="pk-method" data-i18n="proof.model">Thomson 2009 · 2 compartimentos</span>
-          </figcaption>
-          <div class="pk-switch" role="group" aria-label="Estimación" data-i18n-aria-label="proof.compare">
-            <button type="button" data-stage="prior" aria-pressed="false" data-i18n="proof.prior">Sin nivel plasmático</button>
-            <button type="button" data-stage="map" aria-pressed="true" data-i18n="proof.map">Con nivel plasmático</button>
-          </div>
-          <div class="pk-values" aria-live="polite" aria-atomic="true">
-            <div><span data-i18n="proof.auc">AUC₂₄ en equilibrio</span><strong data-auc>670</strong> <small data-i18n="zenith.unit_mghl">mg·h/L</small></div>
-            <div><span data-i18n="proof.clearance">Aclaramiento estimado</span><strong data-cl>2,98</strong> <small data-i18n="proof.cl_unit">L/h</small></div>
-          </div>
-          <svg class="pk-plot" viewBox="0 0 528 212" role="img" aria-label="Vancomicina en 48 horas" data-i18n-aria-label="proof.chart"></svg>
-          <div class="pk-legend">
-            <span class="pk-solid" data-i18n="proof.fitted">Ajuste individual MAP</span>
-            <span class="pk-dashed" data-i18n="proof.base">Modelo poblacional</span>
-            <span class="pk-dot" data-i18n="proof.sample">Muestra de 15 mg/L</span>
-          </div>
-          <p class="pk-caption" data-i18n="proof.insight">Con la misma pauta, la muestra a las 35,5 h cambia la estimación de AUC₂₄ de 528 a 670 mg·h/L.</p>
-          <details class="pk-details">
-            <summary data-i18n="proof.details">Ver datos y método</summary>
-            <p data-i18n="proof.setup">Hombre ficticio de 60 años y 75 kg, con creatinina de 1,0 mg/dL. Recibe 1.000 mg IV en una hora cada 12 h. Se simula la toma de muestra 30 minutos antes de la cuarta dosis.</p>
-            <p data-i18n="proof.basis">Curvas precalculadas con PK-Bayes. El ajuste MAP usa las tres primeras dosis y la muestra. El AUC₂₄ proyecta la pauta en estado estacionario. La gráfica muestra las primeras 48 h.</p>
-          </details>
-        </figure>
-
-      </div>
-    </section>
-
-    <!-- SECTION 04: SEGUIMIENTO // MONITORIZACIÓN LONGITUDINAL -->
-    <section class="function-block function-block-alt" id="seguimiento" data-function-section>
+    <!-- SECTION 03: SEGUIMIENTO // MONITORIZACIÓN LONGITUDINAL -->
+    <section class="function-block" id="seguimiento" data-function-section>
       <div class="container">
         <header class="function-heading reveal">
           <span data-i18n="feat.b4_kicker">Seguimiento</span>
@@ -285,8 +241,8 @@
       </div>
     </section>
 
-    <!-- SECTION 05: INSTITUCIÓN // GOBERNANZA & POPPK READY -->
-    <section class="function-block" id="institucion" data-function-section>
+    <!-- SECTION 04: INSTITUCIÓN // GOBERNANZA & POPPK READY -->
+    <section class="function-block function-block-alt" id="institucion" data-function-section>
       <div class="container">
         <header class="function-heading reveal">
           <span data-i18n="feat.b5_kicker">Gestión y conocimiento institucional</span>
@@ -417,8 +373,8 @@
   </footer>
 
   <script src="assets/js/config.js?v=3.9.4"></script>
-  <script src="assets/js/i18n.js?v=3.12.11"></script>
+  <script src="assets/js/i18n.js?v=3.13.0"></script>
   <script src="assets/js/demostracion.js?v=3.7.0"></script>
-  <script src="assets/js/main.js?v=3.12.11"></script>
+  <script src="assets/js/main.js?v=3.13.0"></script>
 </body>
 </html>
