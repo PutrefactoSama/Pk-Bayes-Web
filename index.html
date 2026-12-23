@@ -2,9 +2,9 @@
 <html lang="es" class="scroll-smooth" data-i18n-title="meta.title_index" data-i18n-desc="meta.desc_index">
 <head>
   <meta charset="UTF-8">
-  <title data-i18n="meta.title_index">PK-Bayes · Dosificación bayesiana para equipos clínicos</title>
+  <title data-i18n="meta.title_index">PK-Bayes · Dosificación bayesiana de precisión para hospitales</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Compara pautas de vancomicina, fenitoína y ácido valproico con PK-Bayes. Explora casos sintéticos y solicita una evaluación para tu hospital.">
+  <meta name="description" content="Dosificación bayesiana de precisión para vancomicina, fenitoína y ácido valproico. Menos del 5 % de desviación en comparación interna preliminar, aprendizaje institucional y piloto gratuito de 30 días.">
   <meta name="theme-color" content="#0066cc">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/styles.css?v=3.10.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=3.12.0">
 </head>
 <body style="color: var(--text-primary); background: var(--bg-page);">
   <a href="#main-content" class="skip-link" data-i18n="a11y.saltar_al_contenido">Saltar al contenido principal</a>
@@ -35,12 +35,26 @@
     <section class="pk-intro">
       <div class="container pk-split">
         <div class="pk-copy">
-          <p class="pk-kicker" data-i18n="intro.context">Dosificación bayesiana hospitalaria</p>
-          <h1 data-i18n="intro.headline">Una curva para cada paciente</h1>
-          <p class="pk-deck" data-i18n="intro.subtitle">Con PK-Bayes, tu equipo puede estimar la exposición individual y comparar pautas de vancomicina, fenitoína y ácido valproico a partir de las dosis administradas y los niveles medidos.</p>
+          <p class="pk-kicker" data-i18n="intro.context">Dosificación bayesiana hospitalaria · 100 % Web</p>
+          <h1 data-i18n="intro.headline">Precisión bayesiana que sí coincide con el nivel real</h1>
+          <p class="pk-deck" data-i18n="intro.subtitle">Mientras otros programas superaron el 20 % de diferencia en nuestra evaluación interna preliminar, PK-Bayes se mantuvo bajo el 5 %. Ajusta vancomicina, fenitoína y ácido valproico en segundos y calibra los modelos con los pacientes de tu propio hospital.</p>
           <div class="pk-actions">
-            <a href="#demo" class="btn-stitch-primary" data-i18n="home.solicitar_demostracion">Solicitar demostración</a>
-            <a href="#estimacion" class="btn-stitch-glass" data-i18n="intro.try_case">Explorar el caso</a>
+            <a href="#demo" class="btn-stitch-primary" data-i18n="mkt.cta_trial_30">Solicitar piloto gratis (30 días)</a>
+            <a href="#comparativa" class="btn-stitch-glass" data-i18n="mkt.cta_compare">Ver comparativa</a>
+          </div>
+          <div class="pk-proof-strip" aria-label="Indicadores clave de PK-Bayes" data-i18n-aria-label="mkt.proof_aria">
+            <div class="pk-proof-item">
+              <strong translate="no">&lt; 5 %</strong>
+              <span data-i18n="mkt.proof_1">Diferencia preliminar vs. &gt; 20 %*</span>
+            </div>
+            <div class="pk-proof-item">
+              <strong data-i18n="mkt.proof_2_val">30 días</strong>
+              <span data-i18n="mkt.proof_2">Piloto gratis sin tarjeta ni compromiso</span>
+            </div>
+            <div class="pk-proof-item">
+              <strong data-i18n="mkt.proof_3_val">100 % Web</strong>
+              <span data-i18n="mkt.proof_3">Sin instalación TI · sin nombre ni RUN</span>
+            </div>
           </div>
         </div>
         <figure id="video-promocional" class="pk-film">
@@ -76,7 +90,269 @@
       </div>
     </section>
 
-    <section id="estimacion" class="pk-band pk-example" aria-labelledby="example-title">
+    <!-- VENTAJAS COMPETITIVAS -->
+    <section id="ventajas" class="pk-band pk-tint" aria-labelledby="ventajas-title">
+      <div class="container">
+        <header class="pk-heading">
+          <p class="pk-kicker" data-i18n="adv.kicker">Por qué elegir PK-Bayes</p>
+          <h2 id="ventajas-title" data-i18n="adv.title">Diseñado para farmacia clínica y UCI modernas — no para el escritorio de ayer</h2>
+          <p data-i18n="adv.subtitle">Cada capacidad resuelve un cuello de botella real del turno clínico: reducir el margen de error, acelerar cada interconsulta y convertir la práctica diaria en evidencia propia de tu hospital.</p>
+        </header>
+
+        <div class="pk-adv-grid">
+          <article class="pk-adv-card">
+            <div class="pk-adv-top">
+              <div class="pk-adv-icon pk-adv-icon--blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              </div>
+              <span class="pk-adv-tag" data-i18n="adv.c1_tag">Precisión auditable</span>
+            </div>
+            <h3 data-i18n="adv.c1_title">Predicciones que se comprueban con tus niveles</h3>
+            <p data-i18n="adv.c1_desc">En nuestra evaluación interna preliminar, PK-Bayes mantuvo la desviación bajo el 5 % frente a más del 20 % en otras opciones. Además puedes auditar sesgo (MPE) y error (RMSE) con tus propios pacientes.</p>
+          </article>
+
+          <article class="pk-adv-card">
+            <div class="pk-adv-top">
+              <div class="pk-adv-icon pk-adv-icon--green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <span class="pk-adv-tag" data-i18n="adv.c2_tag">Aprendizaje local</span>
+            </div>
+            <h3 data-i18n="adv.c2_title">Un modelo que aprende de la población de tu hospital</h3>
+            <p data-i18n="adv.c2_desc">Deja atrás parámetros congelados de poblaciones ajenas. Desde 10 pacientes elegibles por grupo, PK-Bayes calibra un prior institucional en 8 estratos renales y 6 bandas de peso.</p>
+          </article>
+
+          <article class="pk-adv-card">
+            <div class="pk-adv-top">
+              <div class="pk-adv-icon pk-adv-icon--violet" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="pk-adv-tag" data-i18n="adv.c3_tag">3 fármacos · 10 modelos</span>
+            </div>
+            <h3 data-i18n="adv.c3_title">Seguridad clínica avanzada en UCI y neurología</h3>
+            <p data-i18n="adv.c3_desc">Vancomicina 2C con función renal dinámica, HD y TRRC; Fenitoína con Winter-Tozer urémico estricto, CYP2C9 y Km neurocrítico; y Ácido Valproico con albúmina y alerta crítica ante carbapenémicos.</p>
+          </article>
+
+          <article class="pk-adv-card">
+            <div class="pk-adv-top">
+              <div class="pk-adv-icon pk-adv-icon--blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
+              <span class="pk-adv-tag" data-i18n="adv.c4_tag">Cero fricción TI</span>
+            </div>
+            <h3 data-i18n="adv.c4_title">100 % web y privacidad por diseño desde el primer día</h3>
+            <p data-i18n="adv.c4_desc">Funciona en cualquier navegador sin instalar ejecutables heredados ni pedir servidores locales. No exige registrar nombre ni RUN del paciente: basta una referencia interna del servicio.</p>
+          </article>
+
+          <article class="pk-adv-card">
+            <div class="pk-adv-top">
+              <div class="pk-adv-icon pk-adv-icon--amber" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <span class="pk-adv-tag" data-i18n="adv.c5_tag">Respaldo inmediato</span>
+            </div>
+            <h3 data-i18n="adv.c5_title">Informes clínicos imprimibles en segundos</h3>
+            <p data-i18n="adv.c5_desc">Simula pautas e intervalos lado a lado y genera un informe trazable listo para compartir con el equipo tratante o adjuntar a la evolución clínica sin transcripciones manuales.</p>
+          </article>
+
+          <article class="pk-adv-card">
+            <div class="pk-adv-top">
+              <div class="pk-adv-icon pk-adv-icon--green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <span class="pk-adv-tag" data-i18n="adv.c6_tag">Investigación PopPK</span>
+            </div>
+            <h3 data-i18n="adv.c6_title">De la rutina asistencial a NONMEM en un clic</h3>
+            <p data-i18n="adv.c6_desc">Exporta bases de datos limpias por fármaco en formato CSV, NONMEM, Monolix o Python. Transforma el trabajo diario de monitorización en auditorías y publicaciones científicas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARATIVA COMPETITIVA -->
+    <section id="comparativa" class="pk-band" aria-labelledby="comparativa-title">
+      <div class="container">
+        <header class="pk-heading">
+          <p class="pk-kicker" data-i18n="comp.kicker">Comparativa directa</p>
+          <h2 id="comparativa-title" data-i18n="comp.title">PK-Bayes frente a «El Azul» y «El Obsoleto de 1994»</h2>
+          <p data-i18n="comp.subtitle">Comparamos PK-Bayes con los dos programas más frecuentes en farmacia hospitalaria — a los que apodamos «El Azul» y «El Obsoleto de 1994». Revisa punto por punto qué ganas al dar el salto.</p>
+        </header>
+
+        <div class="pk-compare-highlights">
+          <article class="pk-cmp-card pk-cmp-card--hero">
+            <span class="pk-cmp-badge pk-cmp-badge--pk" data-i18n="comp.badge_pk">Nueva generación · Recomendado</span>
+            <h3>PK-Bayes</h3>
+            <div class="pk-cmp-metric">
+              <strong translate="no">&lt; 5 %</strong>
+              <span data-i18n="comp.metric_label">desviación predicho vs. medido*</span>
+            </div>
+            <p data-i18n="comp.card_pk_desc">Precisión auditable, aprendizaje institucional por estratos, 100 % web sin instalación y 30 días gratis para comprobarlo con tus propios niveles.</p>
+          </article>
+
+          <article class="pk-cmp-card">
+            <span class="pk-cmp-badge pk-cmp-badge--blue" data-i18n="comp.badge_blue">Plataforma comercial tradicional</span>
+            <h3 data-i18n="comp.col_blue">Software «El Azul»</h3>
+            <div class="pk-cmp-metric">
+              <strong translate="no">&gt; 20 %</strong>
+              <span data-i18n="comp.metric_label">desviación predicho vs. medido*</span>
+            </div>
+            <p data-i18n="comp.card_blue_desc">Ecosistema cerrado basado en priors externos estáticos, licenciamiento comercial costoso y sin calibración automática por cohortes ni exportación NONMEM nativa.</p>
+          </article>
+
+          <article class="pk-cmp-card">
+            <span class="pk-cmp-badge pk-cmp-badge--legacy" data-i18n="comp.badge_legacy">Software legacy de escritorio</span>
+            <h3 data-i18n="comp.col_legacy">«El Obsoleto de 1994»</h3>
+            <div class="pk-cmp-metric">
+              <strong translate="no">&gt; 20 %</strong>
+              <span data-i18n="comp.metric_label">desviación predicho vs. medido*</span>
+            </div>
+            <p data-i18n="comp.card_legacy_desc">Tecnología de escritorio de los años 90 atrapada en un PC local, con modelos fijos desactualizados y sin soporte moderno para TRRC, CYP2C9 ni auditoría PopPK.</p>
+          </article>
+        </div>
+
+        <div class="pk-compare-wrap">
+          <div class="pk-compare-scroll">
+            <table class="pk-compare-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="comp.th_feature">Criterio clínico y operativo</th>
+                  <th scope="col" class="col-pk">
+                    <span>PK-Bayes</span>
+                    <span class="pk-th-sub" data-i18n="comp.th_pk_sub">Motor MAP + Aprendizaje local</span>
+                  </th>
+                  <th scope="col" class="col-blue">
+                    <span data-i18n="comp.col_blue">Software «El Azul»</span>
+                    <span class="pk-th-sub" data-i18n="comp.th_blue_sub">Plataforma comercial cerrada</span>
+                  </th>
+                  <th scope="col" class="col-legacy">
+                    <span data-i18n="comp.col_legacy">«El Obsoleto de 1994»</span>
+                    <span class="pk-th-sub" data-i18n="comp.th_legacy_sub">Escritorio heredado años 90</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="comp.r1_name">Diferencia predicho vs. medido*</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r1_pk_s">Menor al 5 %</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r1_pk_d">Resultado en comparación interna preliminar; auditable con tus propios casos.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r1_blue_s">Superó el 20 %</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r1_blue_d">Brecha clínica relevante en la misma evaluación interna preliminar.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r1_leg_s">Superó el 20 %</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r1_leg_d">Modelos heredados con alta desviación frente a niveles reales de UCI.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="comp.r2_name">Aprendizaje institucional automático</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r2_pk_s">Sí · por hospital y estrato</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r2_pk_d">8 rangos VFG + 6 bandas de peso con peso transparente n / (n + 10).</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r2_blue_s">Priors externos fijos</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r2_blue_d">No recalibra automáticamente cohortes locales por estrato en tu centro.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r2_leg_s">Inexistente</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r2_leg_d">Parámetros poblacionales congelados hace más de tres décadas.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="comp.r3_name">Función renal dinámica, HD y TRRC</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r3_pk_s">5 modelos 2C integrados</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r3_pk_d">Aclaramiento segmentado por tramos de creatinina, hemodiálisis y TRRC.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-partial"><span class="pk-cmp-dot" aria-hidden="true">◐</span><span data-i18n="comp.r3_blue_s">Parcial / menos transparente</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r3_blue_d">Menor visibilidad del efecto por tramo renal sobre el ajuste local.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r3_leg_s">Limitado</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r3_leg_d">Sin modelado dinámico por tramos ni soporte contemporáneo de TRRC.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="comp.r4_name">Fenitoína avanzada y seguridad en Valproico</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r4_pk_s">Módulos clínicos completos</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r4_pk_d">Winter-Tozer urémico estricto, CYP2C9, Km neurocrítico, albúmina Zhang 2024 y alarma crítica por carbapenémicos.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-partial"><span class="pk-cmp-dot" aria-hidden="true">◐</span><span data-i18n="comp.r4_blue_s">Cobertura genérica</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r4_blue_d">Sin escudo automático de carbapenémicos sobre aprendizaje local ni Km neurocrítico dedicado.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r4_leg_s">Desactualizado</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r4_leg_d">Sin farmacogenética CYP2C9, sin covariable de albúmina en valproato ni alertas modernas.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="comp.r5_name">Auditoría MPE / RMSE y exportación NONMEM</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r5_pk_s">Nativo en 1 clic</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r5_pk_d">Panel de sesgo y error por grupo más exportación CSV, NONMEM, Monolix y Python por fármaco.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r5_blue_s">Caja cerrada</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r5_blue_d">Sin exportación abierta de datasets farmacocinéticos listos para investigación propia.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r5_leg_s">Inexistente</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r5_leg_d">Obliga a reconstruir manualmente tablas en planillas externas para auditar.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="comp.r6_name">Acceso, instalación TI y privacidad</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r6_pk_s">100 % Web · sin RUN ni nombre</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r6_pk_d">Abre desde cualquier navegador, sin instalar nada y con privacidad por diseño.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-partial"><span class="pk-cmp-dot" aria-hidden="true">◐</span><span data-i18n="comp.r6_blue_s">Alta fricción de adopción</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r6_blue_d">Procesos prolongados de implementación, contratos y aprobación institucional.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r6_leg_s">PC local de los años 90</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r6_leg_d">Dependiente de instalaciones antiguas en equipos locales sin acceso remoto moderno.</span>
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="comp.r7_name">Modelo de evaluación y soporte</th>
+                  <td class="col-pk">
+                    <span class="pk-cmp-status pk-cmp-yes"><span class="pk-cmp-dot" aria-hidden="true">✓</span><span data-i18n="comp.r7_pk_s">30 días gratis sin tarjeta</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r7_pk_d">Acompañamiento directo en español y respuesta en menos de 24 horas.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r7_blue_s">Licencia comercial cerrada</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r7_blue_d">Cotización corporativa en dólares y barrera elevada para servicios hospitalarios locales.</span>
+                  </td>
+                  <td>
+                    <span class="pk-cmp-status pk-cmp-no"><span class="pk-cmp-dot" aria-hidden="true">✕</span><span data-i18n="comp.r7_leg_s">Sin evolución ni soporte</span></span>
+                    <span class="pk-cmp-detail" data-i18n="comp.r7_leg_d">Arquitectura descontinuada de 1994 sin actualizaciones clínicas continuas.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pk-compare-cta">
+            <div>
+              <strong data-i18n="comp.cta_title">No nos creas solo por la tabla: compruébalo con los datos de tu hospital.</strong>
+              <span data-i18n="comp.cta_sub">Activa tu piloto gratuito de 30 días y contrasta las predicciones de PK-Bayes frente a tu herramienta actual.</span>
+            </div>
+            <a href="#demo" class="btn-stitch-primary" data-i18n="mkt.cta_trial_30">Solicitar piloto gratis (30 días)</a>
+          </div>
+        </div>
+
+        <p class="pk-compare-footnote" data-i18n="comp.footnote">* «El Azul» y «El Obsoleto de 1994» son apodos internos utilizados por el equipo de PK-Bayes para dos programas de referencia evaluados en una comparación interna preliminar (sin relación ni afiliación comercial). Los valores de diferencia (&lt; 5 % vs. &gt; 20 %) corresponden a dichos resultados preliminares internos; cada hospital debe validar el desempeño predictivo en su propia población durante la evaluación.</p>
+      </div>
+    </section>
+
+    <section id="estimacion" class="pk-band pk-tint" aria-labelledby="example-title">
       <div class="container pk-split">
         <div class="pk-copy">
           <p class="pk-kicker" data-i18n="intro.case_label">El caso del video</p>
@@ -118,7 +394,7 @@
       </div>
     </section>
 
-    <section class="pk-band pk-tint" id="simulador">
+    <section class="pk-band" id="simulador">
       <div class="container">
         <header class="pk-heading">
           <p class="pk-kicker" data-i18n="demo.type">Simulador educativo</p>
@@ -162,7 +438,7 @@
       </div>
     </section>
 
-    <section class="pk-band" id="cohortes">
+    <section class="pk-band pk-tint" id="cohortes">
       <div class="container pk-split">
         <div class="pk-copy">
           <p class="pk-kicker" data-i18n="drug.aprendizaje_institucional">Aprendizaje institucional</p>
@@ -186,11 +462,11 @@
       </div>
     </section>
 
-    <section class="pk-band pk-tint">
+    <section class="pk-band">
       <div class="container">
         <header class="pk-heading">
-          <p class="pk-kicker" data-i18n="workflow.kicker">Flujo de trabajo</p>
-          <h2 data-i18n="workflow.title">De la primera dosis al informe clínico</h2>
+          <p class="pk-kicker" data-i18n="workflow.kicker">Flujo clínico sin fricción</p>
+          <h2 data-i18n="workflow.title">De la primera dosis al respaldo clínico en menos de 2 minutos</h2>
         </header>
         <div class="pk-flow">
           <article>
@@ -212,13 +488,18 @@
       </div>
     </section>
 
-    <section class="pk-band" id="demo">
+    <section class="pk-band pk-tint" id="demo">
       <div class="container pk-split">
         <div class="pk-copy">
-          <p class="pk-kicker" data-i18n="lead.pill">Piloto institucional</p>
-          <h2 data-i18n="lead.title">Evalúa PK-Bayes con tu equipo</h2>
-          <p class="pk-deck" data-i18n="lead.desc">Solicita una demostración para tu servicio. Podemos revisar un caso sintético y definir qué indicadores de predicción evaluar en tu hospital.</p>
-          <a class="pk-link" href="precios.html#planes" data-i18n="lead.access">Ver opciones de acceso</a>
+          <p class="pk-kicker" data-i18n="lead.pill">Piloto institucional · 30 días gratis</p>
+          <h2 data-i18n="lead.title">Pon a prueba PK-Bayes en tu hospital sin riesgo</h2>
+          <p class="pk-deck" data-i18n="lead.desc">Compara las predicciones con tus propios niveles durante 30 días, revisa el panel de sesgo y error con tu equipo y decide con evidencia real de tu servicio.</p>
+          <ul class="pk-trust-bullets">
+            <li data-i18n="mkt.trust_1">30 días gratis sin tarjeta de crédito ni cobros automáticos.</li>
+            <li data-i18n="mkt.trust_2">Respuesta directa de nuestro equipo en menos de 24 horas.</li>
+            <li data-i18n="mkt.trust_3">100 % web, sin instalar software ni registrar nombre o RUN de pacientes.</li>
+          </ul>
+          <a class="pk-link" href="precios.html#planes" data-i18n="lead.access">Ver detalles de la prueba y planes →</a>
         </div>
         <form id="pilot-lead-form" class="pk-contact">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
@@ -288,6 +569,7 @@
             <li><a href="funcionalidades.html" data-i18n="func.bc_func">Funcionalidades</a></li>
             <li><a href="farmacos.html" data-i18n="farm.bc_drugs">Fármacos y modelos</a></li>
             <li><a href="ejemplos.html" data-i18n="cases.bc_cases">Casos clínicos</a></li>
+            <li><a href="#comparativa" data-i18n="comp.nav_link">Comparativa</a></li>
             <li><a href="presentacion.html" style="font-weight: 600;" data-i18n="footer.pptx_link">Presentación institucional</a></li>
           </ul>
         </div>
@@ -322,8 +604,8 @@
 
   <!-- Scripts -->
   <script src="assets/js/config.js?v=3.9.4"></script>
-  <script src="assets/js/i18n.js?v=3.11.0"></script>
+  <script src="assets/js/i18n.js?v=3.12.0"></script>
   <script src="assets/js/demostracion.js?v=3.7.0"></script>
-  <script src="assets/js/main.js?v=3.10.0"></script>
+  <script src="assets/js/main.js?v=3.12.0"></script>
 </body>
 </html>

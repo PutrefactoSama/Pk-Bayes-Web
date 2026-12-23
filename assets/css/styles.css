@@ -6226,3 +6226,340 @@ main [id] { scroll-margin-top: 90px; }
   .apple-segmented-pill { white-space: normal; }
   .wb-badge-pill { white-space: normal; overflow-wrap: anywhere; border-radius: 10px; }
 }
+
+/* =========================================================================
+   Bloques comerciales de conversión: Proof Strip, Ventajas y Comparativa
+   ========================================================================= */
+.pk-proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #e5e9f0;
+}
+.pk-proof-item {
+  min-width: 0;
+}
+.pk-proof-item strong {
+  display: block;
+  font-size: clamp(1.1rem, 1.55vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  color: #005cb8;
+  line-height: 1.2;
+}
+.pk-proof-item span {
+  display: block;
+  margin-top: 3px;
+  font-size: .8rem;
+  line-height: 1.35;
+  color: #51515a;
+}
+
+/* Ventajas competitivas (Grid 3x2) */
+.pk-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.pk-adv-card {
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 20px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms ease-out, box-shadow 200ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pk-adv-card:hover {
+    transform: translateY(-2px);
+    border-color: #b7cde6;
+    box-shadow: 0 12px 30px rgba(0, 39, 90, .07);
+  }
+}
+.pk-adv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.pk-adv-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pk-adv-icon--blue { background: #e8f2ff; color: #005cb8; }
+.pk-adv-icon--green { background: #ecfdf5; color: #047857; }
+.pk-adv-icon--violet { background: #f3e8ff; color: #6d28d9; }
+.pk-adv-icon--amber { background: #fffbeb; color: #9a4d00; }
+.pk-adv-tag {
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #51515a;
+  background: #f5f5f7;
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+.pk-adv-card h3 {
+  font-size: 1.12rem;
+  font-weight: 660;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  color: #1d1d1f;
+}
+.pk-adv-card p {
+  font-size: .93rem;
+  line-height: 1.55;
+  color: #424245;
+}
+
+/* Comparativa competitiva: Resumen de brecha + Matriz */
+.pk-compare-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.pk-cmp-card {
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 20px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pk-cmp-card--hero {
+  background: linear-gradient(180deg, #f3f8ff 0%, #ffffff 55%);
+  border: 2px solid #0066cc;
+  box-shadow: 0 14px 36px rgba(0, 102, 204, .1);
+}
+.pk-cmp-badge {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.pk-cmp-badge--pk { background: #0066cc; color: #ffffff; }
+.pk-cmp-badge--blue { background: #e8f1fb; color: #1e4b7a; }
+.pk-cmp-badge--legacy { background: #eceef2; color: #4b5563; }
+.pk-cmp-card h3 {
+  font-size: 1.22rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: #1d1d1f;
+  margin-top: 2px;
+}
+.pk-cmp-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 4px;
+}
+.pk-cmp-metric strong {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 2.7vw, 2.35rem);
+  font-weight: 750;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+}
+.pk-cmp-card--hero .pk-cmp-metric strong { color: #0066cc; }
+.pk-cmp-card:not(.pk-cmp-card--hero) .pk-cmp-metric strong { color: #c00000; }
+.pk-cmp-metric span {
+  font-size: .82rem;
+  color: #51515a;
+  line-height: 1.3;
+}
+.pk-cmp-card p {
+  font-size: .89rem;
+  line-height: 1.5;
+  color: #424245;
+  margin-top: 2px;
+}
+
+.pk-compare-wrap {
+  background: #ffffff;
+  border: 1px solid #dce2e9;
+  border-radius: 22px;
+  box-shadow: 0 12px 36px rgba(0, 39, 90, .06);
+  overflow: hidden;
+}
+.pk-compare-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.pk-compare-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: .9rem;
+}
+.pk-compare-table thead th {
+  padding: 18px 18px 16px;
+  border-bottom: 1px solid #dce2e9;
+  font-size: .92rem;
+  font-weight: 700;
+  color: #1d1d1f;
+  vertical-align: bottom;
+  background: #fafbfc;
+}
+.pk-compare-table thead th:first-child { width: 25%; color: #475569; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+.pk-compare-table thead th.col-pk {
+  width: 27%;
+  background: #edf5ff;
+  color: #005cb8;
+  border-top: 3px solid #0066cc;
+  border-left: 1px solid #cfe1f7;
+  border-right: 1px solid #cfe1f7;
+}
+.pk-compare-table thead th.col-blue { width: 24%; }
+.pk-compare-table thead th.col-legacy { width: 24%; }
+.pk-th-sub {
+  display: block;
+  font-size: .74rem;
+  font-weight: 550;
+  color: #51515a;
+  margin-top: 3px;
+}
+.pk-compare-table thead th.col-pk .pk-th-sub { color: #005cb8; }
+
+.pk-compare-table tbody th,
+.pk-compare-table tbody td {
+  padding: 15px 18px;
+  border-bottom: 1px solid #eef1f5;
+  vertical-align: top;
+  line-height: 1.45;
+}
+.pk-compare-table tbody tr:last-child th,
+.pk-compare-table tbody tr:last-child td { border-bottom: 0; }
+.pk-compare-table tbody th {
+  font-weight: 620;
+  color: #1d1d1f;
+  font-size: .92rem;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+.pk-compare-table tbody td.col-pk {
+  background: #f6faff;
+  border-left: 1px solid #dbe9fa;
+  border-right: 1px solid #dbe9fa;
+}
+.pk-cmp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 680;
+  font-size: .85rem;
+  margin-bottom: 4px;
+}
+.pk-cmp-dot {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.pk-cmp-yes { color: #047857; }
+.pk-cmp-yes .pk-cmp-dot { background: #dcfce7; color: #047857; }
+.pk-cmp-partial { color: #9a4d00; }
+.pk-cmp-partial .pk-cmp-dot { background: #fef3c7; color: #9a4d00; }
+.pk-cmp-no { color: #b91c1c; }
+.pk-cmp-no .pk-cmp-dot { background: #fee2e2; color: #b91c1c; }
+.pk-cmp-detail {
+  display: block;
+  font-size: .82rem;
+  color: #424245;
+  line-height: 1.45;
+}
+
+.pk-compare-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: 20px 24px;
+  background: #f6faff;
+  border-top: 1px solid #dce8f8;
+}
+.pk-compare-cta strong {
+  display: block;
+  font-size: 1.02rem;
+  font-weight: 680;
+  color: #1d1d1f;
+}
+.pk-compare-cta span {
+  display: block;
+  font-size: .87rem;
+  color: #424245;
+  margin-top: 2px;
+}
+.pk-compare-footnote {
+  margin-top: 16px;
+  font-size: .82rem;
+  line-height: 1.55;
+  color: #51515a;
+}
+
+/* Garantías junto al formulario de piloto */
+.pk-trust-bullets {
+  margin-top: 22px;
+  display: grid;
+  gap: 10px;
+}
+.pk-trust-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: .92rem;
+  color: #263647;
+  line-height: 1.45;
+}
+.pk-trust-bullets li::before {
+  content: "✓";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  color: #047857;
+  font-weight: 800;
+  font-size: .72rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+@media (max-width: 980px) {
+  .pk-adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pk-compare-highlights { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .pk-adv-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .pk-adv-card { padding: 20px 18px; border-radius: 16px; }
+  .pk-proof-strip { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .pk-cmp-card { padding: 18px; border-radius: 16px; }
+  .pk-compare-wrap { border-radius: 16px; }
+  .pk-compare-cta { padding: 16px 18px; }
+}
