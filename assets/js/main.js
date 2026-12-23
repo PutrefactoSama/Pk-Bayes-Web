@@ -551,17 +551,16 @@
       });
     });
 
-    // 4. PopPK Export Preview Selector
+    // 4. Institutional Export Destination Selector (format-agnostic, no schema exposed)
     const formatBtns = document.querySelectorAll("[data-wb-format]");
-    const codeBlock = document.getElementById("wb-code-text");
-    const copyBtn = document.getElementById("wb-copy-btn");
-    const copyBtnText = document.getElementById("wb-copy-btn-text");
+    const fmtTitle = document.getElementById("wb-fmt-title");
+    const fmtDesc = document.getElementById("wb-fmt-desc");
 
-    const datasets = {
-      csv: codeBlock?.textContent,
-      nonmem: "$PROBLEM PK-Bayes - Vancomycin\n$INPUT ID DATE=DROP TIME AMT RATE CMT DV LNDV EVID II ADDL SEX WGT AGE SCR CRCL STRATUM SETTING\n$DATA vancomycin.csv IGNORE=@",
-      monolix: "<DATAFILE>\n[FILEINFO]\nfile='vancomycin.csv'\ndelimiter=comma\nheader={ID,DATE,TIME,AMT,RATE,CMT,DV,LNDV,EVID,II,ADDL,SEX,WGT,AGE,SCR,CRCL,STRATUM,SETTING}\n[CONTENT]\nID = {use=identifier}\nTIME = {use=time}\nAMT = {use=amount}\nRATE = {use=rate}\nEVID = {use=eventidentifier}\nDV = {use=observation, name=y, type=continuous}",
-      python: "import pandas as pd\n\ndf = pd.read_csv('vancomycin.csv', na_values=['.', -99])\nprint(df.groupby('EVID').size())\nprint(df.loc[df.EVID == 0, ['ID', 'TIME', 'DV']])"
+    const formatMeta = {
+      csv: { t: "wb.fmt_csv_t", d: "wb.fmt_csv_d" },
+      nonmem: { t: "wb.fmt_nonmem_t", d: "wb.fmt_nonmem_d" },
+      monolix: { t: "wb.fmt_monolix_t", d: "wb.fmt_monolix_d" },
+      python: { t: "wb.fmt_python_t", d: "wb.fmt_python_d" }
     };
 
     formatBtns.forEach((btn) => {
@@ -572,27 +571,19 @@
           b.setAttribute("aria-pressed", String(b === btn));
         });
         const fmt = btn.getAttribute("data-wb-format");
-        if (codeBlock && datasets[fmt]) {
-          setVal(codeBlock, datasets[fmt]);
+        const meta = formatMeta[fmt];
+        if (meta) {
+          if (fmtTitle) {
+            fmtTitle.setAttribute("data-i18n", meta.t);
+            setVal(fmtTitle, meta.t);
+          }
+          if (fmtDesc) {
+            fmtDesc.setAttribute("data-i18n", meta.d);
+            setVal(fmtDesc, meta.d);
+          }
         }
       });
     });
-
-    if (copyBtn && codeBlock) {
-      let clearFeedback;
-      copyBtn.addEventListener("click", async () => {
-        clearTimeout(clearFeedback);
-        try {
-          await navigator.clipboard.writeText(codeBlock.textContent);
-          setVal(copyBtnText, "wb.copied");
-        } catch {
-          codeBlock.focus();
-          window.getSelection()?.selectAllChildren(codeBlock);
-          setVal(copyBtnText, "wb.copy_error");
-        }
-        clearFeedback = setTimeout(() => setVal(copyBtnText, "wb.copy_dataset"), 3500);
-      });
-    }
   }
 
   /* ---------- Pharmacokinetic Drug Atlas (farmacos.html) ---------- */
